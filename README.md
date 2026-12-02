@@ -4,7 +4,18 @@ This repository contains our SimX and RTL experiments on load–GEMM–ReLU pipe
 
 ## Results at a glance
 
-The [long-stream study](experiments/kmu_placement/rtl/long_heavy56/README.md) covers 26 independent two-core RTL launches and their 26 timing SimX counterparts. We fixed K = 256 and applied ReLU plus 56 FP32 FMAs per output element. With the original per-tile queue program at 128 tiles, SimX favored cross-core execution by 0.95%. On RTL, ordinary fusion took 2,574,889 cycles and the same cross-core program took 18,524,524 cycles. L2 scan windows accounted for 99.88% of the cycle difference. With paired queue handoffs at the same length, the fastest tested cross-core setting used four postprocessing warps and still took 3.71 times the cycles of its matched fused baseline. [Original-image replay](experiments/kmu_placement/rtl/long_heavy56/legacy/README.md) · [Cycle and traffic comparisons across four mappings](experiments/unified_evaluation/RESULTS.md)
+### Two-core RTL through 128 tiles
+
+The long-stream study covers **26 RTL launches and 26 matching timing SimX launches**. Both mappings compute the same GEMM at K = 256, followed by ReLU and 56 FP32 FMAs per output element. Ordinary fusion divides tiles between the cores. In the cross-core pipeline, one core does GEMM and the other consumes its tiles through a two-slot queue. Each row below uses the fused baseline from the same device image. [Full length sweep](experiments/kmu_placement/rtl/long_heavy56/README.md)
+
+| Queue protocol | Output tiles | Postprocessing warps on consumer | Ordinary fusion, RTL cycles | Cross-core, RTL cycles | Cross-core / fusion |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Per-tile publish and acknowledge | 96 | 8 | 1,931,573 | 13,899,960 | 7.20× |
+| Per-tile publish and acknowledge | 128 | 8 | 2,574,889 | 18,524,524 | 7.19× |
+| Paired publish and acknowledge | 128 | 4 | 2,574,761 | 9,552,147 | 3.71× |
+| Paired publish and acknowledge | 128 | 8 | 2,574,761 | 14,552,219 | 5.65× |
+
+Timing SimX favored the per-tile cross-core program by 0.33% at 96 tiles and 0.95% at 128. RTL favored ordinary fusion at both lengths. At 128 tiles, 99.88% of the RTL cycle difference fell in L2 scan windows. With paired handoffs, four consumer warps gave the fastest cross-core result at every tested length from 8 to 128 tiles. [Original-image replay](experiments/kmu_placement/rtl/long_heavy56/legacy/README.md) · [Four-mapping evaluation](experiments/unified_evaluation/RESULTS.md)
 
 ### Single-core SimX comparisons
 
@@ -15,7 +26,7 @@ The [long-stream study](experiments/kmu_placement/rtl/long_heavy56/README.md) co
 | 8 hardware warps, K = 256, 4 CTAs | Matched ordinary-fusion control, add one idle warp to each four-warp CTA | 248,911 → 357,772 |
 | Same idle-warp control with 1 CTA | Add one idle warp | 380,910 → 381,191 |
 
-The three-stage design reduces cycles by 3.33% in the selected 16-warp case. In the matched 8-warp capacity control, adding the idle warp lowers the average number of resident complete compute groups from about 1.99 to 1.00. Increasing unused shared-memory reservation from 6 to 14 KiB leaves cycles unchanged in the two tested configurations. Actual three-stage C exchange adds 128 KiB of shared-memory stores and 128 KiB of loads. The cost study contains **90 numerically checked runs, 87 formal measurement rows, and 20 timing traces**. [Cost study report](experiments/cost_attribution/RESULTS.md) · [CSV](experiments/cost_attribution/measurements.csv) · [Details](experiments/cost_attribution/analysis.json)
+The three-stage design used 3.33% fewer cycles than the two-stage pipeline in the selected 16-warp case. In the matched 8-warp capacity control, adding the idle warp lowers the average number of resident complete compute groups from about 1.99 to 1.00. Increasing unused shared-memory reservation from 6 to 14 KiB leaves cycles unchanged in the two tested configurations. Actual three-stage C exchange adds 128 KiB of shared-memory stores and 128 KiB of loads. The cost study contains **90 numerically checked runs, 87 formal measurement rows, and 20 timing traces**. [Cost study report](experiments/cost_attribution/RESULTS.md) · [CSV](experiments/cost_attribution/measurements.csv) · [Details](experiments/cost_attribution/analysis.json)
 
 The configuration selector was also checked on held-out shapes. The v2-TK policy was within 5% of the fastest point in the measured candidate grid for all 12 shape/warp configurations in the v2 study. [Policy v2 report](experiments/policy_v2/RESULTS.md)
 
@@ -23,11 +34,11 @@ The configuration selector was also checked on held-out shapes. The v2-TK policy
 
 | Path | Contents |
 | --- | --- |
-| [experiments/](experiments/) | Kernel and host code, experiment runners, reports, and summary CSVs |
-| [results/](results/) | Run records by study, including command lines, configurations, hashes, and counters |
-| [archive/logs/](archive/logs/) | Original logs, traces, binaries, and source snapshots by study and run date |
+| [experiments/](experiments/) | Kernel and host code, runners and reports. Two-core studies keep their logs and CSVs in their own results directories, including the [long-stream RTL logs](experiments/kmu_placement/rtl/long_heavy56/results/rtl/). |
+| [results/](results/) | Earlier single-core study records with command lines, configurations, hashes, and counters |
+| [archive/logs/](archive/logs/) | Earlier study logs, traces, binaries, and source snapshots by run date |
 | [scripts/](scripts/) | Vortex setup, application installation, and shared paths |
-| [docs/](docs/) | Proposal, WSL notebook, and individual run instructions |
+| [docs/](docs/) | Public proposal and checkpoint (PDF and LaTeX), WSL notebook, and individual run instructions |
 
 ## Experiment files
 
@@ -51,9 +62,16 @@ The single-core trace runner generates its C++ observer from the pinned Vortex s
 
 ## Reproduce
 
-### Recompute the reports from the saved data
+Clone the repository once and run the commands below from its root.
 
-To verify the long-stream measurements after cloning this repository, run the following from the repository root with Python 3.10 or later. Both commands use the standard library and the archived logs. They check CPU-reference outputs and tile events, then regenerate the comparison CSVs. [Raw data, methodology and full WSL simulation commands](experiments/kmu_placement/rtl/long_heavy56/README.md)
+```bash
+git clone https://github.com/samcby/cs254a-project20-vortex.git
+cd cs254a-project20-vortex
+```
+
+### Verify the two-core long-stream results
+
+Use Python 3.10 or later. Both commands use the standard library and the archived logs. They check CPU-reference outputs and tile events, then regenerate the comparison CSVs. [Raw data, methodology and full WSL simulation commands](experiments/kmu_placement/rtl/long_heavy56/README.md)
 
 ```bash
 p=experiments/kmu_placement/rtl/long_heavy56
@@ -61,11 +79,11 @@ python3 "$p/analyze.py" "$p/results" --rtl-dir "$p/results/rtl"
 python3 "$p/legacy/analyze.py" --out "$p/legacy/results" --rtl-dir "$p/legacy/results/rtl"
 ```
 
-Use Python 3.10 or later. The archive pass needs the compressed logs and Python standard library. It recomputes the nine analyses in a separate directory and checks the cost-study rows and trace summaries against the committed results.
+### Verify the nine earlier single-core studies
+
+The archive pass uses the compressed logs and the Python standard library. It recomputes the nine analyses in a separate directory and checks the cost-study rows and trace summaries against the committed results.
 
 ```bash
-git clone https://github.com/samcby/cs254a-project20-vortex.git
-cd cs254a-project20-vortex
 python3 reproduce.py archive
 ```
 
@@ -105,9 +123,11 @@ Both profiles compare each new run's configuration, binary SHA-256, numerical ou
 
 Release verification on Ubuntu 22.04.5 under WSL2 used a fresh upstream clone, freshly downloaded tools, and new build directories. All 90 cost-study executions and the 20 derived trace summaries matched. All nine reports were also recomputed from the packaged data, and the 11 selected 8-warp policy v2 runs matched their archived counters and output hashes.
 
-For the original experiment-by-experiment commands, work in a separate copy of this checkout and run `python3 scripts/install_apps.py` after setup. This places the nine apps under the pinned Vortex regression tree. Follow the commands in the study reports from the root of that copy. The runners write updated records under `results/<study>/` and new run batches under `archive/logs/<study>/`. Re-run the configuration selector's freeze steps only when building a new model from new training records. [Individual run notes](docs/individual-runs.md)
+For the original experiment-by-experiment commands, work in a separate copy of this checkout and run `python3 scripts/install_apps.py` after setup. The installer discovers the archived regression apps and copies them into the pinned Vortex source tree. The original single-core runners write records under `results/<study>/` and run batches under `archive/logs/<study>/`. Re-run the configuration selector's freeze steps only when building a new model from new training records. [Individual run notes](docs/individual-runs.md)
 
 ## Project documents and references
+
+The proposal lists a small Transformer SwiGLU feed-forward block as a future workload. Its two projection branches would test how efficiently a consumer can join matching tiles.
 
 - [Original proposal PDF](docs/proposal/Project20_Proposal.pdf) · [LaTeX](docs/proposal/main.tex)
 - [November checkpoint PDF](docs/checkpoint/Project20_Checkpoint.pdf) · [LaTeX](docs/checkpoint/Project20_Checkpoint.tex) · [Lab notebook and original WSL setup notes](docs/WSL_GUIDE.md)
