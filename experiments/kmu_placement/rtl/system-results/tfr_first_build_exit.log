@@ -1,0 +1,2 @@
+make[1]: *** [Makefile:208: /root/cs254a/project20/kmu-placement-rtl/vortex/build32-rtl-placement-system/sw/runtime/rtlsim/../librtlsim.so] Error 143
+make: *** [Makefile:42: /root/cs254a/project20/kmu-placement-rtl/vortex/build32-rtl-placement-system/sw/runtime/rtlsim/../librtlsim.so] Error 2

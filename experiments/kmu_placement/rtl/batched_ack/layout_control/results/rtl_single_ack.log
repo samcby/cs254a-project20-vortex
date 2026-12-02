@@ -1,0 +1,1255 @@
+INPUT kernel_sha256=6053d6c1245212b8ad6724b6574fa0ba7103efb258b83ca7e1511fb371df9a26
+INPUT host_sha256=dbef488fd81090e751e5ed862367c35e9e70951a86901d6c07e0f4e826481096
+INPUT observer_sha256=694027b7de080b98cc640852ac3d0a222e10d76bc94606fc0982a56db5ce2403
+INPUT config_sha256=70695b983a00aeb65e0ae062b970a7dd5404fd8262c654c2ad9656bcfeba0b2f
+CONFIGS: num_threads=32, num_warps=8, num_cores=2, num_clusters=1, socket_size=1, local_mem_base=0xffff0000, num_barriers=8
+SCAN 16 0 1
+SCAN 16 1 1
+SCAN 16 2 1
+SCAN 16 3 1
+FENCE 16 0 0
+ACTIVE 16 0 0
+FENCE 16 1 0
+ACTIVE 16 1 0
+RUN_BEGIN 150
+ACTIVE 152 0 1
+ACTIVE 153 1 1
+SCAN 263 0 0
+SCAN 263 1 0
+SCAN 263 2 0
+SCAN 263 3 0
+L2_AMO cycle=2757 bank=0 addr=0x00012000 port=2 tag=1 op=2 old=0 rhs=0 new=0
+L2_AMO cycle=2851 bank=0 addr=0x00012000 port=2 tag=33 op=2 old=0 rhs=0 new=0
+L2_AMO cycle=2945 bank=0 addr=0x00012000 port=2 tag=1 op=2 old=0 rhs=0 new=0
+L2_AMO cycle=3039 bank=0 addr=0x00012000 port=2 tag=33 op=2 old=0 rhs=0 new=0
+L2_AMO cycle=3133 bank=0 addr=0x00012000 port=2 tag=1 op=2 old=0 rhs=0 new=0
+L2_AMO cycle=3227 bank=0 addr=0x00012000 port=2 tag=33 op=2 old=0 rhs=0 new=0
+L2_AMO cycle=3321 bank=0 addr=0x00012000 port=2 tag=1 op=2 old=0 rhs=0 new=0
+L2_AMO cycle=3415 bank=0 addr=0x00012000 port=2 tag=33 op=2 old=0 rhs=0 new=0
+L2_AMO cycle=3509 bank=0 addr=0x00012000 port=2 tag=1 op=2 old=0 rhs=0 new=0
+L2_AMO cycle=3603 bank=0 addr=0x00012000 port=2 tag=33 op=2 old=0 rhs=0 new=0
+L2_AMO cycle=3697 bank=0 addr=0x00012000 port=2 tag=1 op=2 old=0 rhs=0 new=0
+L2_AMO cycle=3791 bank=0 addr=0x00012000 port=2 tag=33 op=2 old=0 rhs=0 new=0
+L2_AMO cycle=3885 bank=0 addr=0x00012000 port=2 tag=1 op=2 old=0 rhs=0 new=0
+L2_AMO cycle=3979 bank=0 addr=0x00012000 port=2 tag=33 op=2 old=0 rhs=0 new=0
+L2_AMO cycle=4073 bank=0 addr=0x00012000 port=2 tag=1 op=2 old=0 rhs=0 new=0
+L2_AMO cycle=4167 bank=0 addr=0x00012000 port=2 tag=33 op=2 old=0 rhs=0 new=0
+L2_AMO cycle=4261 bank=0 addr=0x00012000 port=2 tag=1 op=2 old=0 rhs=0 new=0
+L2_AMO cycle=4355 bank=0 addr=0x00012000 port=2 tag=33 op=2 old=0 rhs=0 new=0
+L2_AMO cycle=4449 bank=0 addr=0x00012000 port=2 tag=1 op=2 old=0 rhs=0 new=0
+L2_AMO cycle=4543 bank=0 addr=0x00012000 port=2 tag=33 op=2 old=0 rhs=0 new=0
+L2_AMO cycle=4652 bank=0 addr=0x00012000 port=2 tag=1 op=2 old=0 rhs=0 new=0
+L2_AMO cycle=4755 bank=0 addr=0x00012000 port=2 tag=33 op=2 old=0 rhs=0 new=0
+L2_AMO cycle=4890 bank=0 addr=0x00012000 port=2 tag=1 op=2 old=0 rhs=0 new=0
+L2_AMO cycle=5005 bank=0 addr=0x00012000 port=2 tag=33 op=2 old=0 rhs=0 new=0
+L2_AMO cycle=5099 bank=0 addr=0x00012000 port=2 tag=1 op=2 old=0 rhs=0 new=0
+L2_AMO cycle=5193 bank=0 addr=0x00012000 port=2 tag=33 op=2 old=0 rhs=0 new=0
+L2_AMO cycle=5287 bank=0 addr=0x00012000 port=2 tag=1 op=2 old=0 rhs=0 new=0
+L2_AMO cycle=5381 bank=0 addr=0x00012000 port=2 tag=33 op=2 old=0 rhs=0 new=0
+L2_AMO cycle=5475 bank=0 addr=0x00012000 port=2 tag=1 op=2 old=0 rhs=0 new=0
+L2_AMO cycle=5569 bank=0 addr=0x00012000 port=2 tag=33 op=2 old=0 rhs=0 new=0
+L2_AMO cycle=5663 bank=0 addr=0x00012000 port=2 tag=1 op=2 old=0 rhs=0 new=0
+L2_AMO cycle=5757 bank=0 addr=0x00012000 port=2 tag=33 op=2 old=0 rhs=0 new=0
+[VXDRV] Warning: CP has not retired a command in 10s.
+[VXDRV]   Q_SEQNUM=42 target=44 CP_CTRL=0x00000001 CP_STATUS=0x00000001 Q_ERROR=0x00000000
+[VXDRV]   RING_BASE=0x00005672982e8340 HEAD_ADDR=0x00005672982f8480 CMPL_ADDR=0x00005672982f8580
+[VXDRV]   RING_SIZE_LOG2=16 Q_CONTROL=0x00000001 Q_TAIL=0x0000000000000b00
+[VXDRV]   The ring was accepted but nothing is executing. Set VORTEX_CP_POLL_TIMEOUT_S=<sec> to abort instead of spinning.
+L2_AMO cycle=5851 bank=0 addr=0x00012000 port=2 tag=1 op=2 old=0 rhs=0 new=0
+L2_AMO cycle=5945 bank=0 addr=0x00012000 port=2 tag=33 op=2 old=0 rhs=0 new=0
+L2_AMO cycle=6039 bank=0 addr=0x00012000 port=2 tag=1 op=2 old=0 rhs=0 new=0
+L2_AMO cycle=6133 bank=0 addr=0x00012000 port=2 tag=33 op=2 old=0 rhs=0 new=0
+L2_AMO cycle=6227 bank=0 addr=0x00012000 port=2 tag=1 op=2 old=0 rhs=0 new=0
+L2_AMO cycle=6339 bank=0 addr=0x00012000 port=2 tag=33 op=2 old=0 rhs=0 new=0
+L2_AMO cycle=6441 bank=0 addr=0x00012000 port=2 tag=1 op=2 old=0 rhs=0 new=0
+FENCE 6500 0 1
+L2_AMO cycle=6535 bank=0 addr=0x00012000 port=2 tag=33 op=2 old=0 rhs=0 new=0
+SCAN 6566 0 2
+SCAN 6566 1 2
+SCAN 6566 2 2
+SCAN 6566 3 2
+SCAN 6594 0 3
+SCAN 6609 2 3
+SCAN 6626 1 3
+SCAN 6640 3 3
+SCAN 8697 0 5
+SCAN 8698 0 0
+SCAN 8721 1 4
+SCAN 8726 1 5
+SCAN 8726 2 4
+SCAN 8727 1 0
+SCAN 8731 2 5
+SCAN 8732 2 0
+SCAN 8755 3 4
+SCAN 8760 3 5
+SCAN 8761 3 0
+SCAN 8764 0 2
+SCAN 8764 1 2
+SCAN 8764 2 2
+SCAN 8764 3 2
+SCAN 8765 1 3
+SCAN 8765 2 3
+SCAN 8765 3 3
+SCAN 8809 0 3
+SCAN 10813 1 4
+SCAN 10813 2 4
+SCAN 10813 3 4
+SCAN 10818 1 5
+SCAN 10818 2 5
+SCAN 10818 3 5
+SCAN 10819 1 0
+SCAN 10819 2 0
+SCAN 10819 3 0
+SCAN 10857 0 5
+SCAN 10858 0 0
+SCAN 10864 0 2
+SCAN 10864 1 2
+SCAN 10864 2 2
+SCAN 10864 3 2
+SCAN 10865 1 3
+L2_AMO cycle=10900 bank=0 addr=0x00012000 port=2 tag=1 op=2 old=0 rhs=0 new=0
+SCAN 10901 0 3
+SCAN 10918 3 3
+SCAN 10926 2 3
+SCAN 12913 1 4
+SCAN 12918 1 5
+SCAN 12919 1 0
+SCAN 12949 0 5
+SCAN 12950 0 0
+SCAN 12966 3 4
+SCAN 12971 3 5
+SCAN 12972 3 0
+SCAN 12974 2 4
+SCAN 12979 2 5
+SCAN 12980 2 0
+SCAN 12984 0 2
+SCAN 12984 1 2
+SCAN 12984 2 2
+SCAN 12984 3 2
+SCAN 12985 1 3
+SCAN 12985 2 3
+L2_AMO cycle=12987 bank=0 addr=0x00012000 port=2 tag=33 op=2 old=0 rhs=0 new=0
+SCAN 13014 0 3
+SCAN 13024 3 3
+SCAN 15033 1 4
+SCAN 15033 2 4
+SCAN 15038 1 5
+SCAN 15038 2 5
+SCAN 15039 1 0
+SCAN 15039 2 0
+SCAN 15062 0 5
+SCAN 15063 0 0
+SCAN 15072 3 4
+SCAN 15077 3 5
+SCAN 15078 3 0
+FENCE 15115 0 0
+L2_AMO cycle=15120 bank=0 addr=0x00012000 port=2 tag=1 op=2 old=0 rhs=0 new=0
+FENCE 15176 0 1
+L2_AMO cycle=15214 bank=0 addr=0x00012000 port=2 tag=33 op=2 old=0 rhs=0 new=0
+SCAN 15271 0 2
+SCAN 15271 1 2
+SCAN 15271 2 2
+SCAN 15271 3 2
+SCAN 15421 0 3
+SCAN 15437 2 3
+SCAN 15445 1 3
+SCAN 15453 3 3
+SCAN 17473 0 5
+SCAN 17474 0 0
+SCAN 17489 2 4
+SCAN 17494 2 5
+SCAN 17495 2 0
+SCAN 17496 1 4
+SCAN 17501 1 5
+SCAN 17502 1 0
+SCAN 17504 3 4
+SCAN 17509 3 5
+SCAN 17510 3 0
+SCAN 17514 0 2
+SCAN 17514 1 2
+SCAN 17514 2 2
+SCAN 17514 3 2
+SCAN 17515 2 3
+L2_AMO cycle=17552 bank=0 addr=0x00012000 port=2 tag=1 op=2 old=0 rhs=0 new=0
+SCAN 17553 0 3
+SCAN 17554 1 3
+SCAN 17561 3 3
+SCAN 19563 2 4
+SCAN 19568 2 5
+SCAN 19569 2 0
+SCAN 19601 0 5
+SCAN 19602 0 0
+SCAN 19602 1 4
+SCAN 19607 1 5
+SCAN 19608 1 0
+SCAN 19609 3 4
+SCAN 19614 3 5
+SCAN 19615 3 0
+SCAN 19619 0 2
+SCAN 19619 1 2
+SCAN 19619 2 2
+SCAN 19619 3 2
+SCAN 19620 1 3
+SCAN 19620 2 3
+SCAN 19620 3 3
+SCAN 19649 0 3
+SCAN 21668 1 4
+SCAN 21668 2 4
+SCAN 21668 3 4
+SCAN 21673 1 5
+SCAN 21673 2 5
+SCAN 21673 3 5
+SCAN 21674 1 0
+SCAN 21674 2 0
+SCAN 21674 3 0
+SCAN 21697 0 5
+SCAN 21698 0 0
+FENCE 21734 0 0
+L2_AMO cycle=21740 bank=0 addr=0x00012000 port=2 tag=33 op=2 old=0 rhs=0 new=0
+FENCE 21780 0 1
+L2_AMO cycle=21859 bank=0 addr=0x00012000 port=2 tag=1 op=2 old=0 rhs=0 new=0
+SCAN 21887 0 2
+SCAN 21887 1 2
+SCAN 21887 2 2
+SCAN 21887 3 2
+SCAN 21989 3 3
+SCAN 21991 2 3
+SCAN 22005 0 3
+SCAN 22021 1 3
+SCAN 24037 3 4
+SCAN 24039 2 4
+SCAN 24042 3 5
+SCAN 24043 3 0
+SCAN 24044 2 5
+SCAN 24045 2 0
+SCAN 24055 0 5
+SCAN 24056 0 0
+SCAN 24071 1 4
+SCAN 24076 1 5
+SCAN 24077 1 0
+SCAN 24080 0 2
+SCAN 24080 1 2
+SCAN 24080 2 2
+SCAN 24080 3 2
+SCAN 24081 1 3
+SCAN 24081 2 3
+SCAN 24081 3 3
+SCAN 24111 0 3
+SCAN 26129 1 4
+SCAN 26129 2 4
+SCAN 26129 3 4
+SCAN 26134 1 5
+SCAN 26134 2 5
+SCAN 26134 3 5
+SCAN 26135 1 0
+SCAN 26135 2 0
+SCAN 26135 3 0
+SCAN 26159 0 5
+SCAN 26160 0 0
+SCAN 26169 0 2
+SCAN 26169 1 2
+SCAN 26169 2 2
+SCAN 26169 3 2
+SCAN 26170 1 3
+L2_AMO cycle=26210 bank=0 addr=0x00012000 port=2 tag=33 op=2 old=0 rhs=0 new=0
+SCAN 26211 0 3
+SCAN 26229 3 3
+SCAN 26237 2 3
+SCAN 28218 1 4
+SCAN 28223 1 5
+SCAN 28224 1 0
+SCAN 28259 0 5
+SCAN 28260 0 0
+SCAN 28277 3 4
+SCAN 28282 3 5
+SCAN 28283 3 0
+SCAN 28285 2 4
+SCAN 28290 2 5
+SCAN 28291 2 0
+SCAN 28295 0 2
+SCAN 28295 1 2
+SCAN 28295 2 2
+SCAN 28295 3 2
+SCAN 28296 1 3
+SCAN 28296 2 3
+L2_AMO cycle=28298 bank=0 addr=0x00012000 port=2 tag=1 op=2 old=0 rhs=0 new=0
+SCAN 28325 0 3
+SCAN 28330 3 3
+SCAN 30344 1 4
+SCAN 30344 2 4
+SCAN 30349 1 5
+SCAN 30349 2 5
+SCAN 30350 1 0
+SCAN 30350 2 0
+SCAN 30373 0 5
+SCAN 30374 0 0
+SCAN 30378 3 4
+SCAN 30383 3 5
+SCAN 30384 3 0
+FENCE 30421 0 0
+L2_AMO cycle=30426 bank=0 addr=0x00012000 port=2 tag=33 op=2 old=0 rhs=0 new=0
+FENCE 30453 0 1
+SCAN 30460 0 2
+SCAN 30460 1 2
+SCAN 30460 2 2
+SCAN 30460 3 2
+SCAN 30543 0 3
+SCAN 30545 2 3
+SCAN 30547 1 3
+SCAN 30552 3 3
+SCAN 32591 0 5
+SCAN 32592 0 0
+SCAN 32593 2 4
+SCAN 32595 1 4
+SCAN 32598 2 5
+SCAN 32599 2 0
+SCAN 32600 1 5
+SCAN 32600 3 4
+SCAN 32601 1 0
+SCAN 32605 3 5
+SCAN 32606 3 0
+SCAN 32609 0 2
+SCAN 32609 1 2
+SCAN 32609 2 2
+SCAN 32609 3 2
+SCAN 32610 1 3
+SCAN 32610 2 3
+SCAN 32610 3 3
+SCAN 32640 0 3
+SCAN 34658 1 4
+SCAN 34658 2 4
+SCAN 34658 3 4
+SCAN 34663 1 5
+SCAN 34663 2 5
+SCAN 34663 3 5
+SCAN 34664 1 0
+SCAN 34664 2 0
+SCAN 34664 3 0
+SCAN 34688 0 5
+SCAN 34689 0 0
+SCAN 34693 0 2
+SCAN 34693 1 2
+SCAN 34693 2 2
+SCAN 34693 3 2
+SCAN 34694 1 3
+SCAN 34694 2 3
+L2_AMO cycle=34731 bank=0 addr=0x00012000 port=2 tag=1 op=2 old=0 rhs=0 new=0
+SCAN 34732 0 3
+SCAN 34733 3 3
+SCAN 36742 1 4
+SCAN 36742 2 4
+SCAN 36747 1 5
+SCAN 36747 2 5
+SCAN 36748 1 0
+SCAN 36748 2 0
+SCAN 36780 0 5
+SCAN 36781 0 0
+SCAN 36781 3 4
+SCAN 36786 3 5
+SCAN 36787 3 0
+SCAN 36790 0 2
+SCAN 36790 1 2
+SCAN 36790 2 2
+SCAN 36790 3 2
+SCAN 36791 1 3
+SCAN 36791 2 3
+SCAN 36791 3 3
+SCAN 36821 0 3
+SCAN 38839 1 4
+SCAN 38839 2 4
+SCAN 38839 3 4
+SCAN 38844 1 5
+SCAN 38844 2 5
+SCAN 38844 3 5
+SCAN 38845 1 0
+SCAN 38845 2 0
+SCAN 38845 3 0
+SCAN 38869 0 5
+SCAN 38870 0 0
+FENCE 38907 0 0
+L2_AMO cycle=38912 bank=0 addr=0x00012000 port=2 tag=33 op=2 old=0 rhs=0 new=0
+L2_AMO cycle=39006 bank=0 addr=0x00012000 port=2 tag=1 op=2 old=0 rhs=0 new=0
+L2_AMO cycle=39100 bank=0 addr=0x00012000 port=2 tag=33 op=2 old=0 rhs=0 new=0
+L2_AMO cycle=39125 bank=0 addr=0x00012000 port=0 tag=33 op=3 old=0 rhs=1 new=1
+L2_AMO cycle=39194 bank=0 addr=0x00012000 port=2 tag=1 op=2 old=1 rhs=0 new=1
+L2_AMO cycle=39241 bank=1 addr=0x00012080 port=0 tag=33 op=3 old=0 rhs=2 new=2
+FENCE 39500 1 1
+SCAN 39507 0 2
+SCAN 39507 1 2
+SCAN 39507 2 2
+SCAN 39507 3 2
+SCAN 39508 0 3
+SCAN 39508 1 3
+SCAN 39508 3 3
+SCAN 39534 2 3
+SCAN 41556 0 5
+SCAN 41556 1 4
+SCAN 41556 3 4
+SCAN 41557 0 0
+SCAN 41561 1 5
+SCAN 41561 3 5
+SCAN 41562 1 0
+SCAN 41562 3 0
+SCAN 41582 2 4
+SCAN 41587 2 5
+SCAN 41588 2 0
+SCAN 41592 0 2
+SCAN 41592 1 2
+SCAN 41592 2 2
+SCAN 41592 3 2
+SCAN 41593 1 3
+SCAN 41593 2 3
+SCAN 41593 3 3
+SCAN 41636 0 3
+SCAN 43641 1 4
+SCAN 43641 2 4
+SCAN 43641 3 4
+SCAN 43646 1 5
+SCAN 43646 2 5
+SCAN 43646 3 5
+SCAN 43647 1 0
+SCAN 43647 2 0
+SCAN 43647 3 0
+SCAN 43684 0 5
+SCAN 43685 0 0
+FENCE 43723 1 0
+L2_AMO cycle=44146 bank=2 addr=0x00012100 port=0 tag=65 op=2 old=0 rhs=0 new=0
+L2_AMO cycle=44239 bank=2 addr=0x00012100 port=0 tag=1 op=2 old=0 rhs=0 new=0
+L2_AMO cycle=44332 bank=2 addr=0x00012100 port=0 tag=33 op=2 old=0 rhs=0 new=0
+L2_AMO cycle=44425 bank=2 addr=0x00012100 port=0 tag=1 op=2 old=0 rhs=0 new=0
+L2_AMO cycle=44575 bank=2 addr=0x00012100 port=0 tag=33 op=2 old=0 rhs=0 new=0
+L2_AMO cycle=44735 bank=2 addr=0x00012100 port=0 tag=1 op=2 old=0 rhs=0 new=0
+L2_AMO cycle=44831 bank=2 addr=0x00012100 port=0 tag=33 op=2 old=0 rhs=0 new=0
+L2_AMO cycle=44924 bank=2 addr=0x00012100 port=0 tag=1 op=2 old=0 rhs=0 new=0
+L2_AMO cycle=45017 bank=2 addr=0x00012100 port=0 tag=33 op=2 old=0 rhs=0 new=0
+L2_AMO cycle=45110 bank=2 addr=0x00012100 port=0 tag=1 op=2 old=0 rhs=0 new=0
+L2_AMO cycle=45203 bank=2 addr=0x00012100 port=0 tag=33 op=2 old=0 rhs=0 new=0
+L2_AMO cycle=45296 bank=2 addr=0x00012100 port=0 tag=1 op=2 old=0 rhs=0 new=0
+L2_AMO cycle=45389 bank=2 addr=0x00012100 port=0 tag=33 op=2 old=0 rhs=0 new=0
+L2_AMO cycle=45482 bank=2 addr=0x00012100 port=0 tag=1 op=2 old=0 rhs=0 new=0
+L2_AMO cycle=45575 bank=2 addr=0x00012100 port=0 tag=33 op=2 old=0 rhs=0 new=0
+L2_AMO cycle=45668 bank=2 addr=0x00012100 port=0 tag=1 op=2 old=0 rhs=0 new=0
+L2_AMO cycle=45761 bank=2 addr=0x00012100 port=0 tag=33 op=2 old=0 rhs=0 new=0
+L2_AMO cycle=45854 bank=2 addr=0x00012100 port=0 tag=1 op=2 old=0 rhs=0 new=0
+L2_AMO cycle=45947 bank=2 addr=0x00012100 port=0 tag=33 op=2 old=0 rhs=0 new=0
+L2_AMO cycle=46040 bank=2 addr=0x00012100 port=0 tag=1 op=2 old=0 rhs=0 new=0
+L2_AMO cycle=46133 bank=2 addr=0x00012100 port=0 tag=33 op=2 old=0 rhs=0 new=0
+L2_AMO cycle=46226 bank=2 addr=0x00012100 port=0 tag=1 op=2 old=0 rhs=0 new=0
+L2_AMO cycle=46319 bank=2 addr=0x00012100 port=0 tag=33 op=2 old=0 rhs=0 new=0
+L2_AMO cycle=46412 bank=2 addr=0x00012100 port=0 tag=1 op=2 old=0 rhs=0 new=0
+L2_AMO cycle=46505 bank=2 addr=0x00012100 port=0 tag=33 op=2 old=0 rhs=0 new=0
+L2_AMO cycle=46598 bank=2 addr=0x00012100 port=0 tag=1 op=2 old=0 rhs=0 new=0
+L2_AMO cycle=46691 bank=2 addr=0x00012100 port=0 tag=33 op=2 old=0 rhs=0 new=0
+L2_AMO cycle=46784 bank=2 addr=0x00012100 port=0 tag=1 op=2 old=0 rhs=0 new=0
+L2_AMO cycle=46877 bank=2 addr=0x00012100 port=0 tag=33 op=2 old=0 rhs=0 new=0
+L2_AMO cycle=46970 bank=2 addr=0x00012100 port=0 tag=1 op=2 old=0 rhs=0 new=0
+L2_AMO cycle=47063 bank=2 addr=0x00012100 port=0 tag=33 op=2 old=0 rhs=0 new=0
+L2_AMO cycle=47156 bank=2 addr=0x00012100 port=0 tag=1 op=2 old=0 rhs=0 new=0
+L2_AMO cycle=47249 bank=2 addr=0x00012100 port=0 tag=33 op=2 old=0 rhs=0 new=0
+L2_AMO cycle=47342 bank=2 addr=0x00012100 port=0 tag=1 op=2 old=0 rhs=0 new=0
+L2_AMO cycle=47435 bank=2 addr=0x00012100 port=0 tag=33 op=2 old=0 rhs=0 new=0
+L2_AMO cycle=47528 bank=2 addr=0x00012100 port=0 tag=1 op=2 old=0 rhs=0 new=0
+L2_AMO cycle=47621 bank=2 addr=0x00012100 port=0 tag=33 op=2 old=0 rhs=0 new=0
+L2_AMO cycle=47714 bank=2 addr=0x00012100 port=0 tag=1 op=2 old=0 rhs=0 new=0
+L2_AMO cycle=47807 bank=2 addr=0x00012100 port=0 tag=33 op=2 old=0 rhs=0 new=0
+L2_AMO cycle=47900 bank=2 addr=0x00012100 port=0 tag=1 op=2 old=0 rhs=0 new=0
+L2_AMO cycle=47993 bank=2 addr=0x00012100 port=0 tag=33 op=2 old=0 rhs=0 new=0
+L2_AMO cycle=48086 bank=2 addr=0x00012100 port=0 tag=1 op=2 old=0 rhs=0 new=0
+L2_AMO cycle=48179 bank=2 addr=0x00012100 port=0 tag=33 op=2 old=0 rhs=0 new=0
+L2_AMO cycle=48272 bank=2 addr=0x00012100 port=0 tag=1 op=2 old=0 rhs=0 new=0
+L2_AMO cycle=48365 bank=2 addr=0x00012100 port=0 tag=33 op=2 old=0 rhs=0 new=0
+L2_AMO cycle=48458 bank=2 addr=0x00012100 port=0 tag=1 op=2 old=0 rhs=0 new=0
+L2_AMO cycle=48551 bank=2 addr=0x00012100 port=0 tag=33 op=2 old=0 rhs=0 new=0
+L2_AMO cycle=48644 bank=2 addr=0x00012100 port=0 tag=1 op=2 old=0 rhs=0 new=0
+L2_AMO cycle=48737 bank=2 addr=0x00012100 port=0 tag=33 op=2 old=0 rhs=0 new=0
+L2_AMO cycle=48830 bank=2 addr=0x00012100 port=0 tag=1 op=2 old=0 rhs=0 new=0
+L2_AMO cycle=48923 bank=2 addr=0x00012100 port=0 tag=33 op=2 old=0 rhs=0 new=0
+L2_AMO cycle=49016 bank=2 addr=0x00012100 port=0 tag=1 op=2 old=0 rhs=0 new=0
+L2_AMO cycle=49109 bank=2 addr=0x00012100 port=0 tag=33 op=2 old=0 rhs=0 new=0
+L2_AMO cycle=49202 bank=2 addr=0x00012100 port=0 tag=1 op=2 old=0 rhs=0 new=0
+L2_AMO cycle=49295 bank=2 addr=0x00012100 port=0 tag=33 op=2 old=0 rhs=0 new=0
+L2_AMO cycle=49388 bank=2 addr=0x00012100 port=0 tag=1 op=2 old=0 rhs=0 new=0
+L2_AMO cycle=49481 bank=2 addr=0x00012100 port=0 tag=33 op=2 old=0 rhs=0 new=0
+L2_AMO cycle=49574 bank=2 addr=0x00012100 port=0 tag=1 op=2 old=0 rhs=0 new=0
+L2_AMO cycle=49667 bank=2 addr=0x00012100 port=0 tag=33 op=2 old=0 rhs=0 new=0
+L2_AMO cycle=49760 bank=2 addr=0x00012100 port=0 tag=1 op=2 old=0 rhs=0 new=0
+L2_AMO cycle=49853 bank=2 addr=0x00012100 port=0 tag=33 op=2 old=0 rhs=0 new=0
+L2_AMO cycle=49946 bank=2 addr=0x00012100 port=0 tag=1 op=2 old=0 rhs=0 new=0
+L2_AMO cycle=50039 bank=2 addr=0x00012100 port=0 tag=33 op=2 old=0 rhs=0 new=0
+L2_AMO cycle=50132 bank=2 addr=0x00012100 port=0 tag=1 op=2 old=0 rhs=0 new=0
+L2_AMO cycle=50225 bank=2 addr=0x00012100 port=0 tag=33 op=2 old=0 rhs=0 new=0
+L2_AMO cycle=50318 bank=2 addr=0x00012100 port=0 tag=1 op=2 old=0 rhs=0 new=0
+L2_AMO cycle=50411 bank=2 addr=0x00012100 port=0 tag=33 op=2 old=0 rhs=0 new=0
+L2_AMO cycle=50504 bank=2 addr=0x00012100 port=0 tag=1 op=2 old=0 rhs=0 new=0
+L2_AMO cycle=50597 bank=2 addr=0x00012100 port=0 tag=33 op=2 old=0 rhs=0 new=0
+L2_AMO cycle=50690 bank=2 addr=0x00012100 port=0 tag=1 op=2 old=0 rhs=0 new=0
+L2_AMO cycle=50783 bank=2 addr=0x00012100 port=0 tag=33 op=2 old=0 rhs=0 new=0
+L2_AMO cycle=50876 bank=2 addr=0x00012100 port=0 tag=1 op=2 old=0 rhs=0 new=0
+L2_AMO cycle=50969 bank=2 addr=0x00012100 port=0 tag=33 op=2 old=0 rhs=0 new=0
+L2_AMO cycle=51062 bank=2 addr=0x00012100 port=0 tag=1 op=2 old=0 rhs=0 new=0
+L2_AMO cycle=51155 bank=2 addr=0x00012100 port=0 tag=33 op=2 old=0 rhs=0 new=0
+L2_AMO cycle=51248 bank=2 addr=0x00012100 port=0 tag=1 op=2 old=0 rhs=0 new=0
+L2_AMO cycle=51341 bank=2 addr=0x00012100 port=0 tag=33 op=2 old=0 rhs=0 new=0
+L2_AMO cycle=51434 bank=2 addr=0x00012100 port=0 tag=1 op=2 old=0 rhs=0 new=0
+FENCE 51485 1 1
+SCAN 51492 0 2
+SCAN 51492 1 2
+SCAN 51492 2 2
+SCAN 51492 3 2
+SCAN 51493 0 3
+SCAN 51493 1 3
+SCAN 51493 2 3
+SCAN 51493 3 3
+SCAN 53541 1 4
+SCAN 53541 2 4
+SCAN 53541 3 4
+SCAN 53546 1 5
+SCAN 53546 2 5
+SCAN 53546 3 5
+SCAN 53547 1 0
+SCAN 53547 2 0
+SCAN 53547 3 0
+SCAN 53605 0 5
+SCAN 53606 0 0
+SCAN 53610 0 2
+SCAN 53610 1 2
+SCAN 53610 2 2
+SCAN 53610 3 2
+SCAN 53611 1 3
+SCAN 53611 2 3
+SCAN 53611 3 3
+SCAN 53654 0 3
+SCAN 55659 1 4
+SCAN 55659 2 4
+SCAN 55659 3 4
+SCAN 55664 1 5
+SCAN 55664 2 5
+SCAN 55664 3 5
+SCAN 55665 1 0
+SCAN 55665 2 0
+SCAN 55665 3 0
+SCAN 55702 0 5
+SCAN 55703 0 0
+FENCE 55741 1 0
+L2_AMO cycle=55745 bank=2 addr=0x00012100 port=0 tag=33 op=2 old=0 rhs=0 new=0
+L2_AMO cycle=55838 bank=2 addr=0x00012100 port=0 tag=1 op=2 old=0 rhs=0 new=0
+L2_AMO cycle=55931 bank=2 addr=0x00012100 port=0 tag=33 op=2 old=0 rhs=0 new=0
+L2_AMO cycle=56024 bank=2 addr=0x00012100 port=0 tag=1 op=2 old=0 rhs=0 new=0
+L2_AMO cycle=56078 bank=2 addr=0x00012100 port=2 tag=33 op=3 old=0 rhs=1 new=1
+L2_AMO cycle=56117 bank=2 addr=0x00012100 port=0 tag=33 op=2 old=1 rhs=0 new=1
+L2_AMO cycle=56370 bank=1 addr=0x00012080 port=2 tag=1 op=2 old=2 rhs=0 new=2
+FENCE 56676 1 1
+SCAN 56683 0 2
+SCAN 56683 1 2
+SCAN 56683 2 2
+SCAN 56683 3 2
+SCAN 56783 0 3
+SCAN 56799 2 3
+SCAN 56807 1 3
+SCAN 56815 3 3
+SCAN 58831 0 5
+SCAN 58832 0 0
+SCAN 58847 2 4
+SCAN 58852 2 5
+SCAN 58853 2 0
+SCAN 58855 1 4
+SCAN 58860 1 5
+SCAN 58861 1 0
+SCAN 58863 3 4
+SCAN 58868 3 5
+SCAN 58869 3 0
+SCAN 58873 0 2
+SCAN 58873 1 2
+SCAN 58873 2 2
+SCAN 58873 3 2
+SCAN 58874 1 3
+SCAN 58874 2 3
+SCAN 58874 3 3
+SCAN 58917 0 3
+SCAN 60922 1 4
+SCAN 60922 2 4
+SCAN 60922 3 4
+SCAN 60927 1 5
+SCAN 60927 2 5
+SCAN 60927 3 5
+SCAN 60928 1 0
+SCAN 60928 2 0
+SCAN 60928 3 0
+SCAN 60965 0 5
+SCAN 60966 0 0
+FENCE 61003 1 0
+L2_AMO cycle=62572 bank=3 addr=0x00012180 port=0 tag=129 op=2 old=0 rhs=0 new=0
+L2_AMO cycle=62665 bank=3 addr=0x00012180 port=0 tag=33 op=2 old=0 rhs=0 new=0
+L2_AMO cycle=62758 bank=3 addr=0x00012180 port=0 tag=65 op=2 old=0 rhs=0 new=0
+L2_AMO cycle=62851 bank=3 addr=0x00012180 port=0 tag=1 op=2 old=0 rhs=0 new=0
+L2_AMO cycle=62944 bank=3 addr=0x00012180 port=0 tag=33 op=2 old=0 rhs=0 new=0
+L2_AMO cycle=63037 bank=3 addr=0x00012180 port=0 tag=1 op=2 old=0 rhs=0 new=0
+L2_AMO cycle=63130 bank=3 addr=0x00012180 port=0 tag=33 op=2 old=0 rhs=0 new=0
+L2_AMO cycle=63223 bank=3 addr=0x00012180 port=0 tag=1 op=2 old=0 rhs=0 new=0
+L2_AMO cycle=63316 bank=3 addr=0x00012180 port=0 tag=33 op=2 old=0 rhs=0 new=0
+L2_AMO cycle=63409 bank=3 addr=0x00012180 port=0 tag=1 op=2 old=0 rhs=0 new=0
+L2_AMO cycle=63502 bank=3 addr=0x00012180 port=0 tag=33 op=2 old=0 rhs=0 new=0
+L2_AMO cycle=63595 bank=3 addr=0x00012180 port=0 tag=1 op=2 old=0 rhs=0 new=0
+L2_AMO cycle=63688 bank=3 addr=0x00012180 port=0 tag=33 op=2 old=0 rhs=0 new=0
+L2_AMO cycle=63781 bank=3 addr=0x00012180 port=0 tag=1 op=2 old=0 rhs=0 new=0
+L2_AMO cycle=63874 bank=3 addr=0x00012180 port=0 tag=33 op=2 old=0 rhs=0 new=0
+L2_AMO cycle=63967 bank=3 addr=0x00012180 port=0 tag=1 op=2 old=0 rhs=0 new=0
+L2_AMO cycle=64060 bank=3 addr=0x00012180 port=0 tag=33 op=2 old=0 rhs=0 new=0
+L2_AMO cycle=64153 bank=3 addr=0x00012180 port=0 tag=1 op=2 old=0 rhs=0 new=0
+L2_AMO cycle=64246 bank=3 addr=0x00012180 port=0 tag=33 op=2 old=0 rhs=0 new=0
+L2_AMO cycle=64339 bank=3 addr=0x00012180 port=0 tag=1 op=2 old=0 rhs=0 new=0
+L2_AMO cycle=64432 bank=3 addr=0x00012180 port=0 tag=33 op=2 old=0 rhs=0 new=0
+L2_AMO cycle=64525 bank=3 addr=0x00012180 port=0 tag=1 op=2 old=0 rhs=0 new=0
+L2_AMO cycle=64618 bank=3 addr=0x00012180 port=0 tag=33 op=2 old=0 rhs=0 new=0
+L2_AMO cycle=64711 bank=3 addr=0x00012180 port=0 tag=1 op=2 old=0 rhs=0 new=0
+L2_AMO cycle=64804 bank=3 addr=0x00012180 port=0 tag=33 op=2 old=0 rhs=0 new=0
+L2_AMO cycle=64897 bank=3 addr=0x00012180 port=0 tag=1 op=2 old=0 rhs=0 new=0
+L2_AMO cycle=64990 bank=3 addr=0x00012180 port=0 tag=33 op=2 old=0 rhs=0 new=0
+L2_AMO cycle=65083 bank=3 addr=0x00012180 port=0 tag=1 op=2 old=0 rhs=0 new=0
+L2_AMO cycle=65176 bank=3 addr=0x00012180 port=0 tag=33 op=2 old=0 rhs=0 new=0
+L2_AMO cycle=65269 bank=3 addr=0x00012180 port=0 tag=1 op=2 old=0 rhs=0 new=0
+L2_AMO cycle=65362 bank=3 addr=0x00012180 port=0 tag=33 op=2 old=0 rhs=0 new=0
+L2_AMO cycle=65455 bank=3 addr=0x00012180 port=0 tag=1 op=2 old=0 rhs=0 new=0
+L2_AMO cycle=65548 bank=3 addr=0x00012180 port=0 tag=33 op=2 old=0 rhs=0 new=0
+L2_AMO cycle=65641 bank=3 addr=0x00012180 port=0 tag=1 op=2 old=0 rhs=0 new=0
+L2_AMO cycle=65734 bank=3 addr=0x00012180 port=0 tag=33 op=2 old=0 rhs=0 new=0
+L2_AMO cycle=65827 bank=3 addr=0x00012180 port=0 tag=1 op=2 old=0 rhs=0 new=0
+L2_AMO cycle=65920 bank=3 addr=0x00012180 port=0 tag=33 op=2 old=0 rhs=0 new=0
+L2_AMO cycle=66013 bank=3 addr=0x00012180 port=0 tag=1 op=2 old=0 rhs=0 new=0
+L2_AMO cycle=66106 bank=3 addr=0x00012180 port=0 tag=33 op=2 old=0 rhs=0 new=0
+L2_AMO cycle=66199 bank=3 addr=0x00012180 port=0 tag=1 op=2 old=0 rhs=0 new=0
+L2_AMO cycle=66292 bank=3 addr=0x00012180 port=0 tag=33 op=2 old=0 rhs=0 new=0
+L2_AMO cycle=66385 bank=3 addr=0x00012180 port=0 tag=1 op=2 old=0 rhs=0 new=0
+L2_AMO cycle=66478 bank=3 addr=0x00012180 port=0 tag=33 op=2 old=0 rhs=0 new=0
+L2_AMO cycle=66571 bank=3 addr=0x00012180 port=0 tag=1 op=2 old=0 rhs=0 new=0
+L2_AMO cycle=66665 bank=3 addr=0x00012180 port=0 tag=33 op=2 old=0 rhs=0 new=0
+L2_AMO cycle=66758 bank=3 addr=0x00012180 port=0 tag=1 op=2 old=0 rhs=0 new=0
+L2_AMO cycle=66851 bank=3 addr=0x00012180 port=0 tag=33 op=2 old=0 rhs=0 new=0
+L2_AMO cycle=66944 bank=3 addr=0x00012180 port=0 tag=1 op=2 old=0 rhs=0 new=0
+L2_AMO cycle=67037 bank=3 addr=0x00012180 port=0 tag=33 op=2 old=0 rhs=0 new=0
+L2_AMO cycle=67130 bank=3 addr=0x00012180 port=0 tag=1 op=2 old=0 rhs=0 new=0
+L2_AMO cycle=67223 bank=3 addr=0x00012180 port=0 tag=33 op=2 old=0 rhs=0 new=0
+L2_AMO cycle=67316 bank=3 addr=0x00012180 port=0 tag=1 op=2 old=0 rhs=0 new=0
+L2_AMO cycle=67409 bank=3 addr=0x00012180 port=0 tag=33 op=2 old=0 rhs=0 new=0
+L2_AMO cycle=67502 bank=3 addr=0x00012180 port=0 tag=1 op=2 old=0 rhs=0 new=0
+L2_AMO cycle=67595 bank=3 addr=0x00012180 port=0 tag=33 op=2 old=0 rhs=0 new=0
+L2_AMO cycle=67688 bank=3 addr=0x00012180 port=0 tag=1 op=2 old=0 rhs=0 new=0
+L2_AMO cycle=67781 bank=3 addr=0x00012180 port=0 tag=33 op=2 old=0 rhs=0 new=0
+L2_AMO cycle=67874 bank=3 addr=0x00012180 port=0 tag=1 op=2 old=0 rhs=0 new=0
+L2_AMO cycle=67967 bank=3 addr=0x00012180 port=0 tag=33 op=2 old=0 rhs=0 new=0
+L2_AMO cycle=68060 bank=3 addr=0x00012180 port=0 tag=1 op=2 old=0 rhs=0 new=0
+L2_AMO cycle=68153 bank=3 addr=0x00012180 port=0 tag=33 op=2 old=0 rhs=0 new=0
+L2_AMO cycle=68246 bank=3 addr=0x00012180 port=0 tag=1 op=2 old=0 rhs=0 new=0
+L2_AMO cycle=68339 bank=3 addr=0x00012180 port=0 tag=33 op=2 old=0 rhs=0 new=0
+L2_AMO cycle=68432 bank=3 addr=0x00012180 port=0 tag=1 op=2 old=0 rhs=0 new=0
+L2_AMO cycle=68525 bank=3 addr=0x00012180 port=0 tag=33 op=2 old=0 rhs=0 new=0
+L2_AMO cycle=68618 bank=3 addr=0x00012180 port=0 tag=1 op=2 old=0 rhs=0 new=0
+L2_AMO cycle=68711 bank=3 addr=0x00012180 port=0 tag=33 op=2 old=0 rhs=0 new=0
+L2_AMO cycle=68804 bank=3 addr=0x00012180 port=0 tag=1 op=2 old=0 rhs=0 new=0
+FENCE 68864 1 1
+SCAN 68871 0 2
+SCAN 68871 1 2
+SCAN 68871 2 2
+SCAN 68871 3 2
+SCAN 68872 0 3
+SCAN 68872 1 3
+SCAN 68872 2 3
+SCAN 68872 3 3
+SCAN 70934 0 5
+SCAN 70935 0 0
+SCAN 70936 2 4
+SCAN 70936 3 4
+SCAN 70941 2 5
+SCAN 70941 3 5
+SCAN 70942 2 0
+SCAN 70942 3 0
+SCAN 70999 1 4
+SCAN 71004 1 5
+SCAN 71005 1 0
+SCAN 71009 0 2
+SCAN 71009 1 2
+SCAN 71009 2 2
+SCAN 71009 3 2
+SCAN 71010 1 3
+SCAN 71010 2 3
+SCAN 71010 3 3
+SCAN 71039 0 3
+SCAN 73058 1 4
+SCAN 73058 2 4
+SCAN 73058 3 4
+SCAN 73063 1 5
+SCAN 73063 2 5
+SCAN 73063 3 5
+SCAN 73064 1 0
+SCAN 73064 2 0
+SCAN 73064 3 0
+SCAN 73087 0 5
+SCAN 73088 0 0
+FENCE 73126 1 0
+L2_AMO cycle=73130 bank=3 addr=0x00012180 port=0 tag=33 op=2 old=0 rhs=0 new=0
+L2_AMO cycle=73223 bank=3 addr=0x00012180 port=0 tag=1 op=2 old=0 rhs=0 new=0
+L2_AMO cycle=73316 bank=3 addr=0x00012180 port=0 tag=33 op=2 old=0 rhs=0 new=0
+L2_AMO cycle=73409 bank=3 addr=0x00012180 port=0 tag=1 op=2 old=0 rhs=0 new=0
+L2_AMO cycle=73424 bank=3 addr=0x00012180 port=2 tag=33 op=3 old=0 rhs=2 new=2
+L2_AMO cycle=73502 bank=3 addr=0x00012180 port=0 tag=33 op=2 old=2 rhs=0 new=2
+L2_AMO cycle=73716 bank=0 addr=0x00012000 port=2 tag=1 op=2 old=1 rhs=0 new=1
+L2_AMO cycle=73810 bank=0 addr=0x00012000 port=2 tag=33 op=2 old=1 rhs=0 new=1
+L2_AMO cycle=73904 bank=0 addr=0x00012000 port=2 tag=1 op=2 old=1 rhs=0 new=1
+L2_AMO cycle=73998 bank=0 addr=0x00012000 port=2 tag=33 op=2 old=1 rhs=0 new=1
+L2_AMO cycle=74092 bank=0 addr=0x00012000 port=2 tag=1 op=2 old=1 rhs=0 new=1
+L2_AMO cycle=74218 bank=0 addr=0x00012000 port=2 tag=33 op=2 old=1 rhs=0 new=1
+FENCE 74226 0 1
+SCAN 74252 0 2
+SCAN 74252 1 2
+SCAN 74252 2 2
+SCAN 74252 3 2
+SCAN 74309 2 3
+SCAN 74316 3 3
+SCAN 74326 0 3
+SCAN 74342 1 3
+SCAN 76361 2 4
+SCAN 76366 2 5
+SCAN 76367 2 0
+SCAN 76368 3 4
+SCAN 76373 3 5
+SCAN 76374 3 0
+SCAN 76378 0 5
+SCAN 76379 0 0
+SCAN 76394 1 4
+SCAN 76399 1 5
+SCAN 76400 1 0
+SCAN 76403 0 2
+SCAN 76403 1 2
+SCAN 76403 2 2
+SCAN 76403 3 2
+SCAN 76404 1 3
+SCAN 76404 2 3
+SCAN 76404 3 3
+SCAN 76434 0 3
+SCAN 78452 1 4
+SCAN 78452 2 4
+SCAN 78452 3 4
+SCAN 78457 1 5
+SCAN 78457 2 5
+SCAN 78457 3 5
+SCAN 78458 1 0
+SCAN 78458 2 0
+SCAN 78458 3 0
+SCAN 78482 0 5
+SCAN 78483 0 0
+SCAN 78492 0 2
+SCAN 78492 1 2
+SCAN 78492 2 2
+SCAN 78492 3 2
+SCAN 78493 1 3
+L2_AMO cycle=78525 bank=0 addr=0x00012000 port=2 tag=1 op=2 old=1 rhs=0 new=1
+SCAN 78526 0 3
+SCAN 78544 3 3
+SCAN 78559 2 3
+SCAN 80541 1 4
+SCAN 80546 1 5
+SCAN 80547 1 0
+SCAN 80574 0 5
+SCAN 80575 0 0
+SCAN 80592 3 4
+SCAN 80597 3 5
+SCAN 80598 3 0
+SCAN 80607 2 4
+SCAN 80612 2 5
+SCAN 80613 2 0
+SCAN 80616 0 2
+SCAN 80616 1 2
+SCAN 80616 2 2
+SCAN 80616 3 2
+SCAN 80617 1 3
+SCAN 80617 2 3
+SCAN 80617 3 3
+SCAN 80647 0 3
+SCAN 82665 1 4
+SCAN 82665 2 4
+SCAN 82665 3 4
+SCAN 82670 1 5
+SCAN 82670 2 5
+SCAN 82670 3 5
+SCAN 82671 1 0
+SCAN 82671 2 0
+SCAN 82671 3 0
+SCAN 82695 0 5
+SCAN 82696 0 0
+FENCE 82733 0 0
+L2_AMO cycle=82738 bank=0 addr=0x00012000 port=2 tag=33 op=2 old=1 rhs=0 new=1
+FENCE 82783 0 1
+L2_AMO cycle=82832 bank=0 addr=0x00012000 port=2 tag=1 op=2 old=1 rhs=0 new=1
+SCAN 82888 0 2
+SCAN 82888 1 2
+SCAN 82888 2 2
+SCAN 82888 3 2
+SCAN 83035 0 3
+SCAN 83051 2 3
+SCAN 83059 1 3
+SCAN 83067 3 3
+SCAN 85087 0 5
+SCAN 85088 0 0
+SCAN 85103 2 4
+SCAN 85108 2 5
+SCAN 85109 2 0
+SCAN 85110 1 4
+SCAN 85115 1 5
+SCAN 85116 1 0
+SCAN 85118 3 4
+SCAN 85123 3 5
+SCAN 85124 3 0
+SCAN 85128 0 2
+SCAN 85128 1 2
+SCAN 85128 2 2
+SCAN 85128 3 2
+SCAN 85129 2 3
+L2_AMO cycle=85166 bank=0 addr=0x00012000 port=2 tag=33 op=2 old=1 rhs=0 new=1
+SCAN 85167 0 3
+SCAN 85168 1 3
+SCAN 85175 3 3
+SCAN 87177 2 4
+SCAN 87182 2 5
+SCAN 87183 2 0
+SCAN 87215 0 5
+SCAN 87216 0 0
+SCAN 87216 1 4
+SCAN 87221 1 5
+SCAN 87222 1 0
+SCAN 87223 3 4
+SCAN 87228 3 5
+SCAN 87229 3 0
+SCAN 87233 0 2
+SCAN 87233 1 2
+SCAN 87233 2 2
+SCAN 87233 3 2
+SCAN 87234 1 3
+SCAN 87234 2 3
+SCAN 87234 3 3
+SCAN 87263 0 3
+SCAN 89282 1 4
+SCAN 89282 2 4
+SCAN 89282 3 4
+SCAN 89287 1 5
+SCAN 89287 2 5
+SCAN 89287 3 5
+SCAN 89288 1 0
+SCAN 89288 2 0
+SCAN 89288 3 0
+SCAN 89311 0 5
+SCAN 89312 0 0
+FENCE 89348 0 0
+L2_AMO cycle=89354 bank=0 addr=0x00012000 port=2 tag=1 op=2 old=1 rhs=0 new=1
+FENCE 89394 0 1
+L2_AMO cycle=89473 bank=0 addr=0x00012000 port=2 tag=33 op=2 old=1 rhs=0 new=1
+SCAN 89502 0 2
+SCAN 89502 1 2
+SCAN 89502 2 2
+SCAN 89502 3 2
+SCAN 89603 3 3
+SCAN 89605 2 3
+SCAN 89618 0 3
+SCAN 89634 1 3
+SCAN 91651 3 4
+SCAN 91653 2 4
+SCAN 91656 3 5
+SCAN 91657 3 0
+SCAN 91658 2 5
+SCAN 91659 2 0
+SCAN 91668 0 5
+SCAN 91669 0 0
+SCAN 91684 1 4
+SCAN 91689 1 5
+SCAN 91690 1 0
+SCAN 91693 0 2
+SCAN 91693 1 2
+SCAN 91693 2 2
+SCAN 91693 3 2
+SCAN 91694 1 3
+SCAN 91694 2 3
+SCAN 91694 3 3
+SCAN 91724 0 3
+SCAN 93742 1 4
+SCAN 93742 2 4
+SCAN 93742 3 4
+SCAN 93747 1 5
+SCAN 93747 2 5
+SCAN 93747 3 5
+SCAN 93748 1 0
+SCAN 93748 2 0
+SCAN 93748 3 0
+SCAN 93772 0 5
+SCAN 93773 0 0
+SCAN 93782 0 2
+SCAN 93782 1 2
+SCAN 93782 2 2
+SCAN 93782 3 2
+SCAN 93783 1 3
+L2_AMO cycle=93823 bank=0 addr=0x00012000 port=2 tag=1 op=2 old=1 rhs=0 new=1
+SCAN 93824 0 3
+SCAN 93842 3 3
+SCAN 93850 2 3
+SCAN 95831 1 4
+SCAN 95836 1 5
+SCAN 95837 1 0
+SCAN 95872 0 5
+SCAN 95873 0 0
+SCAN 95890 3 4
+SCAN 95895 3 5
+SCAN 95896 3 0
+SCAN 95898 2 4
+SCAN 95903 2 5
+SCAN 95904 2 0
+SCAN 95908 0 2
+SCAN 95908 1 2
+SCAN 95908 2 2
+SCAN 95908 3 2
+SCAN 95909 1 3
+SCAN 95909 2 3
+L2_AMO cycle=95911 bank=0 addr=0x00012000 port=2 tag=33 op=2 old=1 rhs=0 new=1
+SCAN 95938 0 3
+SCAN 95943 3 3
+SCAN 97957 1 4
+SCAN 97957 2 4
+SCAN 97962 1 5
+SCAN 97962 2 5
+SCAN 97963 1 0
+SCAN 97963 2 0
+SCAN 97986 0 5
+SCAN 97987 0 0
+SCAN 97991 3 4
+SCAN 97996 3 5
+SCAN 97997 3 0
+FENCE 98034 0 0
+L2_AMO cycle=98039 bank=0 addr=0x00012000 port=2 tag=1 op=2 old=1 rhs=0 new=1
+FENCE 98066 0 1
+SCAN 98073 0 2
+SCAN 98073 1 2
+SCAN 98073 2 2
+SCAN 98073 3 2
+SCAN 98156 0 3
+SCAN 98158 2 3
+SCAN 98160 1 3
+SCAN 98165 3 3
+SCAN 100204 0 5
+SCAN 100205 0 0
+SCAN 100206 2 4
+SCAN 100208 1 4
+SCAN 100211 2 5
+SCAN 100212 2 0
+SCAN 100213 1 5
+SCAN 100213 3 4
+SCAN 100214 1 0
+SCAN 100218 3 5
+SCAN 100219 3 0
+SCAN 100222 0 2
+SCAN 100222 1 2
+SCAN 100222 2 2
+SCAN 100222 3 2
+SCAN 100223 1 3
+SCAN 100223 2 3
+SCAN 100223 3 3
+SCAN 100253 0 3
+SCAN 102271 1 4
+SCAN 102271 2 4
+SCAN 102271 3 4
+SCAN 102276 1 5
+SCAN 102276 2 5
+SCAN 102276 3 5
+SCAN 102277 1 0
+SCAN 102277 2 0
+SCAN 102277 3 0
+SCAN 102301 0 5
+SCAN 102302 0 0
+SCAN 102306 0 2
+SCAN 102306 1 2
+SCAN 102306 2 2
+SCAN 102306 3 2
+SCAN 102307 1 3
+SCAN 102307 2 3
+L2_AMO cycle=102344 bank=0 addr=0x00012000 port=2 tag=33 op=2 old=1 rhs=0 new=1
+SCAN 102345 0 3
+SCAN 102346 3 3
+SCAN 104355 1 4
+SCAN 104355 2 4
+SCAN 104360 1 5
+SCAN 104360 2 5
+SCAN 104361 1 0
+SCAN 104361 2 0
+SCAN 104393 0 5
+SCAN 104394 0 0
+SCAN 104394 3 4
+SCAN 104399 3 5
+SCAN 104400 3 0
+SCAN 104403 0 2
+SCAN 104403 1 2
+SCAN 104403 2 2
+SCAN 104403 3 2
+SCAN 104404 1 3
+SCAN 104404 2 3
+SCAN 104404 3 3
+SCAN 104434 0 3
+SCAN 106452 1 4
+SCAN 106452 2 4
+SCAN 106452 3 4
+SCAN 106457 1 5
+SCAN 106457 2 5
+SCAN 106457 3 5
+SCAN 106458 1 0
+SCAN 106458 2 0
+SCAN 106458 3 0
+SCAN 106482 0 5
+SCAN 106483 0 0
+FENCE 106520 0 0
+L2_AMO cycle=106525 bank=0 addr=0x00012000 port=2 tag=1 op=2 old=1 rhs=0 new=1
+L2_AMO cycle=106619 bank=0 addr=0x00012000 port=2 tag=33 op=2 old=1 rhs=0 new=1
+L2_AMO cycle=106713 bank=0 addr=0x00012000 port=2 tag=1 op=2 old=1 rhs=0 new=1
+L2_AMO cycle=106738 bank=0 addr=0x00012000 port=0 tag=33 op=3 old=1 rhs=3 new=3
+L2_AMO cycle=106807 bank=0 addr=0x00012000 port=2 tag=33 op=2 old=3 rhs=0 new=3
+L2_AMO cycle=106888 bank=1 addr=0x00012080 port=0 tag=129 op=3 old=2 rhs=4 new=4
+FENCE 107113 1 1
+SCAN 107120 0 2
+SCAN 107120 1 2
+SCAN 107120 2 2
+SCAN 107120 3 2
+SCAN 107121 0 3
+SCAN 107121 1 3
+SCAN 107121 3 3
+SCAN 107141 2 3
+SCAN 109169 0 5
+SCAN 109169 1 4
+SCAN 109169 3 4
+SCAN 109170 0 0
+SCAN 109174 1 5
+SCAN 109174 3 5
+SCAN 109175 1 0
+SCAN 109175 3 0
+SCAN 109189 2 4
+SCAN 109194 2 5
+SCAN 109195 2 0
+SCAN 109199 0 2
+SCAN 109199 1 2
+SCAN 109199 2 2
+SCAN 109199 3 2
+SCAN 109200 1 3
+SCAN 109200 2 3
+SCAN 109200 3 3
+SCAN 109243 0 3
+SCAN 111248 1 4
+SCAN 111248 2 4
+SCAN 111248 3 4
+SCAN 111253 1 5
+SCAN 111253 2 5
+SCAN 111253 3 5
+SCAN 111254 1 0
+SCAN 111254 2 0
+SCAN 111254 3 0
+SCAN 111291 0 5
+SCAN 111292 0 0
+FENCE 111329 1 0
+ACTIVE 112651 0 0
+FENCE 118746 1 1
+SCAN 118753 0 2
+SCAN 118753 1 2
+SCAN 118753 2 2
+SCAN 118753 3 2
+SCAN 118754 0 3
+SCAN 118754 1 3
+SCAN 118754 2 3
+SCAN 118754 3 3
+SCAN 120802 1 4
+SCAN 120802 3 4
+SCAN 120803 0 5
+SCAN 120804 0 0
+SCAN 120807 1 5
+SCAN 120807 3 5
+SCAN 120808 1 0
+SCAN 120808 3 0
+SCAN 120866 2 4
+SCAN 120871 2 5
+SCAN 120872 2 0
+SCAN 120876 0 2
+SCAN 120876 1 2
+SCAN 120876 2 2
+SCAN 120876 3 2
+SCAN 120877 1 3
+SCAN 120877 2 3
+SCAN 120877 3 3
+SCAN 120920 0 3
+SCAN 122925 1 4
+SCAN 122925 2 4
+SCAN 122925 3 4
+SCAN 122930 1 5
+SCAN 122930 2 5
+SCAN 122930 3 5
+SCAN 122931 1 0
+SCAN 122931 2 0
+SCAN 122931 3 0
+SCAN 122968 0 5
+SCAN 122969 0 0
+FENCE 123007 1 0
+L2_AMO cycle=123333 bank=2 addr=0x00012100 port=2 tag=33 op=3 old=1 rhs=3 new=3
+L2_AMO cycle=123597 bank=1 addr=0x00012080 port=2 tag=1 op=2 old=4 rhs=0 new=4
+FENCE 123903 1 1
+SCAN 123910 0 2
+SCAN 123910 1 2
+SCAN 123910 2 2
+SCAN 123910 3 2
+SCAN 123911 0 3
+SCAN 123911 1 3
+SCAN 123911 2 3
+SCAN 123911 3 3
+SCAN 125959 0 5
+SCAN 125959 1 4
+SCAN 125959 2 4
+SCAN 125959 3 4
+SCAN 125960 0 0
+SCAN 125964 1 5
+SCAN 125964 2 5
+SCAN 125964 3 5
+SCAN 125965 1 0
+SCAN 125965 2 0
+SCAN 125965 3 0
+SCAN 125969 0 2
+SCAN 125969 1 2
+SCAN 125969 2 2
+SCAN 125969 3 2
+SCAN 125970 1 3
+SCAN 125970 2 3
+SCAN 125970 3 3
+SCAN 125999 0 3
+SCAN 128018 1 4
+SCAN 128018 2 4
+SCAN 128018 3 4
+SCAN 128023 1 5
+SCAN 128023 2 5
+SCAN 128023 3 5
+SCAN 128024 1 0
+SCAN 128024 2 0
+SCAN 128024 3 0
+SCAN 128047 0 5
+SCAN 128048 0 0
+FENCE 128086 1 0
+FENCE 135496 1 1
+SCAN 135503 0 2
+SCAN 135503 1 2
+SCAN 135503 2 2
+SCAN 135503 3 2
+SCAN 135504 0 3
+SCAN 135504 1 3
+SCAN 135504 2 3
+SCAN 135504 3 3
+SCAN 137552 0 5
+SCAN 137552 1 4
+SCAN 137552 2 4
+SCAN 137553 0 0
+SCAN 137557 1 5
+SCAN 137557 2 5
+SCAN 137558 1 0
+SCAN 137558 2 0
+SCAN 137616 3 4
+SCAN 137621 3 5
+SCAN 137622 3 0
+SCAN 137626 0 2
+SCAN 137626 1 2
+SCAN 137626 2 2
+SCAN 137626 3 2
+SCAN 137627 1 3
+SCAN 137627 2 3
+SCAN 137627 3 3
+SCAN 137656 0 3
+SCAN 139675 1 4
+SCAN 139675 2 4
+SCAN 139675 3 4
+SCAN 139680 1 5
+SCAN 139680 2 5
+SCAN 139680 3 5
+SCAN 139681 1 0
+SCAN 139681 2 0
+SCAN 139681 3 0
+SCAN 139704 0 5
+SCAN 139705 0 0
+FENCE 139743 1 0
+L2_AMO cycle=140055 bank=3 addr=0x00012180 port=2 tag=33 op=3 old=2 rhs=4 new=4
+ACTIVE 141869 1 0
+RUN_END 141870 busy=0
+SCAN 141877 0 2
+SCAN 141877 1 2
+SCAN 141877 2 2
+SCAN 141877 3 2
+SCAN 141878 0 3
+SCAN 141878 1 3
+SCAN 141878 2 3
+SCAN 141878 3 3
+SCAN 143926 0 5
+SCAN 143926 2 4
+SCAN 143926 3 4
+SCAN 143927 0 0
+SCAN 143927 1 4
+SCAN 143931 2 5
+SCAN 143931 3 5
+SCAN 143932 1 5
+SCAN 143932 2 0
+SCAN 143932 3 0
+SCAN 143933 1 0
+SCAN 144059 0 2
+SCAN 144059 1 2
+SCAN 144059 2 2
+SCAN 144059 3 2
+SCAN 144060 0 3
+SCAN 144060 1 3
+SCAN 144060 2 3
+SCAN 144060 3 3
+SCAN 146108 0 5
+SCAN 146108 1 4
+SCAN 146108 2 4
+SCAN 146108 3 4
+SCAN 146109 0 0
+SCAN 146113 1 5
+SCAN 146113 2 5
+SCAN 146113 3 5
+SCAN 146114 1 0
+SCAN 146114 2 0
+SCAN 146114 3 0
+SCAN 146164 0 2
+SCAN 146164 1 2
+SCAN 146164 2 2
+SCAN 146164 3 2
+SCAN 146165 0 3
+SCAN 146165 1 3
+SCAN 146165 2 3
+SCAN 146165 3 3
+SCAN 148213 0 5
+SCAN 148213 1 4
+SCAN 148213 2 4
+SCAN 148213 3 4
+SCAN 148214 0 0
+SCAN 148218 1 5
+SCAN 148218 2 5
+SCAN 148218 3 5
+SCAN 148219 1 0
+SCAN 148219 2 0
+SCAN 148219 3 0
+SCAN 148331 0 2
+SCAN 148331 1 2
+SCAN 148331 2 2
+SCAN 148331 3 2
+SCAN 148332 0 3
+SCAN 148332 1 3
+SCAN 148332 2 3
+SCAN 148332 3 3
+SCAN 150380 0 5
+SCAN 150380 1 4
+SCAN 150380 2 4
+SCAN 150380 3 4
+SCAN 150381 0 0
+SCAN 150385 1 5
+SCAN 150385 2 5
+SCAN 150385 3 5
+SCAN 150386 1 0
+SCAN 150386 2 0
+SCAN 150386 3 0
+PLACEMENT requested=0,1
+STAGES core0=0 core1=1 tiles0=4 tiles1=4 wait0=23641 wait1=70405 tcu0=512 tcu1=0
+RESULT mode=split M=64 N=128 K=16 seed=1 cycles=112499 cycles1=141716 output_hash=8943531074603557669 errors=0 slot_errors=0 flag_errors=0 positive=3994 negative=3999 zero=199
+PASSED!

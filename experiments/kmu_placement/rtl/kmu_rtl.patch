@@ -1,0 +1,201 @@
+diff --git a/hw/rtl/VX_kmu.sv b/hw/rtl/VX_kmu.sv
+--- a/hw/rtl/VX_kmu.sv
++++ b/hw/rtl/VX_kmu.sv
+@@ -235,6 +235,48 @@
+         end
+     end
+ 
++    // DCR_KMU_CTA_PAIR packs one-based global core IDs for CTA0 (low half)
++    // and CTA1 (high half). A mapping is consumed on the next start, even
++    // when that launch's geometry does not support placement.
++    localparam NUM_PHYSICAL_CORES = `VX_CFG_NUM_CLUSTERS * `VX_CFG_NUM_CORES;
++    wire [15:0] pair_first  = dcr_req_data[15:0];
++    wire [15:0] pair_second = dcr_req_data[31:16];
++    wire write_pair = dcr_req_valid && dcr_req_rw && (dcr_req_addr == `VX_DCR_KMU_CTA_PAIR);
++    wire valid_pair = (pair_first != 0) && (pair_second != 0) && (pair_first != pair_second)
++                   && (32'(pair_first) <= NUM_PHYSICAL_CORES)
++                   && (32'(pair_second) <= NUM_PHYSICAL_CORES);
++    wire pair_grid = (dcr_grid_dim[0] == 2) && (dcr_grid_dim[1] == 1)
++                  && (dcr_grid_dim[2] == 1) && first_is_last;
++
++    reg pending_pair, pinned;
++    reg [KMU_DEST_W-1:0] pending_first, pending_second;
++    reg [KMU_DEST_W-1:0] selected_core, second_core;
++    always_ff @(posedge clk) begin
++        if (reset) begin
++            pending_pair   <= 1'b0;
++            pending_first  <= '0;
++            pending_second <= '0;
++            pinned         <= 1'b0;
++            selected_core  <= '0;
++            second_core    <= '0;
++        end else begin
++            if (write_pair) begin
++                pending_pair   <= valid_pair;
++                pending_first  <= KMU_DEST_W'(pair_first - 16'd1);
++                pending_second <= KMU_DEST_W'(pair_second - 16'd1);
++            end else if (start) begin
++                pending_pair <= 1'b0;
++            end
++            if (start) begin
++                pinned        <= pending_pair && pair_grid;
++                selected_core <= (pending_pair && pair_grid) ? pending_first : '0;
++                second_core   <= (pending_pair && pair_grid) ? pending_second : '0;
++            end else if (kmu_bus_if_fire && pinned) begin
++                selected_core <= second_core;
++            end
++        end
++    end
++
+     // A cluster whose `eop` never arrives would hold the arbiters' lock forever,
+     // so the two derivations must agree on every beat.
+     `RUNTIME_ASSERT(~kmu_bus_if_fire || (is_last_r == group_complete),
+@@ -357,16 +399,16 @@
+     assign kmu_req.aligned_lmem_size = aligned_lmem_size_r;
+     assign kmu_req.args.compute = kmu_comp;
+ 
+-    // A compute message is one CLUSTER and carries no placement hint: the fan-out
+-    // drops its first member on any ready core and the lock keeps the rest with
+-    // it, so clusters -- not CTAs -- are what round-robin across the machine.
++    // Unpinned launches balance complete clusters. Explicitly placed two-CTA
++    // launches use the same dest route as fragments while retaining compute kind.
+     // `kind` is a tap of the payload tag so the arbiter routes without unpacking
+     // `data`.
+     assign kmu_bus_if.valid = running;
+     assign kmu_bus_if.data  = KMU_DATAW'(kmu_req);
+     assign kmu_bus_if.kind  = kmu_req.kind;
+     assign kmu_bus_if.eop   = is_last_r;
+-    assign kmu_bus_if.dest  = '0;
++    assign kmu_bus_if.pinned = pinned;
++    assign kmu_bus_if.dest   = selected_core;
+ 
+     assign busy = running | raster_start_r;
+ 
+diff --git a/hw/rtl/interfaces/VX_kmu_bus_if.sv b/hw/rtl/interfaces/VX_kmu_bus_if.sv
+--- a/hw/rtl/interfaces/VX_kmu_bus_if.sv
++++ b/hw/rtl/interfaces/VX_kmu_bus_if.sv
+@@ -38,13 +38,14 @@
+ // is bin->core affine — that affinity is what keeps same-pixel blend order
+ // correct — so a fragment message cannot be load-balanced the way a compute CTA
+ // can. Each fan-out level consumes its own slice of `dest` (KMU_DEST_LSB_*);
+-// compute launches ignore it and go to any ready output.
++// compute launches use this route only when explicitly pinned.
+ 
+ interface VX_kmu_bus_if import VX_gpu_pkg::*; ();
+     logic                   valid;
+     logic                   kind;   // KMU_KIND_COMPUTE | KMU_KIND_FRAGMENT
+     logic                   eop;    // last beat of the message
+-    logic [KMU_DEST_W-1:0]  dest;   // placement hint (fragment only)
++    logic                   pinned; // compute message has an explicit destination
++    logic [KMU_DEST_W-1:0]  dest;   // global core index
+     logic [KMU_DATAW-1:0]   data;   // beat 0 = kmu_req_t; payload beats = packed stamps
+     logic                   ready;
+ 
+@@ -52,6 +53,7 @@
+         output valid,
+         output kind,
+         output eop,
++        output pinned,
+         output dest,
+         output data,
+         input  ready
+@@ -61,6 +63,7 @@
+         input  valid,
+         input  kind,
+         input  eop,
++        input  pinned,
+         input  dest,
+         input  data,
+         output ready
+diff --git a/hw/rtl/core/VX_kmu_bus_arb.sv b/hw/rtl/core/VX_kmu_bus_arb.sv
+--- a/hw/rtl/core/VX_kmu_bus_arb.sv
++++ b/hw/rtl/core/VX_kmu_bus_arb.sv
+@@ -30,8 +30,7 @@
+ //   FRAGMENT — routed by `dest`, this level's slice (DEST_LSB). Fragment work is
+ //              bin->core affine; load-balancing it would break same-pixel blend
+ //              order.
+-//   COMPUTE  — round-robin over the ready outputs, which is what the plain
+-//              stream arbiter did before and what keeps CTAs spread across cores.
++//   COMPUTE  — pinned launches use dest; otherwise round-robin over ready outputs.
+ 
+ module VX_kmu_bus_arb import VX_gpu_pkg::*; #(
+     parameter NUM_INPUTS  = 1,
+@@ -59,8 +58,8 @@
+     `STATIC_ASSERT((NUM_INPUTS == 1) || (NUM_OUTPUTS == 1),
+         ("VX_kmu_bus_arb is single-stage (N->1 or 1->M); compose two for N->M"))
+ 
+-    // packed beat: {kind, eop, dest, data}
+-    localparam PW    = 1 + 1 + KMU_DEST_W + KMU_DATAW;
++    // packed beat: {pinned, kind, eop, dest, data}
++    localparam PW    = 1 + 1 + 1 + KMU_DEST_W + KMU_DATAW;
+     localparam LOG_I = `CLOG2(NUM_INPUTS);
+     localparam LOG_O = `CLOG2(NUM_OUTPUTS);
+     localparam SEL_I = `UP(LOG_I);
+@@ -70,6 +69,7 @@
+     localparam PW_DEST = KMU_DATAW;
+     localparam PW_EOP  = KMU_DATAW + KMU_DEST_W;
+     localparam PW_KIND = KMU_DATAW + KMU_DEST_W + 1;
++    localparam PW_PINNED = PW_KIND + 1;
+ 
+     wire [NUM_INPUTS-1:0]           bus_valid;
+     wire [NUM_INPUTS-1:0][PW-1:0]   bus_data;
+@@ -81,7 +81,8 @@
+ 
+     for (genvar i = 0; i < NUM_INPUTS; ++i) begin : g_in
+         assign bus_valid[i] = bus_in_if[i].valid;
+-        assign bus_data[i]  = {bus_in_if[i].kind,
++        assign bus_data[i]  = {bus_in_if[i].pinned,
++                               bus_in_if[i].kind,
+                                bus_in_if[i].eop,
+                                bus_in_if[i].dest,
+                                bus_in_if[i].data};
+@@ -184,8 +185,8 @@
+             end
+         end
+ 
+-        wire [SEL_O-1:0] sel_new = (m_data[PW_KIND] == KMU_KIND_FRAGMENT)
+-                                 ? dest_sel : rr_sel;
++        wire directed = (m_data[PW_KIND] == KMU_KIND_FRAGMENT) || m_data[PW_PINNED];
++        wire [SEL_O-1:0] sel_new = directed ? dest_sel : rr_sel;
+         wire [SEL_O-1:0] sel = lock_v ? lock_sel : sel_new;
+ 
+         for (genvar o = 0; o < NUM_OUTPUTS; ++o) begin : g_sel
+@@ -241,6 +242,7 @@
+             .ready_out (bus_out_if[o].ready)
+         );
+ 
++        assign bus_out_if[o].pinned = buf_data[PW_PINNED];
+         assign bus_out_if[o].kind = buf_data[PW_KIND];
+         assign bus_out_if[o].eop  = buf_data[PW_EOP];
+         assign bus_out_if[o].dest = buf_data[PW_DEST +: KMU_DEST_W];
+diff --git a/hw/rtl/raster/VX_raster_launch.sv b/hw/rtl/raster/VX_raster_launch.sv
+--- a/hw/rtl/raster/VX_raster_launch.sv
++++ b/hw/rtl/raster/VX_raster_launch.sv
+@@ -153,6 +153,7 @@
+     assign kmu_bus_if.valid = wave_valid_r;
+     assign kmu_bus_if.kind  = frag_req.kind;
+     assign kmu_bus_if.eop   = 1'b1;
++    assign kmu_bus_if.pinned = 1'b0; // fragment routing is already mandatory by kind
+     assign kmu_bus_if.dest  = KMU_DEST_W'(owner_r);
+     assign kmu_bus_if.data  = KMU_DATAW'(frag_req);
+ 
+diff --git a/hw/rtl/VX_cluster.sv b/hw/rtl/VX_cluster.sv
+--- a/hw/rtl/VX_cluster.sv
++++ b/hw/rtl/VX_cluster.sv
+@@ -102,6 +102,7 @@
+     assign kmu_arb_in_if[0].data  = kmu_bus_if[0].data;
+     assign kmu_arb_in_if[0].kind  = kmu_bus_if[0].kind;
+     assign kmu_arb_in_if[0].eop   = kmu_bus_if[0].eop;
++    assign kmu_arb_in_if[0].pinned = kmu_bus_if[0].pinned;
+     assign kmu_arb_in_if[0].dest  = kmu_bus_if[0].dest;
+     assign kmu_bus_if[0].ready    = kmu_arb_in_if[0].ready;
+ 
+@@ -109,6 +110,7 @@
+     assign kmu_arb_in_if[1].data  = raster_kmu_bus_if[0].data;
+     assign kmu_arb_in_if[1].kind  = raster_kmu_bus_if[0].kind;
+     assign kmu_arb_in_if[1].eop   = raster_kmu_bus_if[0].eop;
++    assign kmu_arb_in_if[1].pinned = raster_kmu_bus_if[0].pinned;
+     assign kmu_arb_in_if[1].dest  = raster_kmu_bus_if[0].dest;
+     assign raster_kmu_bus_if[0].ready = kmu_arb_in_if[1].ready;
+ 
+

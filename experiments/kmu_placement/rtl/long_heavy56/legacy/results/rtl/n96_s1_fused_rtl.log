@@ -1,0 +1,129 @@
+INPUT kernel_sha256=80fed97a5da60018996715431ce8ed0824c47ba57f2357679a1c8daa898ebc7e
+INPUT host_sha256=9c167ae1fe6f126607be05d96e7dc30db86ec7691898d78567db3c8cadd75e23
+INPUT observer_sha256=09bf0c5d6cc05c80c4672f81b61ffcbd8bead00f6aed06c9c95f5c8dbc3613f9
+INPUT config_sha256=70695b983a00aeb65e0ae062b970a7dd5404fd8262c654c2ad9656bcfeba0b2f
+CONFIGS: num_threads=32, num_warps=8, num_cores=2, num_clusters=1, socket_size=1, local_mem_base=0xffff0000, num_barriers=8
+RUN_BEGIN 136
+[VXDRV] Warning: CP has not retired a command in 10s.
+[VXDRV]   Q_SEQNUM=40 target=42 CP_CTRL=0x00000001 CP_STATUS=0x00000001 Q_ERROR=0x00000000
+[VXDRV]   RING_BASE=0x0000587570cd5340 HEAD_ADDR=0x0000587570ce5480 CMPL_ADDR=0x0000587570ce5580
+[VXDRV]   RING_SIZE_LOG2=16 Q_CONTROL=0x00000001 Q_TAIL=0x0000000000000a80
+[VXDRV]   The ring was accepted but nothing is executing. Set VORTEX_CP_POLL_TIMEOUT_S=<sec> to abort instead of spinning.
+LONG_Y_PC pc=800003a0
+LONG_Y_PC pc=800003a4
+LONG_Y_PC pc=800003a8
+LONG_Y_PC pc=800003ac
+LONG_Y_PC pc=800003b0
+LONG_Y_PC pc=800003b4
+LONG_Y_PC pc=800003b8
+LONG_Y_PC pc=800003bc
+LONG_Y_PC pc=800003c0
+LONG_Y_PC pc=800003c4
+LONG_Y_PC pc=800003c8
+LONG_Y_PC pc=800003cc
+LONG_Y_PC pc=800003d0
+LONG_Y_PC pc=800003d4
+LONG_Y_PC pc=800003d8
+LONG_Y_PC pc=800003dc
+RUN_END 1931709 busy=0
+LONG_SCAN cycles=0
+LONG_TILE tile=0 count=64 core_mask=1 first=43994 last=45381
+LONG_TILE tile=1 count=64 core_mask=2 first=44047 last=45478
+LONG_TILE tile=2 count=64 core_mask=1 first=83139 last=84175
+LONG_TILE tile=3 count=64 core_mask=2 first=83646 last=84652
+LONG_TILE tile=4 count=64 core_mask=1 first=123641 last=124970
+LONG_TILE tile=5 count=64 core_mask=2 first=123697 last=125157
+LONG_TILE tile=6 count=64 core_mask=1 first=162497 last=163586
+LONG_TILE tile=7 count=64 core_mask=2 first=162942 last=164204
+LONG_TILE tile=8 count=64 core_mask=1 first=203401 last=204702
+LONG_TILE tile=9 count=64 core_mask=2 first=203503 last=204789
+LONG_TILE tile=10 count=64 core_mask=1 first=242086 last=243139
+LONG_TILE tile=11 count=64 core_mask=2 first=242702 last=243821
+LONG_TILE tile=12 count=64 core_mask=1 first=282617 last=283734
+LONG_TILE tile=13 count=64 core_mask=2 first=282693 last=283796
+LONG_TILE tile=14 count=64 core_mask=1 first=321144 last=322235
+LONG_TILE tile=15 count=64 core_mask=2 first=321712 last=322708
+LONG_TILE tile=16 count=64 core_mask=1 first=361746 last=362919
+LONG_TILE tile=17 count=64 core_mask=2 first=361781 last=362983
+LONG_TILE tile=18 count=64 core_mask=1 first=400791 last=401943
+LONG_TILE tile=19 count=64 core_mask=2 first=400750 last=401878
+LONG_TILE tile=20 count=64 core_mask=1 first=441433 last=442716
+LONG_TILE tile=21 count=64 core_mask=2 first=441328 last=442591
+LONG_TILE tile=22 count=64 core_mask=1 first=480456 last=481582
+LONG_TILE tile=23 count=64 core_mask=2 first=479962 last=480940
+LONG_TILE tile=24 count=64 core_mask=1 first=520688 last=521862
+LONG_TILE tile=25 count=64 core_mask=2 first=520442 last=521666
+LONG_TILE tile=26 count=64 core_mask=1 first=559761 last=560764
+LONG_TILE tile=27 count=64 core_mask=2 first=559121 last=560106
+LONG_TILE tile=28 count=64 core_mask=1 first=598672 last=599827
+LONG_TILE tile=29 count=64 core_mask=2 first=598235 last=599296
+LONG_TILE tile=30 count=64 core_mask=1 first=637738 last=638744
+LONG_TILE tile=31 count=64 core_mask=2 first=636992 last=637879
+LONG_TILE tile=32 count=64 core_mask=1 first=677646 last=679737
+LONG_TILE tile=33 count=64 core_mask=2 first=677251 last=679376
+LONG_TILE tile=34 count=64 core_mask=1 first=717954 last=719934
+LONG_TILE tile=35 count=64 core_mask=2 first=717266 last=719470
+LONG_TILE tile=36 count=64 core_mask=1 first=758878 last=761052
+LONG_TILE tile=37 count=64 core_mask=2 first=758876 last=761001
+LONG_TILE tile=38 count=64 core_mask=1 first=798937 last=800730
+LONG_TILE tile=39 count=64 core_mask=2 first=798936 last=800794
+LONG_TILE tile=40 count=64 core_mask=1 first=840264 last=841362
+LONG_TILE tile=41 count=64 core_mask=2 first=840400 last=841465
+LONG_TILE tile=42 count=64 core_mask=1 first=878752 last=879803
+LONG_TILE tile=43 count=64 core_mask=2 first=879372 last=880459
+LONG_TILE tile=44 count=64 core_mask=1 first=919264 last=921064
+LONG_TILE tile=45 count=64 core_mask=2 first=919382 last=921349
+LONG_TILE tile=46 count=64 core_mask=1 first=958720 last=960626
+LONG_TILE tile=47 count=64 core_mask=2 first=958881 last=960957
+LONG_TILE tile=48 count=64 core_mask=1 first=1000324 last=1003355
+LONG_TILE tile=49 count=64 core_mask=2 first=1000327 last=1003597
+LONG_TILE tile=50 count=64 core_mask=1 first=1040908 last=1043044
+LONG_TILE tile=51 count=64 core_mask=2 first=1041007 last=1043367
+LONG_TILE tile=52 count=64 core_mask=1 first=1082413 last=1084489
+LONG_TILE tile=53 count=64 core_mask=2 first=1082415 last=1084558
+LONG_TILE tile=54 count=64 core_mask=1 first=1122358 last=1124185
+LONG_TILE tile=55 count=64 core_mask=2 first=1122359 last=1124232
+LONG_TILE tile=56 count=64 core_mask=1 first=1163758 last=1164978
+LONG_TILE tile=57 count=64 core_mask=2 first=1163991 last=1165092
+LONG_TILE tile=58 count=64 core_mask=1 first=1202429 last=1203481
+LONG_TILE tile=59 count=64 core_mask=2 first=1203042 last=1204087
+LONG_TILE tile=60 count=64 core_mask=1 first=1243000 last=1244804
+LONG_TILE tile=61 count=64 core_mask=2 first=1243113 last=1245092
+LONG_TILE tile=62 count=64 core_mask=1 first=1282602 last=1284184
+LONG_TILE tile=63 count=64 core_mask=2 first=1283169 last=1284939
+LONG_TILE tile=64 count=64 core_mask=1 first=1323897 last=1325988
+LONG_TILE tile=65 count=64 core_mask=2 first=1323502 last=1325627
+LONG_TILE tile=66 count=64 core_mask=1 first=1364205 last=1366185
+LONG_TILE tile=67 count=64 core_mask=2 first=1363517 last=1365721
+LONG_TILE tile=68 count=64 core_mask=1 first=1405129 last=1407247
+LONG_TILE tile=69 count=64 core_mask=2 first=1405127 last=1407183
+LONG_TILE tile=70 count=64 core_mask=1 first=1445068 last=1446572
+LONG_TILE tile=71 count=64 core_mask=2 first=1444549 last=1446063
+LONG_TILE tile=72 count=64 core_mask=1 first=1485757 last=1487003
+LONG_TILE tile=73 count=64 core_mask=2 first=1485660 last=1486815
+LONG_TILE tile=74 count=64 core_mask=1 first=1524250 last=1525451
+LONG_TILE tile=75 count=64 core_mask=2 first=1524349 last=1525685
+LONG_TILE tile=76 count=64 core_mask=1 first=1564947 last=1566767
+LONG_TILE tile=77 count=64 core_mask=2 first=1565067 last=1566810
+LONG_TILE tile=78 count=64 core_mask=1 first=1604495 last=1606411
+LONG_TILE tile=79 count=64 core_mask=2 first=1604435 last=1606451
+LONG_TILE tile=80 count=64 core_mask=1 first=1646136 last=1648930
+LONG_TILE tile=81 count=64 core_mask=2 first=1646136 last=1648981
+LONG_TILE tile=82 count=64 core_mask=1 first=1686461 last=1688729
+LONG_TILE tile=83 count=64 core_mask=2 first=1686593 last=1689021
+LONG_TILE tile=84 count=64 core_mask=1 first=1728100 last=1730400
+LONG_TILE tile=85 count=64 core_mask=2 first=1728103 last=1730453
+LONG_TILE tile=86 count=64 core_mask=1 first=1767763 last=1769417
+LONG_TILE tile=87 count=64 core_mask=2 first=1768271 last=1769712
+LONG_TILE tile=88 count=64 core_mask=1 first=1808913 last=1810165
+LONG_TILE tile=89 count=64 core_mask=2 first=1809162 last=1810266
+LONG_TILE tile=90 count=64 core_mask=1 first=1847571 last=1848679
+LONG_TILE tile=91 count=64 core_mask=2 first=1848191 last=1849228
+LONG_TILE tile=92 count=64 core_mask=1 first=1888213 last=1889981
+LONG_TILE tile=93 count=64 core_mask=2 first=1888331 last=1890272
+LONG_TILE tile=94 count=64 core_mask=1 first=1927479 last=1930036
+LONG_TILE tile=95 count=64 core_mask=2 first=1927506 last=1929671
+STAGE name=fused cycles=1931570 tcu0=98304 tcu1=98304 reads=29079 writes=12632 transfers=1536 worker_cycles=564325
+BALANCE rounds=56 producer_wait=0 consumer_wait=0
+VERIFY mode=fused K=256 seed=1 hash=10332499829711394040 core0=0 core1=1 tiles0=48 tiles1=48 errors=0 raw_errors=0 pack_errors=0 slot_errors=0 flag_errors=0
+PASSED!

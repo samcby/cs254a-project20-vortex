@@ -1,0 +1,6 @@
+SCHED cycle=10000 core=0 active=0f stalled=01 w0=800009c4 w1=800009b8 w2=800009b0 w3=800009ac
+SCHED cycle=10000 core=1 active=01 stalled=01 w0=800004e4
+SCHED cycle=20000 core=0 active=0f stalled=07 w0=800009c4 w1=800009c4 w2=800009c4 w3=800009b4
+SCHED cycle=20000 core=1 active=01 stalled=01 w0=800004e4
+SCHED cycle=30000 core=0 active=0f stalled=0f w0=800009c4 w1=800009c4 w2=800009c4 w3=800009c4
+SCHED cycle=30000 core=1 active=01 stalled=01 w0=800004e4

@@ -1,0 +1,4 @@
+Image bytes: 7461. Instructions in .text: 793.
+publish: byte offset 0x712, PC 0x80000700, 00000f13 -> 00100f13
+ack: byte offset 0x41e, PC 0x8000040c, 00000893 -> 00100893
+All four complete device images match after accounting for these two independent immediates.

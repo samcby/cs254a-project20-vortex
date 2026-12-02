@@ -1,0 +1,4 @@
+STAGE name=fused cycles=1671947 tcu0=86016 tcu1=86016 reads=23998 writes=10980 transfers=2688 worker_cycles=1012139
+BALANCE rounds=56 producer_wait=0 consumer_wait=0
+VERIFY mode=fused K=256 seed=1 hash=12979540220387564860 core0=0 core1=1 tiles0=42 tiles1=42 errors=0 raw_errors=0 pack_errors=0 slot_errors=0 flag_errors=0
+PASSED!

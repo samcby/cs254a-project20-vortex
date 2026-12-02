@@ -1,0 +1,9 @@
+command=timeout 240 ./warp_tile_queue 2 37 1 32
+runtime=/root/cs254a/project20/kmu-placement-rtl/vortex/build32-rtl-placement-system/sw/runtime
+7fe19369587c087f902c3e2bc2add612aa910a95
+c9c19ea79dee86ace6cec077f07de93bdb49a2ddd111abc9abe2ba2c84884a8c  kernel.vxbin
+1237479a29c4130ee7a542feac8dc38f9e71defaf13f269e285d9077cf65f2ca  warp_tile_queue
+862b3968a3d86e8e2242eb311fc10b91f6da8bd44fce76a458254f6ca9b2fc83  /root/cs254a/project20/kmu-placement-rtl/vortex/build32-rtl-placement-system/sw/runtime/libvortex-simx.so
+ad869c251435075498d4f561d82b3096880bac3218c40d409b8c9ea0487d0bbe  /root/cs254a/project20/kmu-placement-rtl/vortex/build32-rtl-placement-system/sw/runtime/libsimx.so
+WARP width=32 depth=2 words=37 seed=1 p_core=0 c_core=1 p_done=32 c_done=32 timeouts=0 prime_errors=0 word_errors=0 digest_errors=0 coverage_errors=0 flag_errors=0 first_cycles=3809 steady24_cycles=52093 p_poll=13350 c_poll=9359
+exit_code=0

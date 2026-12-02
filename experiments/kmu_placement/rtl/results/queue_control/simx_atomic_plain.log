@@ -1,0 +1,5 @@
+command=timeout 60 ./queue_probe plain
+LAUNCHED mode=plain one_CTA one_lane
+LAUNCH retired
+RESULT mode=plain core=0 first=11 second=3735928559 third=3735928559 device_read=37 host_read=37 pass=1
+exit_code=0

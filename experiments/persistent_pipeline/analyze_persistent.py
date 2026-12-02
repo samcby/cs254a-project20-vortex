@@ -4,7 +4,6 @@
 import csv
 import gzip
 import json
-import os
 from pathlib import Path
 import sys
 
@@ -14,6 +13,8 @@ import re
 from statistics import median
 
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parent / 'warp_capacity'))
+from run_sweep import parse_case
 
 
 def local(path):
@@ -24,6 +25,95 @@ def table(headers, rows):
     return '\n'.join(['| ' + ' | '.join(headers) + ' |',
         '| ' + ' | '.join(['---'] * len(headers)) + ' |'] +
         ['| ' + ' | '.join(str(x) for x in row) + ' |' for row in rows])
+
+
+def rtl_evidence(run, reference):
+    if not run:
+        return [], '尚无 RTL 批次记录。'
+    status = run['status']
+    steps = {s['name']: s for s in run['steps']}
+    completed = {c['name']: c for c in run['cases']}
+    simx = run.get('simx_reference', {})
+    if (status == 'complete' or run.get('source_hashes')) and run.get('source_hashes') != reference['source_hashes']:
+        raise ValueError('RTL source differs from the final SimX source')
+    if run.get('effective_config') != reference['effective_config'] or run.get('source_commit') != reference['source_commit']:
+        raise ValueError('RTL configuration or source commit differs from the SimX experiment')
+
+    pairs = []
+    for tiles, mode in ((1, 2), (1, 4), (2, 4)):
+        name = f't{tiles}_k16_v{mode}_q1_g1_s1'
+        pair = dict(name=name, tiles=tiles, k=16, mode=mode)
+        for backend, item in (('simx', simx.get(name)), ('rtlsim', completed.get(name))):
+            step = steps.get(f'{name}_{backend}')
+            if step and item is None:
+                # A failed or interrupted batch can save a backend log before saving its pair.
+                try:
+                    item = parse_case(local(step['log']).read_text(errors='replace'))
+                except FileNotFoundError:
+                    pass
+            pair[backend] = item
+            valid = bool(item and item.get('passed') and
+                         (not step or step['exit_code'] == 0) and
+                         item.get('hardware_warps') == 16 and item.get('compute_warps') == 4 and
+                         item.get('cta_warps') == mode + 2 and
+                         item.get('chain', {}).get('cycles', 0) > 0 and item.get('output_hash'))
+            coverage = (item or {}).get('coverage', {})
+            pair[backend + '_valid'] = (valid and all(coverage.get(key, 0) > 0 for key in ('positive', 'negative', 'zero'))
+                                        and sum(coverage.values()) == tiles * 64 * 32)
+        a, b = pair['simx'], pair['rtlsim']
+        pair['match'] = (a['output_hash'] == b['output_hash'] and a['coverage'] == b['coverage']
+                         if pair['simx_valid'] and pair['rtlsim_valid'] else None)
+        pairs.append(pair)
+    verified_pairs = sum(p['match'] is True for p in pairs)
+    if status == 'complete':
+        if set(completed) != {p['name'] for p in pairs} or not all(p['rtlsim_valid'] for p in pairs):
+            raise ValueError('Completed RTL batch lacks passing RTL results for all three cases')
+        if ('kernel_sha256' in run or simx) and (
+                not re.fullmatch(r'[0-9a-f]{64}', run.get('kernel_sha256', ''))
+                or verified_pairs != len(pairs) or run.get('case_errors')):
+            raise ValueError('Completed paired RTL batch lacks a kernel hash or matching outputs')
+    note = [f'已验证 {verified_pairs}/3 组同输入 SimX/RTL 输出哈希，且两端报告的 CPU 参考样本分布一致。']
+    if run.get('kernel_sha256'):
+        note.append(f"该批共用的 kernel 镜像 SHA-256 为 `{run['kernel_sha256']}`。")
+    if status == 'running':
+        note.append('批次正在运行，表中只计入已保存的验证结果。')
+    if status == 'failed':
+        for step in (s for s in steps.values() if s['exit_code'] != 0):
+            name, code = step['name'], step['exit_code']
+            if name.startswith('build_') or name in ('configure', 'software'):
+                phase = '构建'
+            elif name.endswith(('_rtlsim', '_simx')):
+                phase = 'kernel 测试'
+            else:
+                # Older blackbox runs built the RTL runtime inside the test step.
+                phase = '组合构建/运行'
+                try:
+                    text = local(step['log']).read_text(errors='replace')
+                    last_command = re.findall(r'^Running: (.*)$', text, re.MULTILINE)
+                    if last_command and 'runtime-rtlsim' in last_command[-1]:
+                        phase = 'RTL runtime 构建'
+                except FileNotFoundError:
+                    pass
+            note.append(f"{phase}步骤 `{name}` {'超时' if code == 124 else '失败'}（exit={code}）。")
+        for name, message in run.get('case_errors', {}).items():
+            note.append(f"`{name}`：{message.splitlines()[0]}。")
+        if run.get('error') and not run.get('case_errors') and all(s['exit_code'] == 0 for s in steps.values()):
+            note.append('批次错误：' + run['error'].splitlines()[0] + '。')
+    return pairs, ' '.join(note)
+
+
+def rtl_table(pairs):
+    rows = []
+    for pair in pairs:
+        row = [pair['tiles'], pair['k'], '普通融合' if pair['mode'] == 2 else '三阶段']
+        for backend in ('simx', 'rtlsim'):
+            item = pair[backend] or {}
+            row += [item.get('chain', {}).get('cycles', '—'), item.get('output_hash', '—'),
+                    ('通过' if pair[backend + '_valid'] else '未通过') if pair[backend] else '无结果']
+        row.append({True: '一致', False: '不一致', None: '待验证'}[pair['match']])
+        rows.append(row)
+    return table(['输出 tile 数', 'K', '方法', 'SimX 周期', 'SimX 输出 hash', 'SimX 检查',
+                  'RTL 周期', 'RTL 输出 hash', 'RTL 检查', '两端输出'], rows) if rows else ''
 
 
 def parse_activity(case):
@@ -145,23 +235,12 @@ def main():
         repeats.append([mode, depth, min(values), median(values), max(values)])
     rtl_path = result_path('persistent_w16_rtl_results.json')
     rtl = json.loads(rtl_path.read_text()) if rtl_path.exists() else None
-    if rtl and rtl.get('source_hashes') != reference['source_hashes']:
-        raise RuntimeError('RTL source differs from the final SimX source')
     rtl_cases = rtl.get('cases', []) if rtl else []
-    if rtl and rtl['status'] == 'complete' and (len(rtl_cases) != 3 or not all(c['passed'] for c in rtl_cases)):
-        raise RuntimeError('Incomplete RTL correctness evidence')
-    rtl_note = ''
-    if rtl and rtl.get('error') and 'exit=124' in rtl['error'] and not rtl_cases:
-        rtl_note = ('首次 rtlsim runtime 模型构建超过本批每例 600 秒的上限，进程组已结束；'
-                    '超时前仍在 Verilator 生成的 C++ 模型编译阶段，没有进入 kernel 数值检查。'
-                    '这是构建时间限制，不能解释为三阶段内核死锁，也不能报告为 RTL PASS。'
-                    '日志还出现 jobserver 不可用并退回 -j1 的警告，实际并行未达到请求的 THREADS=4。'
-                    '脚本现已把首次模型构建独立成 build_rtlsim 步骤，默认允许 1800 秒，'
-                    '可用 --rtl-build-timeout 调整；每个数值 smoke 仍限 600 秒。'
-                    '分离构建后的 RTL 流程本批尚未重跑。')
+    rtl_pairs, rtl_note = rtl_evidence(rtl, reference)
     summary = dict(simx_successful_executions=sum(len(run['cases']) for run in runs.values()),
         rtl_status=rtl['status'] if rtl else 'not-run', rtl_cases=rtl_cases,
-        rtl_error=rtl.get('error') if rtl else None, rtl_note=rtl_note,
+        rtl_error=rtl.get('error') if rtl else None, rtl_note=rtl_note, rtl_pairs=rtl_pairs,
+        rtl_kernel_sha256=rtl.get('kernel_sha256') if rtl else None,
         matrix=matrix_rows, output_queue_depth=depth_rows, repeats=repeats,
         activities=activities, source_hashes=reference['source_hashes'],
         provenance={f'w{w}_{p}': run['logs'] for (w, p), run in runs.items()},
@@ -245,13 +324,13 @@ depth2 多占 8 KiB 共享内存，但本组周期变化很小，不能把加深
 
 ## 7. RTL 小规模检查
 
-RTL 检查状态：`{summary['rtl_status']}`。已记录的逐例结果如下：
+RTL 批次状态为 `{summary['rtl_status']}`。每例使用一个 CTA、K=16、seed=1。设备周期取自各后端的 `CHAIN cycles`。CPU 参考在 ReLU 之前覆盖正值、负值和零值。数值检查逐元素比对 ReLU 之后的输出。
 
-{table(['输出 tile 数', 'K', 'mode', '数值检查', '设备计数周期'], [[c['tiles'], c['k'], c['mode'], c['passed'], c.get('chain', {}).get('cycles')] for c in rtl_cases]) if rtl_cases else '尚无已完成 RTL 用例；详细状态和日志见对应 JSON。'}
+{rtl_table(rtl_pairs)}
 
 {rtl_note}
 
-这些小用例用于检查数值与进展，不能替代完整 model-parity 或 XRT 集成验证。若 RTL 尚在构建或失败，本报告不会将 SimX PASS 当作 RTL PASS。
+单 tile 用例检查首次装填和收尾，双 tile 三阶段用例还会复用同一个输出槽。设备周期描述这一小规模输入下的两种模型，覆盖范围限于单核、单 CTA。
 
 ## 8. 下一步
 
@@ -271,7 +350,7 @@ python3 'experiments/persistent_pipeline/run_persistent.py' --phase rtl --warps 
 python3 'experiments/persistent_pipeline/analyze_persistent.py'
 ```
 
-源码镜像位于本目录 `persistent_pipeline/`。逐例数据为 `measurements.csv`，完整汇总与日志路径在 `analysis.json`，原始 debug trace 压缩保留。RTL 命令为后续重试入口，本批没有完成 RTL 数值检查；构建请求 `THREADS=4`，但本次日志报告 jobserver 失效并退回串行构建。
+源码镜像位于本目录 `persistent_pipeline/`，历史 SimX 数据在 `measurements.csv`。单核 RTL 批次的步骤、退出码和原始日志路径见 `results/persistent_pipeline/persistent_w16_rtl_results.json`（相对于仓库根目录）。在保留 `archive/logs/` 的 checkout 中，可单独运行最后一条分析命令从归档数据重新生成这些表格。
 '''
     (HERE / 'RESULTS.md').write_text(report, encoding='utf-8')
     print(json.dumps(dict(simx=summary['simx_successful_executions'], rtl=summary['rtl_status'],

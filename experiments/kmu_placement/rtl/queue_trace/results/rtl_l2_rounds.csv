@@ -1,0 +1,5 @@
+sequence,slot,ready_swap,consumer_add_match,ack_swap,producer_add_match
+1,0,11441,11582,25237,30899
+2,1,29788,30896,44430,44855
+3,0,35717,49611,63171,
+4,1,49741,64256,77748,

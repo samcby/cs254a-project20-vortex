@@ -1,0 +1,7 @@
+--- a/main.cpp
++++ b/main.cpp
+@@ -80,2 +80,2 @@
+-  if (workers != "4" && workers != "8") return 2;
+-  arg.post_warps = workers == "4" ? 4 : 8;
++  if (workers != "2" && workers != "4" && workers != "8") return 2;
++  arg.post_warps = std::strtoul(workers.c_str(), nullptr, 10);

@@ -1,0 +1,9 @@
+CONFIGS: num_threads=32, num_warps=16, num_cores=1, num_clusters=1, socket_size=1, local_mem_base=0xffff0000, num_barriers=8
+CONFIG mode=2 M=64 N=32 K=16 seed=1 hardware_warps=16 compute_warps=4 active_CTA_warps=4 activation_stride=0
+COVERAGE positive=961 negative=990 zero=97
+PERSISTENT output_tiles=1 ctas=1 c_depth=1 smem=6144
+SNAPSHOT gemm cumulative_cycles=3761 cumulative_instructions=828
+STAGE gemm cycles=3761 instructions=828 reads=264 writes=168
+CHAIN cycles=3761 instructions=828 reads=264 writes=168 launches=1
+VERIFY errors=0 output_hash=6522507862531244837
+PASSED!

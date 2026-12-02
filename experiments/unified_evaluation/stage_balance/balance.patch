@@ -1,0 +1,113 @@
+--- a/kernel.cpp
++++ b/kernel.cpp
+@@ -1,4 +1,5 @@
+ #include "common.h"
++#include "post.h"
+ #include <vx_spawn2.h>
+ #include <vx_tensor.h>
+ #include <vx_dxa.h>
+@@ -35,10 +36,7 @@
+ 
+ inline __attribute__((always_inline)) void store_fused(ctx::fragment_acc& frag, float* output, uint32_t row,
+                         uint32_t col, uint32_t rank, uint32_t stride) {
+-#pragma unroll
+-  for (uint32_t i = 0; i < ctx::fragment_acc::NR; ++i) {
+-    frag.data[i] = __builtin_fmaxf(frag.data[i], 0.0f);
+-  }
++  postprocess<ctx::fragment_acc::NR>(frag.data);
+   ctx::store_matrix_sync(output + (row + rank * ctx::xtileM) * stride + col, frag, stride);
+ }
+ 
+@@ -129,8 +127,9 @@
+   if (leader) queue.stage[blockIdx.x] = {uint32_t(vx_core_id()), done, waiting};
+ }
+ 
++template<unsigned Workers>
+ static void activation(kernel_arg_t* __UNIFORM__ arg) {
+-  if (get_sub_group_id() != 0) return;
++  if (get_sub_group_id() >= Workers) return;
+   const unsigned lane = threadIdx.x;
+   const unsigned columns = arg->N / kCols;
+   const unsigned count = (arg->M / kRows) * columns;
+@@ -141,15 +140,32 @@
+   for (unsigned q = 0; q < count; ++q) {
+     const unsigned slot = q & 1;
+     if (lane == 0) wait_seq(queue.ready[slot], q + 1, waiting);
++    if constexpr (Workers > 1) vx_barrier(barrier, Workers);
+     vx_fence();
+     const unsigned row = (q / columns) * kRows, col = (q % columns) * kCols;
++#if POST_ROUNDS == 0
+ #pragma unroll 4
+-    for (unsigned i = lane; i < kOutputElements; i += VX_CFG_NUM_THREADS) {
++    for (unsigned i = lane; i < kOutputElements; i += Workers * VX_CFG_NUM_THREADS) {
+       output[(row + i / kCols) * arg->N + col + i % kCols] =
+           __builtin_fmaxf(queue.data[slot][i], 0.0f);
+     }
++#else
++    constexpr unsigned stride = Workers * VX_CFG_NUM_THREADS;
++    static_assert(kOutputElements % (4 * stride) == 0);
++    for (unsigned base = lane; base < kOutputElements; base += 4 * stride) {
++      float values[4];
++#pragma unroll
++      for (unsigned j = 0; j < 4; ++j) values[j] = queue.data[slot][base + j * stride];
++      postprocess<4>(values);
++#pragma unroll
++      for (unsigned j = 0; j < 4; ++j) {
++        const unsigned i = base + j * stride;
++        output[(row + i / kCols) * arg->N + col + i % kCols] = values[j];
++      }
++    }
++#endif
+     vx_fence();
+-    vx_barrier(barrier, 1);
++    vx_barrier(barrier, Workers);
+     if (lane == 0) publish(queue.ack[slot], q + 1);
+   }
+   if (lane == 0) queue.stage[1] = {uint32_t(vx_core_id()), count, waiting};
+@@ -158,7 +174,7 @@
+ __kernel void fused(kernel_arg_t* __UNIFORM__ arg) { run_gemm<false>(arg); }
+ __kernel void split(kernel_arg_t* __UNIFORM__ arg) {
+   if (blockIdx.x == 0) run_gemm<true>(arg);
+-  else activation(arg);
++  else activation<1>(arg);
+ }
+ __kernel void pack_inputs(kernel_arg_t* __UNIFORM__ arg) {
+   const unsigned tid = blockIdx.x * blockDim.x + threadIdx.x;
+@@ -267,3 +283,8 @@
+     vx_barrier((6 << 8) | cta, kComputeWarps + 1);
+   }
+ }
++
++__kernel void split4(kernel_arg_t* __UNIFORM__ arg) {
++  if (blockIdx.x == 0) run_gemm<true>(arg);
++  else activation<4>(arg);
++}
+--- a/main.cpp
++++ b/main.cpp
+@@ -59,7 +59,7 @@
+ int main(int argc, char** argv) {
+   if (argc != 5) return 2;
+   const std::string mode = argv[1], variant = argv[4];
+-  const bool split = mode == "split", separate = mode == "separate", intra = mode == "intra";
++  const bool split = mode == "split" || mode == "split4", separate = mode == "separate", intra = mode == "intra";
+   const bool observe = variant == "observed";
+   kernel_arg_t arg{};
+   arg.M = 256; arg.N = 128;
+@@ -106,6 +106,8 @@
+       const uint32_t i = r * arg.N + c;
+       raw[i] = sum / 256.0f;
+       expected[i] = std::fmax(raw[i], 0.0f);
++      for (int j = 0; j < POST_ROUNDS; ++j)
++        expected[i] = std::fma(expected[i], 0.984375f, 0.03125f);
+       positive += sum > 0; negative += sum < 0; zero += sum == 0;
+     }
+   }
+@@ -238,6 +240,8 @@
+   }
+   const auto& p = channel.stage[0];
+   const auto& c = channel.stage[1];
++  std::cout << "BALANCE rounds=" << POST_ROUNDS << " producer_wait=" << p.wait_cycles
++            << " consumer_wait=" << c.wait_cycles << std::endl;
+   const bool pass = p.core == 0 && c.core == 1 && p.tiles == (split ? tiles : tiles/2)
+       && c.tiles == p.tiles && !(errors || slot_errors || flag_errors || pack_errors || raw_errors);
+   std::cout << "VERIFY mode=" << mode << " K=" << arg.K << " seed=" << seed << " hash=" << hash

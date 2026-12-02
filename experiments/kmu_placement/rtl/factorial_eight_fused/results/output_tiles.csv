@@ -1,0 +1,17 @@
+mapping,tile,output_core,simd_store_handshakes,first_store,last_store
+fused,0,0,64,5843,7228
+fused,1,1,64,5850,7300
+fused,2,0,64,8976,10246
+fused,3,1,64,8885,10150
+fused,4,0,64,11659,12949
+fused,5,1,64,11565,12857
+fused,6,0,64,14003,15145
+fused,7,1,64,13911,14996
+cross_core_pp,0,1,64,46573,53446
+cross_core_pp,1,1,64,58852,65704
+cross_core_pp,2,1,64,113932,120782
+cross_core_pp,3,1,64,126140,132999
+cross_core_pp,4,1,64,176881,183780
+cross_core_pp,5,1,64,189147,196007
+cross_core_pp,6,1,64,239393,246241
+cross_core_pp,7,1,64,251624,258476

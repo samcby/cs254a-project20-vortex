@@ -1,0 +1,16 @@
+PLACEMENT requested=default
+STAGES core0=0 core1=1 tiles0=16 tiles1=16 wait0=2998 wait1=204420 tcu0=32768 tcu1=0
+RESULT mode=split M=256 N=128 K=256 seed=2026 cycles=321151 cycles1=321151 output_hash=14129877635773465381 errors=0 slot_errors=0 flag_errors=0 positive=16191 negative=16182 zero=395
+PLACEMENT requested=0,1
+STAGES core0=0 core1=1 tiles0=16 tiles1=16 wait0=2998 wait1=204512 tcu0=32768 tcu1=0
+RESULT mode=split M=256 N=128 K=256 seed=2026 cycles=321264 cycles1=321264 output_hash=14129877635773465381 errors=0 slot_errors=0 flag_errors=0 positive=16191 negative=16182 zero=395
+PLACEMENT requested=1,0
+STAGES core0=1 core1=0 tiles0=16 tiles1=16 wait0=2998 wait1=204512 tcu0=0 tcu1=32768
+RESULT mode=split M=256 N=128 K=256 seed=2026 cycles=321211 cycles1=321211 output_hash=14129877635773465381 errors=0 slot_errors=0 flag_errors=0 positive=16191 negative=16182 zero=395
+PLACEMENT requested=default
+STAGES core0=0 core1=1 tiles0=16 tiles1=16 wait0=2998 wait1=204512 tcu0=32768 tcu1=0
+RESULT mode=split M=256 N=128 K=256 seed=2026 cycles=321264 cycles1=321264 output_hash=14129877635773465381 errors=0 slot_errors=0 flag_errors=0 positive=16191 negative=16182 zero=395
+PLACEMENT requested=1,0
+STAGES core0=1 core1=0 tiles0=16 tiles1=16 wait0=2998 wait1=204450 tcu0=0 tcu1=32768
+RESULT mode=split M=256 N=128 K=256 seed=2026 cycles=321252 cycles1=321252 output_hash=14129877635773465381 errors=0 slot_errors=0 flag_errors=0 positive=16191 negative=16182 zero=395
+PASSED!

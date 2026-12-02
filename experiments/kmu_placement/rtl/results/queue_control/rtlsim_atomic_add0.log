@@ -1,0 +1,6 @@
+command=timeout 60 ./queue_probe add0
+CONFIGS: num_threads=32, num_warps=8, num_cores=2, num_clusters=1, socket_size=1, local_mem_base=0xffff0000, num_barriers=8
+LAUNCHED mode=add0 one_CTA one_lane
+LAUNCH retired
+RESULT mode=add0 core=0 first=11 second=3735928559 third=3735928559 device_read=11 host_read=11 pass=1
+exit_code=0

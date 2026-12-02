@@ -1,0 +1,22 @@
+--- kernel.cpp
++++ kernel.cpp
+@@ -144,10 +144,16 @@
+       output[(row + i / kCols) * arg->N + col + i % kCols] =
+           __builtin_fmaxf(queue.data[slot][i], 0.0f);
+     }
+-    vx_fence();
+-    vx_barrier(barrier, 1);
+-    if (lane == 0) publish(queue.ack[slot], q + 1);
++    if (slot == 1 || q + 1 == count) {
++      // Both tiles have now been read and their activated outputs stored.
++      vx_fence();
++      vx_barrier(barrier, 1);
++      if (lane == 0) {
++        publish(queue.ack[0], q - slot + 1);
++        if (slot == 1) publish(queue.ack[1], q + 1);
++      }
++    }
+   }
+   if (lane == 0) queue.stage[1] = {uint32_t(vx_core_id()), count, waiting};
+ }
+ 

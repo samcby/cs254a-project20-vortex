@@ -1,0 +1,9 @@
+mode,tile,core,first,last,uops,issue_cycles,either_fence,consumer_fence,scan_cycles,previous_consume,previous_consume_uops
+fused,0,0,4453,4515,128,32,0,,0,0,0
+fused,1,1,4388,4447,128,32,0,,0,0,0
+fused,2,0,7270,7477,128,96,0,,0,0,0
+fused,3,1,7077,7284,128,96,0,,0,0,0
+split,0,0,3173,3235,128,32,0,0,0,0,0
+split,1,0,5557,5639,128,43,0,0,0,43,128
+split,2,0,7947,8009,128,32,0,0,0,0,0
+split,3,0,13080,13289,128,98,0,0,0,0,0

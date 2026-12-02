@@ -1,0 +1,10 @@
+mapping,core,role,fence_pc,fence_starts,lock_cycles,scan_cycles,bank0_scan_starts
+w2e4,0,producer_publish,80000bf0,16,120952,117851,56
+w2e4,1,consumer_acquire,80000d70,16,67620,66727,32
+w2e4,1,consumer_release,80000ed0,8,33748,33284,16
+w2e8,0,producer_publish,80000bf0,16,120999,117930,56
+w2e8,1,consumer_acquire,800005e0,16,67629,66736,32
+w2e8,1,consumer_release,80000830,8,33800,33332,16
+w4e4,0,producer_publish,80000bf0,16,121047,117932,56
+w4e4,1,consumer_acquire,80000d70,32,134858,133085,64
+w4e4,1,consumer_release,80000ed0,16,76024,74959,36

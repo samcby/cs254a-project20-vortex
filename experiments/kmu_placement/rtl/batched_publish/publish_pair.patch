@@ -1,0 +1,23 @@
+--- kernel.cpp
++++ kernel.cpp
+@@ -106,9 +106,17 @@
+         vx_barrier((4 << 8) | cta, kComputeWarps);
+       }
+       ctx::store_matrix_sync(queue.data[slot] + rank * ctx::xtileM * kCols, frag, kCols);
+-      vx_fence();
+-      vx_barrier((5 << 8) | cta, kComputeWarps);
+-      if (leader) publish(queue.ready[slot], q + 1);
++      if (slot == 1 || q + 1 == outputs) {
++        // Every writer orders both tiles' payload stores before either ready.
++        // A final unpaired tile uses only slot 0.
++        vx_fence();
++        vx_barrier((5 << 8) | cta, kComputeWarps);
++        if (leader) {
++          const unsigned first_sequence = q - slot + 1;
++          publish(queue.ready[0], first_sequence);
++          if (slot == 1) publish(queue.ready[1], q + 1);
++        }
++      }
+     } else {
+       store_fused(frag, output, row, col, rank, arg->N);
+     }

@@ -1,0 +1,30 @@
+--- kernel.cpp
++++ kernel.cpp
+@@ -133,6 +133,8 @@
+   auto& queue = *reinterpret_cast<TileQueue*>(arg->queue_addr);
+   auto* output = reinterpret_cast<float*>(arg->Y_addr);
+   uint32_t waiting = 0;
++  unsigned pair_ack;
++  asm volatile("addi %0, zero, ACK_POLICY_IMMEDIATE" : "=r"(pair_ack));
+   for (unsigned q = 0; q < count; ++q) {
+     const unsigned slot = q & 1;
+     if (lane == 0) wait_seq(queue.ready[slot], q + 1, waiting);
+@@ -144,10 +146,15 @@
+       output[(row + i / kCols) * arg->N + col + i % kCols] =
+           __builtin_fmaxf(queue.data[slot][i], 0.0f);
+     }
+-    vx_fence();
+-    vx_barrier(barrier, 1);
+-    if (lane == 0) publish(queue.ack[slot], q + 1);
++    if (!pair_ack || slot == 1 || q + 1 == count) {
++      vx_fence();
++      vx_barrier(barrier, 1);
++      if (lane == 0) {
++        if (pair_ack && slot == 1) publish(queue.ack[0], q);
++        publish(queue.ack[slot], q + 1);
++      }
++    }
+   }
+   if (lane == 0) queue.stage[1] = {uint32_t(vx_core_id()), count, waiting};
+ }
+ 

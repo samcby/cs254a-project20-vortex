@@ -1,0 +1,4 @@
+STAGE name=split4 cycles=723596 tcu0=32768 tcu1=0 reads=5670 writes=2560 transfers=512 worker_cycles=183639
+BALANCE rounds=128 producer_wait=323885 consumer_wait=24893
+VERIFY mode=split4 K=256 seed=2026 hash=16792880220014792990 core0=0 core1=1 tiles0=16 tiles1=16 errors=0 raw_errors=0 pack_errors=0 slot_errors=0 flag_errors=0
+PASSED!

@@ -1,0 +1,13 @@
+INPUT kernel_sha256=f93d223a99d591893759d553f19aa8fbd03958d4b2869bc79784559fb36c522b
+INPUT host_sha256=88db7c21c32e70bbd23ecb25801bdf4fdccf02c98027c687e3a8764ea1d1a9f2
+INPUT simx_sha256=ad869c251435075498d4f561d82b3096880bac3218c40d409b8c9ea0487d0bbe
+INPUT simx_config_sha256=2c2f87a1906ec6ce60af19a4dea6c823ebee2084bfdad00c142b959bd88740e4
+ADDR y=0x35000 queue=0x30000
+HEAVY fmas_per_element=56 post_warps=8
+LAUNCH block_threads=256
+PREFIX elements=8192 output_hash=11320451230734614460
+FLAGS ready=7,8 ack=7,8
+PLACEMENT requested=0,1
+STAGES core0=0 core1=1 tiles0=8 tiles1=8 wait0=59857 wait1=99717 tcu0=16384 tcu1=0
+RESULT mode=split M=128 N=128 K=256 seed=1 cycles=259915 cycles1=259915 output_hash=10717481984264398632 errors=0 slot_errors=0 flag_errors=0 positive=7994 negative=8131 zero=259
+PASSED!

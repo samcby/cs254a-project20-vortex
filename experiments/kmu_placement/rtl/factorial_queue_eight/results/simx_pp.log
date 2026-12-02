@@ -1,0 +1,6 @@
+PREFIX elements=8192 output_hash=8943531074603557669
+FLAGS ready=7,8 ack=7,8
+PLACEMENT requested=0,1
+STAGES core0=0 core1=1 tiles0=8 tiles1=8 wait0=39799 wait1=15618 tcu0=1024 tcu1=0
+RESULT mode=split M=128 N=128 K=16 seed=1 cycles=77063 cycles1=77063 output_hash=15631502380917375781 errors=0 slot_errors=0 flag_errors=0 positive=7973 negative=8137 zero=274
+PASSED!

@@ -1,0 +1,6 @@
+ACCEPT launch=default block=0 core=0 eop=1
+ACCEPT launch=default block=1 core=1 eop=1
+PASS case=default transfers=2
+[261] %Fatal: placement_tb.sv:75: Assertion failed in placement_tb.check_beat: forward block=0 expected_core=0 valid=10 busy=1 eop=1 grid=000000010000000100000002 idx=000000000000000000000000 ctx=2
+%Error: placement_tb.sv:75: Verilog $stop
+Aborting...

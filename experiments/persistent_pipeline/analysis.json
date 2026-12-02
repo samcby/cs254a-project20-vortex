@@ -1,9 +1,271 @@
 {
   "simx_successful_executions": 44,
-  "rtl_status": "failed",
-  "rtl_cases": [],
-  "rtl_error": "t1_k16_v2_q1_g1_s1: exit=124\ncommand=./ci/blackbox.sh --driver=rtlsim --app=persistent_pipeline '--args=-m64 -n32 -k16 -v2 -q1 -g1 -s1' --perf=7\ncwd=/root/cs254a/project20/vortex/build32-warp-capacity-16\nCONFIGS=-DVX_CFG_NUM_THREADS=32 -DVX_CFG_NUM_WARPS=16 -DVX_CFG_ISSUE_WIDTH=4 -DVX_CFG_EXT_TCU_ENABLE -DVX_CFG_TCU_WGMMA_ENABLE -DVX_CFG_EXT_DXA_ENABLE -DWGMMA_NRC=16 -DVX_CFG_NUM_ALU_BLOCKS=1 -DVX_CFG_NUM_LSU_BLOCKS=1 -DVX_CFG_NUM_FPU_BLOCKS=1 -DITYPE=fp16 -DOTYPE=fp32 -DPERF_ENABLE -DVX_CFG_LMEM_LOG_SIZE=16 -DVX_CFG_LSU_PENDING_SIZE=16 -DVX_CFG_AMO_RS_SIZE=8\nCONFIGS=-DVX_CFG_NUM_THREADS=32 -DVX_CFG_NUM_WARPS=16 -DVX_CFG_ISSUE_WIDTH=4 -DVX_CFG_EXT_TCU_ENABLE -DVX_CFG_TCU_WGMMA_ENABLE -DVX_CFG_EXT_DXA_ENABLE -DWGMMA_NRC=16 -DVX_CFG_NUM_ALU_BLOCKS=1 -DVX_CFG_NUM_LSU_BLOCKS=1 -DVX_CFG_NUM_FPU_BLOCKS=1 -DITYPE=fp16 -DOTYPE=fp32 -DPERF_ENABLE -DVX_CFG_LMEM_LOG_SIZE=16 -DVX_CFG_LSU_PENDING_SIZE=16 -DVX_CFG_AMO_RS_SIZE=8 -DPERF_ENABLE\nRunning: CONFIGS=\"-DVX_CFG_NUM_THREADS=32 -DVX_CFG_NUM_WARPS=16 -DVX_CFG_ISSUE_WIDTH=4 -DVX_CFG_EXT_TCU_ENABLE -DVX_CFG_TCU_WGMMA_ENABLE -DVX_CFG_EXT_DXA_ENABLE -DWGMMA_NRC=16 -DVX_CFG_NUM_ALU_BLOCKS=1 -DVX_CFG_NUM_LSU_BLOCKS=1 -DVX_CFG_NUM_FPU_BLOCKS=1 -DITYPE=fp16 -DOTYPE=fp32 -DPERF_ENABLE -DVX_CFG_LMEM_LOG_SIZE=16 -DVX_CFG_LSU_PENDING_SIZE=16 -DVX_CFG_AMO_RS_SIZE=8 -DPERF_ENABLE\" make -C \"./ci/../tests/regression/persistent_pipeline\" runtime-rtlsim > /dev/null\nmake[3]: warning: jobserver unavailable: using -j1.  Add '+' to parent make rule.\n",
-  "rtl_note": "首次 rtlsim runtime 模型构建超过本批每例 600 秒的上限，进程组已结束；超时前仍在 Verilator 生成的 C++ 模型编译阶段，没有进入 kernel 数值检查。这是构建时间限制，不能解释为三阶段内核死锁，也不能报告为 RTL PASS。日志还出现 jobserver 不可用并退回 -j1 的警告，实际并行未达到请求的 THREADS=4。脚本现已把首次模型构建独立成 build_rtlsim 步骤，默认允许 1800 秒，可用 --rtl-build-timeout 调整；每个数值 smoke 仍限 600 秒。分离构建后的 RTL 流程本批尚未重跑。",
+  "rtl_status": "complete",
+  "rtl_cases": [
+    {
+      "name": "t1_k16_v2_q1_g1_s1",
+      "tiles": 1,
+      "k": 16,
+      "mode": 2,
+      "c_depth": 1,
+      "ctas": 1,
+      "seed": 1,
+      "driver": "rtlsim",
+      "log": "/mnt/d/UCLA_Master/CS 254A/cs254a-project20-vortex/archive/logs/persistent_pipeline/persistent_w16_rtl_20261127T095307Z/t1_k16_v2_q1_g1_s1_rtlsim.log",
+      "passed": true,
+      "chain": {
+        "cycles": 3761,
+        "instructions": 828,
+        "reads": 264,
+        "writes": 168,
+        "launches": 1
+      },
+      "coverage": {
+        "positive": 961,
+        "negative": 990,
+        "zero": 97
+      },
+      "hardware_warps": 16,
+      "compute_warps": 4,
+      "cta_warps": 4,
+      "output_hash": "6522507862531244837",
+      "smem": 6144
+    },
+    {
+      "name": "t1_k16_v4_q1_g1_s1",
+      "tiles": 1,
+      "k": 16,
+      "mode": 4,
+      "c_depth": 1,
+      "ctas": 1,
+      "seed": 1,
+      "driver": "rtlsim",
+      "log": "/mnt/d/UCLA_Master/CS 254A/cs254a-project20-vortex/archive/logs/persistent_pipeline/persistent_w16_rtl_20261127T095307Z/t1_k16_v4_q1_g1_s1_rtlsim.log",
+      "passed": true,
+      "chain": {
+        "cycles": 13171,
+        "instructions": 1851,
+        "reads": 254,
+        "writes": 152,
+        "launches": 1
+      },
+      "coverage": {
+        "positive": 961,
+        "negative": 990,
+        "zero": 97
+      },
+      "hardware_warps": 16,
+      "compute_warps": 4,
+      "cta_warps": 6,
+      "output_hash": "6522507862531244837",
+      "smem": 14336
+    },
+    {
+      "name": "t2_k16_v4_q1_g1_s1",
+      "tiles": 2,
+      "k": 16,
+      "mode": 4,
+      "c_depth": 1,
+      "ctas": 1,
+      "seed": 1,
+      "driver": "rtlsim",
+      "log": "/mnt/d/UCLA_Master/CS 254A/cs254a-project20-vortex/archive/logs/persistent_pipeline/persistent_w16_rtl_20261127T095307Z/t2_k16_v4_q1_g1_s1_rtlsim.log",
+      "passed": true,
+      "chain": {
+        "cycles": 23585,
+        "instructions": 3299,
+        "reads": 463,
+        "writes": 280,
+        "launches": 1
+      },
+      "coverage": {
+        "positive": 1990,
+        "negative": 1975,
+        "zero": 131
+      },
+      "hardware_warps": 16,
+      "compute_warps": 4,
+      "cta_warps": 6,
+      "output_hash": "8590685684391723813",
+      "smem": 14336
+    }
+  ],
+  "rtl_error": null,
+  "rtl_note": "已验证 3/3 组同输入 SimX/RTL 输出哈希，且两端报告的 CPU 参考样本分布一致。 该批共用的 kernel 镜像 SHA-256 为 `f661298f4e34260623edf0cad006ada8838f985729367a6642cf7ff00312c403`。",
+  "rtl_pairs": [
+    {
+      "name": "t1_k16_v2_q1_g1_s1",
+      "tiles": 1,
+      "k": 16,
+      "mode": 2,
+      "simx": {
+        "passed": true,
+        "chain": {
+          "cycles": 3512,
+          "instructions": 828,
+          "reads": 262,
+          "writes": 168,
+          "launches": 1
+        },
+        "coverage": {
+          "positive": 961,
+          "negative": 990,
+          "zero": 97
+        },
+        "hardware_warps": 16,
+        "compute_warps": 4,
+        "cta_warps": 4,
+        "output_hash": "6522507862531244837"
+      },
+      "simx_valid": true,
+      "rtlsim": {
+        "name": "t1_k16_v2_q1_g1_s1",
+        "tiles": 1,
+        "k": 16,
+        "mode": 2,
+        "c_depth": 1,
+        "ctas": 1,
+        "seed": 1,
+        "driver": "rtlsim",
+        "log": "/mnt/d/UCLA_Master/CS 254A/cs254a-project20-vortex/archive/logs/persistent_pipeline/persistent_w16_rtl_20261127T095307Z/t1_k16_v2_q1_g1_s1_rtlsim.log",
+        "passed": true,
+        "chain": {
+          "cycles": 3761,
+          "instructions": 828,
+          "reads": 264,
+          "writes": 168,
+          "launches": 1
+        },
+        "coverage": {
+          "positive": 961,
+          "negative": 990,
+          "zero": 97
+        },
+        "hardware_warps": 16,
+        "compute_warps": 4,
+        "cta_warps": 4,
+        "output_hash": "6522507862531244837",
+        "smem": 6144
+      },
+      "rtlsim_valid": true,
+      "match": true
+    },
+    {
+      "name": "t1_k16_v4_q1_g1_s1",
+      "tiles": 1,
+      "k": 16,
+      "mode": 4,
+      "simx": {
+        "passed": true,
+        "chain": {
+          "cycles": 13060,
+          "instructions": 1851,
+          "reads": 252,
+          "writes": 152,
+          "launches": 1
+        },
+        "coverage": {
+          "positive": 961,
+          "negative": 990,
+          "zero": 97
+        },
+        "hardware_warps": 16,
+        "compute_warps": 4,
+        "cta_warps": 6,
+        "output_hash": "6522507862531244837"
+      },
+      "simx_valid": true,
+      "rtlsim": {
+        "name": "t1_k16_v4_q1_g1_s1",
+        "tiles": 1,
+        "k": 16,
+        "mode": 4,
+        "c_depth": 1,
+        "ctas": 1,
+        "seed": 1,
+        "driver": "rtlsim",
+        "log": "/mnt/d/UCLA_Master/CS 254A/cs254a-project20-vortex/archive/logs/persistent_pipeline/persistent_w16_rtl_20261127T095307Z/t1_k16_v4_q1_g1_s1_rtlsim.log",
+        "passed": true,
+        "chain": {
+          "cycles": 13171,
+          "instructions": 1851,
+          "reads": 254,
+          "writes": 152,
+          "launches": 1
+        },
+        "coverage": {
+          "positive": 961,
+          "negative": 990,
+          "zero": 97
+        },
+        "hardware_warps": 16,
+        "compute_warps": 4,
+        "cta_warps": 6,
+        "output_hash": "6522507862531244837",
+        "smem": 14336
+      },
+      "rtlsim_valid": true,
+      "match": true
+    },
+    {
+      "name": "t2_k16_v4_q1_g1_s1",
+      "tiles": 2,
+      "k": 16,
+      "mode": 4,
+      "simx": {
+        "passed": true,
+        "chain": {
+          "cycles": 23546,
+          "instructions": 3299,
+          "reads": 461,
+          "writes": 280,
+          "launches": 1
+        },
+        "coverage": {
+          "positive": 1990,
+          "negative": 1975,
+          "zero": 131
+        },
+        "hardware_warps": 16,
+        "compute_warps": 4,
+        "cta_warps": 6,
+        "output_hash": "8590685684391723813"
+      },
+      "simx_valid": true,
+      "rtlsim": {
+        "name": "t2_k16_v4_q1_g1_s1",
+        "tiles": 2,
+        "k": 16,
+        "mode": 4,
+        "c_depth": 1,
+        "ctas": 1,
+        "seed": 1,
+        "driver": "rtlsim",
+        "log": "/mnt/d/UCLA_Master/CS 254A/cs254a-project20-vortex/archive/logs/persistent_pipeline/persistent_w16_rtl_20261127T095307Z/t2_k16_v4_q1_g1_s1_rtlsim.log",
+        "passed": true,
+        "chain": {
+          "cycles": 23585,
+          "instructions": 3299,
+          "reads": 463,
+          "writes": 280,
+          "launches": 1
+        },
+        "coverage": {
+          "positive": 1990,
+          "negative": 1975,
+          "zero": 131
+        },
+        "hardware_warps": 16,
+        "compute_warps": 4,
+        "cta_warps": 6,
+        "output_hash": "8590685684391723813",
+        "smem": 14336
+      },
+      "rtlsim_valid": true,
+      "match": true
+    }
+  ],
+  "rtl_kernel_sha256": "f661298f4e34260623edf0cad006ada8838f985729367a6642cf7ff00312c403",
   "matrix": [
     [
       1,

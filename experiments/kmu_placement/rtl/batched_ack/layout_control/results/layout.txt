@@ -1,0 +1,4 @@
+Device image: 7397 bytes, one byte differs at file offset 0x41e
+.text: 776 32-bit instructions, one word differs at 0x8000040c
+Single: 00000893 li	a7, 0x0
+Pair:   00100893 li	a7, 0x1

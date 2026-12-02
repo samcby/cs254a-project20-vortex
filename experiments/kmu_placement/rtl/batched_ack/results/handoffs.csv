@@ -1,0 +1,9 @@
+policy,tile,slot,sequence,ready_publish,ready_read,ack_publish,ack_read_before_reuse,ready_to_read,read_to_ack,producer_fences_started_at_ready,producer_fence_read_to_ack,consumer_fence_read_to_ack,l2_scan_read_to_ack
+single_ack,0,0,1,40893,40959,57368,57383,66,16409,4,0,8453,8342
+single_ack,1,1,2,41006,57718,74275,74290,16712,16557,4,0,8557,8374
+single_ack,2,0,3,103313,103379,119443,,66,16064,8,0,8457,8342
+single_ack,3,1,4,103463,119712,135753,,16249,16041,8,0,8430,8314
+pair_ack,0,0,1,36982,36993,65476,65487,11,28483,4,0,12700,12531
+pair_ack,1,1,2,37095,49295,65589,67497,12200,16294,4,0,8503,8392
+pair_ack,2,0,3,96488,96554,124708,,66,28154,8,0,12713,12540
+pair_ack,3,1,4,96641,108533,124793,,11892,16260,8,0,8508,8392

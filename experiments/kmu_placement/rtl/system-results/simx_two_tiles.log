@@ -1,0 +1,4 @@
+PLACEMENT requested=0,1
+STAGES core0=0 core1=1 tiles0=2 tiles1=2 wait0=0 wait1=3040 tcu0=256 tcu1=0
+RESULT mode=split M=64 N=64 K=16 seed=1 cycles=20800 cycles1=20800 output_hash=8590685684391723813 errors=0 slot_errors=0 flag_errors=0 positive=1990 negative=1975 zero=131
+PASSED!

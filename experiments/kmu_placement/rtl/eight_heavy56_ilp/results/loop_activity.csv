@@ -1,0 +1,4 @@
+mapping,accumulator_registers,inner_loop_pc,back_branch_pc,warp_groups,warp_fma_commits,back_branch_commits,inner_non_fma_commits,inner_lsu_requests,consumer_window_stack_loads,consumer_window_stack_stores,mean_same_slot_fma_gap_in_group,group_span_union_cycles,group_span_scan_cycles,group_span_non_scan_cycles,other_consumer_non_scan_cycles,before_ready_read_non_scan,ready_read_to_payload_non_scan,drain_non_scan
+w2e4,f0 f10 f11 f12,80000e08,80000e1c,128,28672,7168,14336,0,5,0,19.498,282789,0,282789,29815,120646,6759,2443
+w2e8,f0 f1 f2 f3 f4 f10 f11 f12,800006e0,80000704,64,28672,3584,7168,0,168,0,19.499,281145,0,281145,29017,122061,10773,2528
+w4e4,f0 f10 f11 f12,80000e08,80000e1c,128,28672,7168,14336,0,50,0,19.982,148736,0,148736,12763,121517,8711,2481

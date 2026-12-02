@@ -1,0 +1,5 @@
+tile,sequence,slot,ready_l2,ready_poll_l2,ack_l2,ack_poll_l2,consumer_read_to_ack,producer_fence_read_to_ack,consumer_fence_read_to_ack,both_fence_read_to_ack,either_fence_read_to_ack,scan_read_to_ack
+0,1,0,38837,38857,84985,85000,46128,30270,8447,0,38717,37580
+1,2,1,74568,85335,135117,135132,49782,34356,8605,14,42947,41682
+2,3,0,124674,135414,185366,,49952,34435,8638,0,43073,41766
+3,4,1,174973,185635,201676,,16041,0,8430,0,8430,8314

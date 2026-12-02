@@ -1,0 +1,9 @@
+consumer_tile,window,begin,end,duration,next_tile,next_tile_uops,next_tile_valid,next_tile_valid_consumer_fence,next_tile_valid_l2_scan,other_tiles,other_uops,other_valid
+0,published_to_ack,38837,84985,46148,1,128,199,199,199,2,128,202
+0,successful_read_to_ack,38857,84985,46128,1,128,199,199,199,2,128,202
+1,published_to_ack,74568,135117,60549,2,128,202,0,0,3,128,199
+1,successful_read_to_ack,85335,135117,49782,2,0,0,0,0,3,128,199
+2,published_to_ack,124674,185366,60692,3,128,199,0,0,,0,0
+2,successful_read_to_ack,135414,185366,49952,3,0,0,0,0,,0,0
+3,published_to_ack,174973,201676,26703,,0,0,0,0,,0,0
+3,successful_read_to_ack,185635,201676,16041,,0,0,0,0,,0,0

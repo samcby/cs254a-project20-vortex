@@ -1,0 +1,7 @@
+Verilator 5.050 2026-07-01 rev v5.050
+7fe19369587c087f902c3e2bc2add612aa910a95
+f2230e6189e75568207adf4dd12e1328f2cd65b7bb6ee38871cdcf764df5ad6b  /root/cs254a/project20/kmu-placement-v3/vortex/hw/rtl/VX_kmu.sv
+cff31fa8a132f0e5548299aea0549a3c91cbff4df1f2d9bbc5fe8a300997d78b  /root/cs254a/project20/kmu-placement-v3/vortex/hw/rtl/core/VX_kmu_bus_arb.sv
+9f39cf0dde38a76d26126711977200c16aaf2aa594083d155499076342264ebf  /root/cs254a/project20/kmu-placement-v3/vortex/hw/rtl/interfaces/VX_kmu_bus_if.sv
+0ad26539a7049f1ba5f26000f03fc7f3ec22089febb99923c27e36fac1f11555  placement_tb.sv
+-DVX_CFG_XLEN=32 -DVX_CFG_NUM_CLUSTERS=1 -DVX_CFG_NUM_CORES=2 -DVX_CFG_SOCKET_SIZE=1 -DVX_CFG_NUM_WARPS=8 -DVX_CFG_NUM_THREADS=32

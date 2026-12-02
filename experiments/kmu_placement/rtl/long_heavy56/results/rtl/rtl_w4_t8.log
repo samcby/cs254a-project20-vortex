@@ -1,0 +1,34 @@
+INPUT kernel_sha256=f93d223a99d591893759d553f19aa8fbd03958d4b2869bc79784559fb36c522b
+INPUT host_sha256=88db7c21c32e70bbd23ecb25801bdf4fdccf02c98027c687e3a8764ea1d1a9f2
+INPUT observer_sha256=09bf0c5d6cc05c80c4672f81b61ffcbd8bead00f6aed06c9c95f5c8dbc3613f9
+INPUT config_sha256=70695b983a00aeb65e0ae062b970a7dd5404fd8262c654c2ad9656bcfeba0b2f
+CONFIGS: num_threads=32, num_warps=8, num_cores=2, num_clusters=1, socket_size=1, local_mem_base=0xffff0000, num_barriers=8
+ADDR y=0x35000 queue=0x30000
+HEAVY fmas_per_element=56 post_warps=4
+LAUNCH block_threads=256
+RUN_BEGIN 150
+[VXDRV] Warning: CP has not retired a command in 10s.
+[VXDRV]   Q_SEQNUM=42 target=44 CP_CTRL=0x00000001 CP_STATUS=0x00000001 Q_ERROR=0x00000000
+[VXDRV]   RING_BASE=0x00005e80233683c0 HEAD_ADDR=0x00005e8023378480 CMPL_ADDR=0x00005e8023378580
+[VXDRV]   RING_SIZE_LOG2=16 Q_CONTROL=0x00000001 Q_TAIL=0x0000000000000b00
+[VXDRV]   The ring was accepted but nothing is executing. Set VORTEX_CP_POLL_TIMEOUT_S=<sec> to abort instead of spinning.
+LONG_Y_PC pc=800006a8
+LONG_Y_PC pc=800006ac
+LONG_Y_PC pc=800006b0
+LONG_Y_PC pc=800006b4
+RUN_END 628333 busy=0
+LONG_SCAN cycles=334254
+LONG_TILE tile=0 count=64 core_mask=2 first=103401 last=118858
+LONG_TILE tile=1 count=64 core_mask=2 first=141925 last=157199
+LONG_TILE tile=2 count=64 core_mask=2 first=258632 last=274093
+LONG_TILE tile=3 count=64 core_mask=2 first=296945 last=312224
+LONG_TILE tile=4 count=64 core_mask=2 first=405610 last=420980
+LONG_TILE tile=5 count=64 core_mask=2 first=444042 last=459321
+LONG_TILE tile=6 count=64 core_mask=2 first=555750 last=571002
+LONG_TILE tile=7 count=64 core_mask=2 first=593894 last=609173
+PREFIX elements=8192 output_hash=11320451230734614460
+FLAGS ready=7,8 ack=7,8
+PLACEMENT requested=0,1
+STAGES core0=0 core1=1 tiles0=8 tiles1=8 wait0=186968 wait1=235412 tcu0=16384 tcu1=0
+RESULT mode=split M=128 N=128 K=256 seed=1 cycles=551026 cycles1=628179 output_hash=10717481984264398632 errors=0 slot_errors=0 flag_errors=0 positive=7994 negative=8131 zero=259
+PASSED!

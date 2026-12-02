@@ -1,0 +1,58 @@
+--- kernel.cpp
++++ kernel.cpp
+@@ -70,6 +70,10 @@
+   auto& queue = *reinterpret_cast<TileQueue*>(arg->queue_addr);
+   const bool leader = threadIdx.x == 0;
+   uint32_t done = 0, waiting = 0;
++  unsigned pair_publish = 0;
++  if constexpr (Split) {
++    asm volatile("addi %0, zero, PUBLISH_IMMEDIATE" : "=r"(pair_publish));
++  }
+   const uint32_t input_tiles = (1 + (outputs - 1 - first) / stride) * k_tiles;
+   auto smem = reinterpret_cast<ctx::input_t*>(__local_mem());
+   auto output = reinterpret_cast<float*>(arg->Y_addr);
+@@ -106,9 +110,14 @@
+         vx_barrier((4 << 8) | cta, kComputeWarps);
+       }
+       ctx::store_matrix_sync(queue.data[slot] + rank * ctx::xtileM * kCols, frag, kCols);
+-      vx_fence();
+-      vx_barrier((5 << 8) | cta, kComputeWarps);
+-      if (leader) publish(queue.ready[slot], q + 1);
++      if (!pair_publish || slot == 1 || q + 1 == outputs) {
++        vx_fence();
++        vx_barrier((5 << 8) | cta, kComputeWarps);
++        if (leader) {
++          if (pair_publish && slot == 1) publish(queue.ready[0], q);
++          publish(queue.ready[slot], q + 1);
++        }
++      }
+     } else {
+       store_fused(frag, output, row, col, rank, arg->N);
+     }
+@@ -126,6 +135,8 @@
+   auto& queue = *reinterpret_cast<TileQueue*>(arg->queue_addr);
+   auto* output = reinterpret_cast<float*>(arg->Y_addr);
+   uint32_t waiting = 0;
++  unsigned pair_ack;
++  asm volatile("addi %0, zero, ACK_IMMEDIATE" : "=r"(pair_ack));
+   for (unsigned q = 0; q < count; ++q) {
+     const unsigned slot = q & 1;
+     if (lane == 0) wait_seq(queue.ready[slot], q + 1, waiting);
+@@ -136,9 +147,14 @@
+       output[(row + i / kCols) * arg->N + col + i % kCols] =
+           __builtin_fmaxf(queue.data[slot][i], 0.0f);
+     }
+-    vx_fence();
+-    vx_barrier(barrier, 1);
+-    if (lane == 0) publish(queue.ack[slot], q + 1);
++    if (!pair_ack || slot == 1 || q + 1 == count) {
++      vx_fence();
++      vx_barrier(barrier, 1);
++      if (lane == 0) {
++        if (pair_ack && slot == 1) publish(queue.ack[0], q);
++        publish(queue.ack[slot], q + 1);
++      }
++    }
+   }
+   if (lane == 0) queue.stage[1] = {uint32_t(vx_core_id()), count, waiting};
+ }

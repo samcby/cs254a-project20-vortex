@@ -1,0 +1,5 @@
+command=timeout 60 ./queue_probe add0
+LAUNCHED mode=add0 one_CTA one_lane
+LAUNCH retired
+RESULT mode=add0 core=0 first=11 second=3735928559 third=3735928559 device_read=11 host_read=11 pass=1
+exit_code=0

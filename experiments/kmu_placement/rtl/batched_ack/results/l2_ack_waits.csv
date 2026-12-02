@@ -1,0 +1,5 @@
+policy,reused_for_tile,slot,old_sequence,first_l2_ack_poll,ack_publish,successful_l2_ack_poll,failed_polls,polling_before_ack,first_poll_to_success,first_poll_to_ack,success_after_both_available,scan_during_poll_span,no_scan_during_poll_span
+single_ack,2,0,1,45864,57368,57383,77,1,11519,11504,15,4203,7316
+single_ack,3,1,2,63815,74275,74290,67,1,10475,10460,15,4201,6274
+pair_ack,2,0,1,41879,65476,65487,162,1,23608,23597,11,8392,15216
+pair_ack,3,1,2,67497,65589,67497,0,0,0,0,0,0,0

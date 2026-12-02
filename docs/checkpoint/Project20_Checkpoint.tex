@@ -1,0 +1,201 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.75in]{geometry}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage[hidelinks]{hyperref}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.25em}
+\setlength{\emergencystretch}{1em}
+\pagestyle{plain}
+\hypersetup{
+  pdftitle={Project 20 - Dataflow Pipelines on Vortex - Updated Proposal},
+  pdfauthor={Bingyu Chen and Yaxin Wang}
+}
+
+\newcommand{\proposalheading}[1]{%
+  \par\addvspace{0.65em}\noindent\textbf{#1}\par\nobreak\vspace{0.08em}}
+\newenvironment{compactitems}{%
+  \begin{list}{\textbullet}{\setlength{\leftmargin}{1.25em}%
+  \setlength{\itemsep}{0.24em}\setlength{\topsep}{0.22em}%
+  \setlength{\partopsep}{0pt}\setlength{\parsep}{0pt}}%
+}{\end{list}}
+
+\newcommand{\repo}{https://github.com/samcby/cs254a-project20-vortex}
+\newcommand{\checkpointcommit}{a77472d38c051ad5efc8eec552010f450c47b5ff}
+
+\begin{document}
+
+\begin{center}
+{\large\bfseries Project 20: Dataflow Pipelines on Vortex}\\[0.25em]
+CS 254A, Fall 2026 --- Updated Proposal and Checkpoint\\[0.25em]
+Bingyu Chen (withheld)\quad and\quad Yaxin Wang (withheld)\\[0.2em]
+November 14, 2026
+\end{center}
+\vspace{-0.4em}
+
+\proposalheading{1. Motivation and goal}
+We chose this project to study GPU architecture and AI workload mapping through
+C++ simulation and RTL. Using $Y=\mathrm{ReLU}(AB)$, we ask when producer--consumer
+pipelines improve latency and data locality over separate kernels and ordinary fusion.
+
+\proposalheading{2. Approach}
+We adapt WASP~\cite{wasp} using DXA, WGMMA, and asynchronous barriers on Vortex
+v3.0~\cite{vortex}. For the Kitsune-inspired extension~\cite{kitsune}, we plan to
+use a bounded tile queue in global memory with L2 enabled and extend the SimX
+kernel-management unit (KMU) to place stage CTAs on selected cores.
+
+\proposalheading{3. Progress summary}
+We implemented three ways to organize load, GEMM, and ReLU on one core. All
+three, including the ordinary fused baseline, prefetch across output tiles.
+
+\par\medskip\noindent
+\begin{tikzpicture}[
+  x=1cm,y=1cm,
+  stage/.style={draw,rounded corners=1.3pt,align=center,font=\small,
+                inner sep=3pt,minimum height=0.78cm},
+  buffer/.style={stage,densely dashed,minimum width=2.10cm},
+  row label/.style={anchor=west,align=left,font=\small\bfseries},
+  flow/.style={-{Stealth[length=4pt,width=4pt]},semithick}
+]
+  \node[row label] at (0,0) {Ordinary\\fusion};
+  \node[stage,minimum width=12.15cm] (fused) at (8.95,0)
+    {A/B prefetch $\rightarrow$ GEMM $\rightarrow$ ReLU in registers\\[-1pt]4 compute warps};
+  \node[font=\small] (fusedOut) at (16.35,0) {$Y$};
+  \draw[flow] (fused.east) -- (fusedOut.west);
+
+  \node[row label] at (0,-1.02) {Two stages};
+  \node[stage,minimum width=2.05cm] (loadTwo) at (3.9,-1.02) {DXA load\\[-1pt]1 warp};
+  \node[buffer] (abTwo) at (6.35,-1.02) {A/B buffers\\[-1pt]Shared mem.};
+  \node[stage,minimum width=7.2cm] (computeTwo) at (11.42,-1.02)
+    {GEMM $\rightarrow$ ReLU in registers\\[-1pt]4 compute warps};
+  \node[font=\small] (twoOut) at (16.35,-1.02) {$Y$};
+  \draw[flow] (loadTwo) -- (abTwo);
+  \draw[flow] (abTwo) -- (computeTwo);
+  \draw[flow] (computeTwo.east) -- (twoOut.west);
+
+  \node[row label] at (0,-2.04) {Three stages};
+  \node[stage,minimum width=2.05cm] (loadThree) at (3.9,-2.04) {DXA load\\[-1pt]1 warp};
+  \node[buffer] (abThree) at (6.35,-2.04) {A/B buffers\\[-1pt]Shared mem.};
+  \node[stage,minimum width=1.78cm] (computeThree) at (8.72,-2.04) {GEMM\\[-1pt]4 warps};
+  \node[buffer] (cThree) at (11.07,-2.04) {$C=AB$ slot\\[-1pt]Shared mem.};
+  \node[stage,minimum width=2.43cm] (activation) at (13.86,-2.04) {ReLU\\[-1pt]1 or 2 warps};
+  \node[font=\small] (threeOut) at (16.35,-2.04) {$Y$};
+  \draw[flow] (loadThree) -- (abThree);
+  \draw[flow] (abThree) -- (computeThree);
+  \draw[flow] (computeThree) -- (cThree);
+  \draw[flow] (cThree) -- (activation);
+  \draw[flow] (activation.east) -- (threeOut.west);
+\end{tikzpicture}
+\par\smallskip
+{\small\textbf{Figure 1.} Tile dataflow within one thread block (CTA).
+Dashed boxes show the shared-memory handoffs between warp roles.
+Ordinary fusion also stages $A/B$ in shared memory. All variants write $Y$ to global memory.\par}
+
+\medskip
+{\small\textbf{Table 1.} Selected timing SimX results for $M=256$, $N=128$.
+Each column holds $K$, hardware warp budget, and CTA count fixed.\par}
+\smallskip
+{\small\setlength{\tabcolsep}{7.5pt}%
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+& \multicolumn{2}{c}{Resources per CTA} & \multicolumn{2}{c}{Device cycles} \\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+Configuration & Warps & SMEM & 16 warps, $K=64$, 2 CTAs & 8 warps, $K=256$, 4 CTAs \\
+\midrule
+Ordinary fusion                 & 4 &  6 KiB & 85,592          & \textbf{242,342} \\
+Two stages                      & 5 &  6 KiB & 83,192          & 280,850 \\
+Three stages, 1 activation warp & 6 & 14 KiB & \textbf{80,423} & 292,294 \\
+Three stages, 2 activation warps& 7 & 14 KiB & 81,546          & 285,096 \\
+Earlier $C$-slot wait, 1 warp    & 6 & 14 KiB & 95,761          & 370,139 \\
+Earlier $C$-slot wait, 2 warps   & 7 & 14 KiB & 81,138          & 313,471 \\
+\bottomrule
+\end{tabular}\par}
+\smallskip
+The three-stage versions unroll ReLU by four. With 16 hardware warps, one
+activation warp saves 3.33\% versus two stages. Waiting for a free $C$ slot before
+the next GEMM raises cycles by 19.07\% for that version and slightly lowers them
+for the two-activation-warp version.
+
+With eight hardware warps, ordinary fusion is fastest. In a separate control
+at the same setting, one idle warp per CTA raises cycles from 248,911 to 357,772
+as average complete compute-group residency falls from 1.99 to 1.00. Reserving
+another 8 KiB of unused shared memory in the two-stage version leaves cycles
+unchanged. The three-stage $C$ handoff adds 128 KiB of shared-memory stores and
+128 KiB of loads for the full output in either setting.
+
+\newpage
+
+\proposalheading{4. Completed tasks}
+\begin{compactitems}
+\item \textbf{Baselines and kernels.} Validated the separate-kernel and fused
+baselines against CPU outputs. Implemented the warp-specialized kernels and
+swept buffer depth, warp allocation, and persistent CTA count.
+\item \textbf{Cost study.} Reproduced all 90 verified runs and 20 timing traces
+on a fresh Vortex build with the pinned toolchain.
+\item \textbf{Configuration selection.} The lookup policy stayed within 5\% of
+the fastest tested candidate on all 12 held-out shape and warp-budget combinations.
+\end{compactitems}
+
+\proposalheading{5. Updated schedule and evaluation}
+\begin{compactitems}
+\item \textbf{Nov.~14--22.} Build a two-core producer--consumer test with a
+bounded atomic tile queue and L2 enabled. Check data visibility, FIFO order,
+queue wraparound, and forward progress before integrating GEMM.
+\item \textbf{Nov.~23--Dec.~2.} Add stage placement in the SimX KMU and connect
+the queue to load--GEMM--ReLU. Verify tile outputs and test how queue depth and
+the number of CTAs per stage affect throughput.
+\item \textbf{Dec.~3--10.} Compare pipelines and baselines using matched
+resources, precision, and inputs. Report device cycles, throughput, off-chip
+traffic, and tensor/DXA activity where measurable. Submit on December~10.
+\end{compactitems}
+
+\proposalheading{6. Risks and stretch goals}
+The main risks are queue visibility and forward progress under concurrency.
+We will check both with the small queue test before integrating the workload.
+SimX correctness and measurement come first, with RTL checks guided by the
+scope of hardware changes. Stretch goals are a small SwiGLU block with two
+input branches~\cite{glu} and a study of direct forwarding for a simple stage~\cite{dice}.
+
+\proposalheading{7. GitHub and validation instructions}
+The repository is public.\\
+\url{https://github.com/samcby/cs254a-project20-vortex}\\
+\href{\repo/tree/\checkpointcommit}{Checkpoint snapshot (\texttt{a77472d})}
+\quad\textbullet\quad
+\href{\repo/blob/\checkpointcommit/README.md\#reproduce}{Setup and reproduction}
+\quad\textbullet\quad
+\href{\repo/blob/\checkpointcommit/experiments/cost_attribution/measurements.csv}{Measurement CSV}
+
+\textbf{Check the archived results.} With Python 3.10 or later, run the commands
+below. The script regenerates nine reports from the saved data and checks the
+87 cost-study measurement rows and 20 trace summaries. It ends with
+\texttt{Archive analysis verified}.
+\begingroup
+\small
+\begin{verbatim}
+git clone https://github.com/samcby/cs254a-project20-vortex.git
+cd cs254a-project20-vortex
+git checkout a77472d38c051ad5efc8eec552010f450c47b5ff
+python3 reproduce.py archive
+\end{verbatim}
+\endgroup
+\textbf{Rerun in SimX.} Follow the linked README to set up the pinned Vortex
+and toolchain on Ubuntu 22.04 or WSL2. Run \texttt{python3 reproduce.py quick}
+for 23 cases or \texttt{python3 reproduce.py full} for all 90. The scripts compare
+output hashes, cycles, instructions, and counters with the archived records.
+
+\begingroup
+\footnotesize
+\setlength{\parskip}{0pt}
+\begin{thebibliography}{5}
+\setlength{\itemsep}{0.1em}
+\bibitem{wasp} N.~C.~Crago et al., \emph{WASP: Exploiting GPU Pipeline Parallelism with Hardware-Accelerated Automatic Warp Specialization}, HPCA, 2024.
+\bibitem{kitsune} M.~Davies et al., \emph{Kitsune: Enabling Dataflow Execution on GPUs with Spatial Pipelines}, ACM TACO, 2025.
+\bibitem{vortex} Vortex GPGPU, \href{https://github.com/vortexgpgpu/vortex/releases/tag/v3.0}{\emph{Release v3.0}}, commit \texttt{7fe1936}.
+\bibitem{glu} N.~Shazeer, \emph{GLU Variants Improve Transformer}, \href{https://arxiv.org/abs/2002.05202}{arXiv:2002.05202}, 2020.
+\bibitem{dice} J.~Wang et al., \emph{DICE}, \href{https://arxiv.org/abs/2605.05496}{arXiv:2605.05496}, 2026.
+\end{thebibliography}
+\endgroup
+
+\end{document}

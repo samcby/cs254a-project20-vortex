@@ -1,0 +1,4 @@
+mapping,adjacent_pairs,issue_gap_cycles,previous_issue_to_previous_retire,previous_retire_to_next_issue,previous_issue_to_previous_retire_per_pair,previous_retire_to_next_issue_per_pair
+w2e4,28544,556560,520975,35585,18.251647,1.246672
+w2e8,28608,557843,525717,32126,18.376573,1.122973
+w4e4,28544,570525,541656,28869,18.976177,1.011386

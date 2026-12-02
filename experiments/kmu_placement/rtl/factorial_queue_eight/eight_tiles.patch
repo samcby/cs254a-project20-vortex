@@ -1,0 +1,51 @@
+--- main.cpp
++++ main.cpp
+@@ -75,7 +75,7 @@
+   }
+   if (placements.empty()) placements.push_back("default");
+   kernel_arg_t arg{};
+-  arg.M = 64; arg.N = std::getenv("KMU_TWO_TILES") ? 64 : 128;
++  arg.M = 128; arg.N = 128;
+   arg.K = std::strtoul(argv[2], nullptr, 10);
+   const unsigned seed = std::strtoul(argv[3], nullptr, 10);
+   if ((!split && !single && mode != "fused") || (arg.K != 16 && arg.K != 64 && arg.K != 256)) return 2;
+@@ -98,16 +98,21 @@
+   std::vector<uint16_t> a_half(size_a), b_half(size_b);
+   std::vector<float> raw(size_c), expected(size_c), output(size_c);
+   uint32_t rng = seed;
+-  for (uint32_t i = 0; i < size_a; ++i) {
+-    rng = rng * 1664525u + 1013904223u;
+-    a[i] = i < arg.K ? 0 : static_cast<int>(rng % 33) - 16;
+-    a_half[i] = encode_half(a[i]);
+-  }
++  auto fill_a = [&](uint32_t first, uint32_t last) {
++    for (uint32_t i = first; i < last; ++i) {
++      rng = rng * 1664525u + 1013904223u;
++      a[i] = i < arg.K ? 0 : static_cast<int>(rng % 33) - 16;
++      a_half[i] = encode_half(a[i]);
++    }
++  };
++  constexpr uint32_t baseline_rows = 64;
++  fill_a(0, baseline_rows * arg.K);
+   for (uint32_t i = 0; i < size_b; ++i) {
+     rng = rng * 1664525u + 1013904223u;
+     b[i] = i % arg.N == 0 ? 0 : static_cast<int>(rng % 33) - 16;
+     b_half[i] = encode_half(b[i]);
+   }
++  fill_a(baseline_rows * arg.K, size_a);
+   uint32_t positive = 0, negative = 0, zero = 0;
+   for (uint32_t r = 0; r < arg.M; ++r) {
+     for (uint32_t c = 0; c < arg.N; ++c) {
+@@ -199,8 +204,12 @@
+       uint32_t bits;
+       std::memcpy(&bits, &output[i], sizeof(bits));
+       hash = (hash ^ bits) * 1099511628211ull;
++      if (i + 1 == baseline_rows * arg.N) {
++        std::cout << "PREFIX elements=" << i + 1 << " output_hash=" << hash << '\n';
++      }
+     }
++    std::cout << "FLAGS ready=" << channel.ready[0].value << ',' << channel.ready[1].value << " ack=" << channel.ack[0].value << ',' << channel.ack[1].value << '\n';
+     for (unsigned s = 0; s < 2; ++s) {
+       const unsigned q = tiles - 2 + s;
+       flag_errors += channel.ready[s].value != (split ? q + 1 : 0);
+       flag_errors += channel.ack[s].value != (split ? q + 1 : 0);

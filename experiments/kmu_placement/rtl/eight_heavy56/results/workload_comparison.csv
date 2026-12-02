@@ -1,0 +1,3 @@
+workload,k,fma_per_element,pp_consumer_warps,fused_cycles,pp_cycles,pp_over_fused,pp_minus_fused,scan_difference,non_scan_difference
+light,16,0,1,16588,265106,15.981794068000964,248518,175396,73122
+heavy,256,56,8,165561,962190,5.811694783191694,796629,690024,106605

@@ -1,0 +1,7 @@
+mapping,core,role,fence_pc,fence_starts,lock_cycles,scan_cycles,bank0_scan_starts
+w4,0,producer_publish,80000abc,16,125004,121848,58
+w4,1,consumer_acquire,8000059c,32,134908,133134,64
+w4,1,consumer_release,800006fc,16,80441,79272,38
+w8,0,producer_publish,80000abc,16,120950,117874,56
+w8,1,consumer_acquire,8000059c,64,373344,369227,176
+w8,1,consumer_release,800006fc,32,164590,161839,78

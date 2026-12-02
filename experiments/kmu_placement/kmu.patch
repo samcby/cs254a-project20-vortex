@@ -1,0 +1,71 @@
+diff --git a/VX_types.toml b/VX_types.toml
+--- a/VX_types.toml
++++ b/VX_types.toml
+@@ -112,5 +112,6 @@
+ VX_DCR_KMU_CLUSTER_DIM_Y= 0x022
+ VX_DCR_KMU_CLUSTER_DIM_Z= 0x023
+-VX_DCR_KMU_STATE_END    = 0x024
++VX_DCR_KMU_CTA_PAIR     = 0x024
++VX_DCR_KMU_STATE_END    = 0x025
+ 
+ # DXA descriptor DCR mapping
+diff --git a/sim/simx/kmu/kmu.h b/sim/simx/kmu/kmu.h
+--- a/sim/simx/kmu/kmu.h
++++ b/sim/simx/kmu/kmu.h
+@@ -104,5 +104,8 @@
+   // Round-robin pointer over launch lanes; advances past the granted core
+   // when a message (cluster or standalone CTA) completes.
+-  uint32_t rr_ptr_;
++  uint32_t rr_ptr_;
++  // One-based core IDs for blocks 0 and 1, low and high halfword respectively.
++  uint32_t pending_cta_pair_ = 0;
++  uint32_t active_cta_pair_ = 0;
+   uint8_t  ctx_id_;
+   // Nested counter: group_origin advances by cluster_dim per axis;
+diff --git a/sim/simx/kmu/kmu.cpp b/sim/simx/kmu/kmu.cpp
+--- a/sim/simx/kmu/kmu.cpp
++++ b/sim/simx/kmu/kmu.cpp
+@@ -62,5 +62,6 @@
+ 
+ void Kmu::dcr_write(uint32_t addr, uint32_t value) {
+-  switch (addr) {
++  switch (addr) {
++  case VX_DCR_KMU_CTA_PAIR: pending_cta_pair_ = value; break;
+   case VX_DCR_KMU_STARTUP_ADDR0: PC_    = (PC_    & ~uint64_t(0xFFFFFFFF)) | value; break;
+   case VX_DCR_KMU_STARTUP_ADDR1: PC_    = (PC_    &  uint64_t(0xFFFFFFFF)) | (uint64_t(value) << 32); break;
+@@ -95,5 +96,14 @@
+            && (cluster_dim_[1] > 0)
+            && (cluster_dim_[2] > 0);
+-  ctx_id_ += 1;
++  active_cta_pair_ = 0;
++  if (grid_dim_[0] == 2 && grid_dim_[1] == 1 && grid_dim_[2] == 1 &&
++      cluster_dim_[0] == 1 && cluster_dim_[1] == 1 && cluster_dim_[2] == 1) {
++    const uint32_t first = pending_cta_pair_ & 0xffffu;
++    const uint32_t second = pending_cta_pair_ >> 16;
++    if (first && second && first <= bus_out.size() && second <= bus_out.size() && first != second)
++      active_cta_pair_ = pending_cta_pair_;
++  }
++  pending_cta_pair_ = 0;
++  ctx_id_ += 1;
+   cluster_locked_ = false;
+   if (running_) {
+@@ -133,13 +143,10 @@
+     return !bus_out.at(c).full() && inflight_[c] < LAUNCH_CREDITS;
+   };
+-  uint32_t target = num_cores;
+-  if (cluster_locked_) {
+-    if (lane_ready(cluster_core_)) {
+-      target = cluster_core_;
+-    }
+-  } else if (lane_ready(rr_ptr_)) {
+-    target = rr_ptr_;
+-  }
+-  if (target == num_cores)
++  uint32_t target = cluster_locked_ ? cluster_core_ : rr_ptr_;
++  if (active_cta_pair_) {
++    const uint32_t shift = 16 * cta_id_;
++    target = ((active_cta_pair_ >> shift) & 0xffffu) - 1;
++  }
++  if (!lane_ready(target))
+     return; // no ready lane this cycle
+   kmu_req_t req{};

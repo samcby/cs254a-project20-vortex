@@ -1,0 +1,1 @@
+WARP width=32 depth=2 words=2048 seed=2026 p_core=0 c_core=1 p_done=32 c_done=32 timeouts=0 prime_errors=0 word_errors=0 digest_errors=0 coverage_errors=0 flag_errors=0 first_cycles=19740 steady24_cycles=257727 p_poll=50541 c_poll=16718

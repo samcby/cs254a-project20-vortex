@@ -1,0 +1,61 @@
+--- a/kernel.cpp
++++ b/kernel.cpp
+@@ -231,11 +231,13 @@
+       vx_barrier((((i & 1) + 2) << 8) | cta, kComputeWarps + 1);
+     }
+   } else if (rank > kComputeWarps) {
+-    for (uint32_t q = first; q < outputs; q += stride) {
++    uint32_t ordinal = 0;
++    for (uint32_t q = first; q < outputs; q += stride, ++ordinal) {
++      const uint32_t slot = ordinal & 1;
+       const uint32_t row = (q / columns) * kRows;
+       const uint32_t col = (q % columns) * kCols;
+-      vx_barrier((4 << 8) | cta, kComputeWarps + 1);
+-      const float* tile = c_queue;
++      vx_barrier(((4 + slot) << 8) | cta, kComputeWarps + 1);
++      const float* tile = c_queue + slot * kOutputElements;
+       constexpr uint32_t step = VX_CFG_NUM_THREADS;
+       const uint32_t first_element = lane;
+       for (uint32_t base = first_element; base < kOutputElements; base += step * 4) {
+@@ -246,7 +248,7 @@
+           output[(row + i / kCols) * arg->N + col + i % kCols] = value;
+         }
+       }
+-      vx_barrier_arrive((6 << 8) | cta, kComputeWarps + 1);
++      vx_barrier_arrive(((6 + slot) << 8) | cta, kComputeWarps + 1);
+     }
+   } else {
+     uint32_t step = 0;
+@@ -260,10 +262,14 @@
+         compute_tile(frag, smem + slot * kInputElements, rank);
+         vx_barrier_arrive(((slot + 2) << 8) | cta, kComputeWarps + 1);
+       }
+-      if (ordinal > 0) vx_barrier((6 << 8) | cta, kComputeWarps + 1);
+-      ctx::store_matrix_sync(c_queue + rank * ctx::xtileM * kCols, frag, kCols);
+-      vx_barrier_arrive((4 << 8) | cta, kComputeWarps + 1);
+-    }
+-    vx_barrier((6 << 8) | cta, kComputeWarps + 1);
+-  }
+-}
++      const uint32_t slot = ordinal & 1;
++      if (ordinal >= 2) vx_barrier(((6 + slot) << 8) | cta, kComputeWarps + 1);
++      ctx::store_matrix_sync(c_queue + slot * kOutputElements + rank * ctx::xtileM * kCols, frag, kCols);
++      vx_barrier_arrive(((4 + slot) << 8) | cta, kComputeWarps + 1);
++    }
++    // Join the outstanding consumers in tile order before the CTA exits.
++    for (uint32_t i = count > 2 ? count - 2 : 0; i < count; ++i) {
++      vx_barrier(((6 + (i & 1)) << 8) | cta, kComputeWarps + 1);
++    }
++  }
++}
+--- a/main.cpp
++++ b/main.cpp
+@@ -155,7 +155,7 @@
+     li.grid_dim[0] = 2;
+     li.block_dim[0] = (width + (intra ? 2 : 0)) * threads;
+     li.lmem_size = matrix ? 2 * (cta_m + cfg::xtileN) * cfg::tileK * sizeof(uint16_t) : 0;
+-    if (intra) li.lmem_size += slot_words * sizeof(float);
++    if (intra) li.lmem_size += 2 * slot_words * sizeof(float);
+     CHECK(vx_check_occupancy(device, li.block_dim[0], li.lmem_size));
+     uint64_t start = counter(VX_DCR_MPM_CLASS_CORE, VX_CSR_MCYCLE);
+     const uint64_t tc0 = counter(VX_DCR_MPM_CLASS_CORE, VX_CSR_MPM_INSTR_TCU, 0);

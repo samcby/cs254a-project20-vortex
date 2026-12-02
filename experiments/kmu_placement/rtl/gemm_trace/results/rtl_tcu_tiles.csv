@@ -1,0 +1,9 @@
+mapping,core,tile,uops,first_accept,last_accept,last_valid,issue_cycles,valid_cycles,issue_peer_fence,valid_peer_fence,valid_own_fence,valid_any_fence,valid_l2_scan
+fused,0,0,128,5296,5356,5360,34,65,0,0,0,0,0
+fused,0,2,128,7814,8028,8032,96,199,0,0,0,0,0
+fused,1,1,128,5361,5421,5425,32,65,0,0,0,0,0
+fused,1,3,128,7888,8102,8106,96,199,0,0,0,0,0
+split,0,0,128,3812,3872,3876,32,65,0,0,0,0,0
+split,0,1,128,39664,39878,39882,96,199,96,199,0,199,199
+split,0,2,128,75367,76093,76097,96,202,0,0,0,0,0
+split,0,3,128,125248,125462,125466,96,199,0,0,0,0,0

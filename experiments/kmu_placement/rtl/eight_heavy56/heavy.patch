@@ -1,0 +1,112 @@
+--- a/main.cpp
++++ b/main.cpp
+@@ -1,3 +1,4 @@
+-#include "common.h"
++#include "common.h"
++#include "heavy_config.h"
+ #include <vortex2.h>
+ #include <VX_types.h>
+@@ -79,5 +80,5 @@
+   arg.K = std::strtoul(argv[2], nullptr, 10);
+   const unsigned seed = std::strtoul(argv[3], nullptr, 10);
+-  if ((!split && !single && mode != "fused") || (arg.K != 16 && arg.K != 64 && arg.K != 256)) return 2;
++  if ((!split && mode != "fused") || arg.K != 256) return 2;
+   CHECK(vx_device_open(0, &device));
+   uint64_t isa, width, cores, threads, warps;
+@@ -123,5 +124,7 @@
+       const uint32_t i = r * arg.N + c;
+       raw[i] = sum / 256.0f;
+-      expected[i] = std::fmax(raw[i], 0.0f);
++      expected[i] = std::fmax(raw[i], 0.0f);
++      for (unsigned j = 0; j < POST_ROUNDS; ++j)
++        expected[i] = std::fma(expected[i], 0.984375f, 0.03125f);
+       positive += sum > 0; negative += sum < 0; zero += sum == 0;
+     }
+@@ -142,5 +145,7 @@
+   }
+   const unsigned offset = (-addr[2]) & 127;
+-  arg.A_addr = addr[0]; arg.B_addr = addr[1]; arg.queue_addr = addr[2] + offset; arg.Y_addr = addr[3];
++  arg.A_addr = addr[0]; arg.B_addr = addr[1]; arg.queue_addr = addr[2] + offset; arg.Y_addr = addr[3];
++  std::cout << "ADDR y=0x" << std::hex << arg.Y_addr << " queue=0x" << arg.queue_addr << std::dec << '\n';
++  std::cout << "HEAVY fmas_per_element=" << POST_ROUNDS << " post_warps=" << (split ? kPostWarps : width) << '\n';
+   std::fill(output.begin(), output.end(), NAN);
+   CHECK(vx_enqueue_write(queue, buffers[0], 0, a_half.data(), bytes[0], 0, nullptr, nullptr));
+@@ -161,5 +166,5 @@
+   li.args_host = &arg; li.args_size = sizeof(arg);
+   li.grid_dim[0] = single ? 1 : 2;
+-  li.block_dim[0] = width * threads;
++  li.block_dim[0] = (split ? kPostWarps : width) * threads;
+   li.lmem_size = 2 * (cta_m + cfg::xtileN) * cfg::tileK * sizeof(uint16_t);
+   CHECK(vx_check_occupancy(device, li.block_dim[0], li.lmem_size));
+--- a/kernel.cpp
++++ b/kernel.cpp
+@@ -1,3 +1,5 @@
+-#include "common.h"
++#include "common.h"
++#include "heavy_config.h"
++#include "post.h"
+ #include <vx_spawn2.h>
+ #include <vx_tensor.h>
+@@ -36,8 +38,5 @@
+ inline __attribute__((always_inline)) void store_fused(ctx::fragment_acc& frag, float* output, uint32_t row,
+                         uint32_t col, uint32_t rank, uint32_t stride) {
+-#pragma unroll
+-  for (uint32_t i = 0; i < ctx::fragment_acc::NR; ++i) {
+-    frag.data[i] = __builtin_fmaxf(frag.data[i], 0.0f);
+-  }
++  postprocess<ctx::fragment_acc::NR>(frag.data);
+   ctx::store_matrix_sync(output + (row + rank * ctx::xtileM) * stride + col, frag, stride);
+ }
+@@ -128,5 +127,5 @@
+ 
+ static void activation(kernel_arg_t* __UNIFORM__ arg) {
+-  if (get_sub_group_id() != 0) return;
++  static_assert(kPostWarps == 8);
+   const unsigned lane = threadIdx.x;
+   const unsigned columns = arg->N / kCols;
+@@ -140,5 +139,6 @@
+   for (unsigned q = 0; q < count; ++q) {
+     const unsigned slot = q & 1;
+-    if (lane == 0) wait_seq(queue.ready[slot], q + 1, waiting);
++    if (lane == 0) wait_seq(queue.ready[slot], q + 1, waiting);
++    vx_barrier(barrier, kPostWarps);
+     vx_fence();
+     const unsigned row = (q / columns) * kRows, col = (q % columns) * kCols;
+@@ -145,7 +145,15 @@
+-#pragma unroll 4
+-    for (unsigned i = lane; i < kOutputElements; i += VX_CFG_NUM_THREADS) {
+-      output[(row + i / kCols) * arg->N + col + i % kCols] =
+-          __builtin_fmaxf(queue.data[slot][i], 0.0f);
+-    }
++    constexpr unsigned stride = kPostWarps * VX_CFG_NUM_THREADS;
++    static_assert(kOutputElements % (4 * stride) == 0);
++    for (unsigned base = lane; base < kOutputElements; base += 4 * stride) {
++      float values[4];
++#pragma unroll
++      for (unsigned j = 0; j < 4; ++j) values[j] = queue.data[slot][base + j * stride];
++      postprocess<4>(values);
++#pragma unroll
++      for (unsigned j = 0; j < 4; ++j) {
++        unsigned i = base + j * stride;
++        output[(row + i / kCols) * arg->N + col + i % kCols] = values[j];
++      }
++    }
+     if (!pair_ack || slot == 1 || q + 1 == count) {
+       vx_fence();
+@@ -152,3 +160,3 @@
+-      vx_barrier(barrier, 1);
++      vx_barrier(barrier, kPostWarps);
+       if (lane == 0) {
+         if (pair_ack && slot == 1) publish(queue.ack[0], q);
+@@ -162,6 +170,9 @@
+ __kernel void fused(kernel_arg_t* __UNIFORM__ arg) { run_gemm<false>(arg); }
+ __kernel void split(kernel_arg_t* __UNIFORM__ arg) {
+-  if (blockIdx.x == 0) run_gemm<true>(arg);
+-  else activation(arg);
++  if (blockIdx.x == 0) {
++    if (get_sub_group_id() < kComputeWarps) run_gemm<true>(arg);
++  } else {
++    activation(arg);
++  }
+ }
+ 

@@ -1,0 +1,5 @@
+backend,mapping,device_cycles,fence_union,l2_scan_union,tensor_issue_ticks,tensor_valid_ticks,tensor_valid_while_fenced,tensor_valid_while_scanning,uops_during_another_tiles_consume,uops_during_previous_tiles_consume
+RTL,fused,10859,0,0,222,406,0,0,,
+SimX,fused,10448,0,0,249,,,,,
+RTL,split,203388,167313,162731,320,665,199,199,384,128
+SimX,split,34934,24,0,205,,,,384,128

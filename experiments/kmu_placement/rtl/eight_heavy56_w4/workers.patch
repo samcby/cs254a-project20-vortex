@@ -1,0 +1,43 @@
+--- a/common.h
++++ b/common.h
+@@ -5 +5 @@
+-  uint32_t M, N, K;
++  uint32_t M, N, K, post_warps;
+--- a/main.cpp
++++ b/main.cpp
+@@ -64 +64 @@
+-  if (argc < 4) return 2;
++  if (argc < 5) return 2;
+@@ -69 +69 @@
+-  for (int i = 4; i < argc; ++i) {
++  for (int i = 5; i < argc; ++i) {
+@@ -78 +78,4 @@
+-  kernel_arg_t arg{};
++  kernel_arg_t arg{};
++  const std::string workers = argv[4];
++  if (workers != "4" && workers != "8") return 2;
++  arg.post_warps = workers == "4" ? 4 : 8;
+@@ -149 +152 @@
+-  std::cout << "HEAVY fmas_per_element=" << POST_ROUNDS << " post_warps=" << (split ? kPostWarps : width) << '\n';
++  std::cout << "HEAVY fmas_per_element=" << POST_ROUNDS << " post_warps=" << (split ? arg.post_warps : width) << '\n';
+@@ -168 +171,2 @@
+-  li.block_dim[0] = (split ? kPostWarps : width) * threads;
++  li.block_dim[0] = (split ? kPostWarps : width) * threads;
++  std::cout << "LAUNCH block_threads=" << li.block_dim[0] << '\n';
+--- a/kernel.cpp
++++ b/kernel.cpp
+@@ -129 +129,2 @@
+-  static_assert(kPostWarps == 8);
++  const unsigned workers = arg->post_warps;
++  if (get_sub_group_id() >= workers) return;
+@@ -142 +143 @@
+-    vx_barrier(barrier, kPostWarps);
++    vx_barrier(barrier, workers);
+@@ -145,2 +146,2 @@
+-    constexpr unsigned stride = kPostWarps * VX_CFG_NUM_THREADS;
+-    static_assert(kOutputElements % (4 * stride) == 0);
++    const unsigned stride = workers * VX_CFG_NUM_THREADS;
++    static_assert(kOutputElements % (4 * kPostWarps * VX_CFG_NUM_THREADS) == 0);
+@@ -160 +161 @@
+-      vx_barrier(barrier, kPostWarps);
++      vx_barrier(barrier, workers);

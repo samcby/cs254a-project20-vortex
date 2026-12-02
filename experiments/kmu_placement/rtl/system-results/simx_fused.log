@@ -1,0 +1,4 @@
+PLACEMENT requested=default
+STAGES core0=0 core1=1 tiles0=2 tiles1=2 wait0=0 wait1=0 tcu0=256 tcu1=256
+RESULT mode=fused M=64 N=128 K=16 seed=1 cycles=10793 cycles1=10793 output_hash=8943531074603557669 errors=0 slot_errors=0 flag_errors=0 positive=3994 negative=3999 zero=199
+PASSED!

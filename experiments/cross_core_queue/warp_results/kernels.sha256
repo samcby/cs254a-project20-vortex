@@ -1,0 +1,2 @@
+d58ccf6cd4ef86ab19a6dfa17529e0db0a7d56d1273d2c28d1d8cd9d51aee985  tests/regression/cross_core_queue/kernel.vxbin
+c9c19ea79dee86ace6cec077f07de93bdb49a2ddd111abc9abe2ba2c84884a8c  tests/regression/warp_tile_queue/kernel.vxbin

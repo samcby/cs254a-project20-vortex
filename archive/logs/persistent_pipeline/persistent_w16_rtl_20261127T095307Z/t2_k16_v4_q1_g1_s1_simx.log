@@ -1,0 +1,8 @@
+CONFIG mode=4 M=64 N=64 K=16 seed=1 hardware_warps=16 compute_warps=4 active_CTA_warps=6 activation_stride=0
+COVERAGE positive=1990 negative=1975 zero=131
+PERSISTENT output_tiles=2 ctas=1 c_depth=1 smem=14336
+SNAPSHOT gemm cumulative_cycles=23546 cumulative_instructions=3299
+STAGE gemm cycles=23546 instructions=3299 reads=461 writes=280
+CHAIN cycles=23546 instructions=3299 reads=461 writes=280 launches=1
+VERIFY errors=0 output_hash=8590685684391723813
+PASSED!

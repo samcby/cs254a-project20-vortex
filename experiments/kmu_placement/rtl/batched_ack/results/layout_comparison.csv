@@ -1,0 +1,7 @@
+layout,policy,pre_ready_cycles,post_ready_cycles,pre_ready_scan,post_ready_scan,device_cycles,scan_cycles,producer_wait,first_ack
+separate_builds,single_ack,40893,96707,33427,60459,137600,93886,22697,57368
+separate_builds,pair_ack,36982,89669,29278,52195,126651,81473,24269,65476
+separate_builds,pair_minus_single,-3911,-7038,-4149,-8264,-10949,-12413,1572,8108
+matched_layout,single_ack,38975,102745,31360,64684,141720,96044,23641,55928
+matched_layout,pair_ack,38975,95094,31360,56437,134069,87797,24871,68106
+matched_layout,pair_minus_single,0,-7651,0,-8247,-7651,-8247,1230,12178

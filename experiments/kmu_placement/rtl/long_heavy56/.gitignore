@@ -1,0 +1,2 @@
+# In-progress duplicate verification logs are temporary. Accepted runs end in .log.
+*.log.part

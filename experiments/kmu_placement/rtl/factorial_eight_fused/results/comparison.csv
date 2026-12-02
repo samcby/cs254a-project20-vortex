@@ -1,0 +1,3 @@
+mapping,tiles,launch_edge,idle_edge,device_cycles,cycles_per_tile,tiles_per_1000_cycles,busy_core0,busy_core1,both_cores_busy,any_fence_cycles,any_l2_scan_cycles,cycles_without_l2_scan,fence_and_scan_cycles,bank0_scan_starts,l2_atomics,wait0,wait1,tcu0,tcu1,tiles0,tiles1,output_hash
+fused,8,148,16736,16588,2073.5,0.48227634434530986,16560,16584,16559,0,0,16588,0,0,0,0,0,512,512,4,4,15631502380917375781
+pp,8,150,265256,265106,33138.25,0.03017660860184228,240347,265102,240346,179234,175396,89710,175396,84,723,74251,145979,1024,0,8,8,15631502380917375781

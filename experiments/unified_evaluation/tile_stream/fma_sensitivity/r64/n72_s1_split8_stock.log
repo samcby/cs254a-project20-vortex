@@ -1,0 +1,4 @@
+STAGE name=split8 cycles=1618471 tcu0=147456 tcu1=0 reads=21542 writes=10029 transfers=2304 worker_cycles=823160
+BALANCE rounds=64 producer_wait=193073 consumer_wait=36522
+VERIFY mode=split8 K=256 seed=1 hash=17990221848004158447 core0=0 core1=1 tiles0=72 tiles1=72 errors=0 raw_errors=0 pack_errors=0 slot_errors=0 flag_errors=0
+PASSED!

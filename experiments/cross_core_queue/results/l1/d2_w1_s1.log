@@ -1,0 +1,1 @@
+QUEUE depth=2 words=1 seed=1 l1=1 p_core=0 c_core=1 p_done=32 c_done=32 timeouts=0 prime_errors=0 word_errors=32 digest_errors=32 flag_errors=0 first_cycles=2139 steady24_cycles=26833 p_poll=11276 c_poll=8119 first_bad_round=1 first_bad_word=0 first_bad_value=2863311530

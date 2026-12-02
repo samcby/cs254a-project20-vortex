@@ -1,0 +1,58 @@
+INPUT kernel_sha256=f93d223a99d591893759d553f19aa8fbd03958d4b2869bc79784559fb36c522b
+INPUT host_sha256=88db7c21c32e70bbd23ecb25801bdf4fdccf02c98027c687e3a8764ea1d1a9f2
+INPUT observer_sha256=09bf0c5d6cc05c80c4672f81b61ffcbd8bead00f6aed06c9c95f5c8dbc3613f9
+INPUT config_sha256=70695b983a00aeb65e0ae062b970a7dd5404fd8262c654c2ad9656bcfeba0b2f
+CONFIGS: num_threads=32, num_warps=8, num_cores=2, num_clusters=1, socket_size=1, local_mem_base=0xffff0000, num_barriers=8
+ADDR y=0x65000 queue=0x60000
+HEAVY fmas_per_element=56 post_warps=4
+LAUNCH block_threads=256
+RUN_BEGIN 150
+[VXDRV] Warning: CP has not retired a command in 10s.
+[VXDRV]   Q_SEQNUM=42 target=44 CP_CTRL=0x00000001 CP_STATUS=0x00000001 Q_ERROR=0x00000000
+[VXDRV]   RING_BASE=0x000058f9f37783c0 HEAD_ADDR=0x000058f9f3788480 CMPL_ADDR=0x000058f9f3788580
+[VXDRV]   RING_SIZE_LOG2=16 Q_CONTROL=0x00000001 Q_TAIL=0x0000000000000b00
+[VXDRV]   The ring was accepted but nothing is executing. Set VORTEX_CP_POLL_TIMEOUT_S=<sec> to abort instead of spinning.
+LONG_Y_PC pc=800006a8
+LONG_Y_PC pc=800006ac
+LONG_Y_PC pc=800006b0
+LONG_Y_PC pc=800006b4
+RUN_END 2406644 busy=0
+LONG_SCAN cycles=1315720
+LONG_TILE tile=0 count=64 core_mask=2 first=95065 last=110514
+LONG_TILE tile=1 count=64 core_mask=2 first=133598 last=148847
+LONG_TILE tile=2 count=64 core_mask=2 first=249190 last=264505
+LONG_TILE tile=3 count=64 core_mask=2 first=287518 last=302803
+LONG_TILE tile=4 count=64 core_mask=2 first=400968 last=416303
+LONG_TILE tile=5 count=64 core_mask=2 first=439283 last=454545
+LONG_TILE tile=6 count=64 core_mask=2 first=540045 last=555418
+LONG_TILE tile=7 count=64 core_mask=2 first=578397 last=593689
+LONG_TILE tile=8 count=64 core_mask=2 first=690716 last=706231
+LONG_TILE tile=9 count=64 core_mask=2 first=729198 last=744444
+LONG_TILE tile=10 count=64 core_mask=2 first=831368 last=846635
+LONG_TILE tile=11 count=64 core_mask=2 first=869881 last=885145
+LONG_TILE tile=12 count=64 core_mask=2 first=981126 last=996621
+LONG_TILE tile=13 count=64 core_mask=2 first=1019624 last=1034870
+LONG_TILE tile=14 count=64 core_mask=2 first=1136348 last=1151737
+LONG_TILE tile=15 count=64 core_mask=2 first=1174824 last=1190096
+LONG_TILE tile=16 count=64 core_mask=2 first=1286841 last=1302145
+LONG_TILE tile=17 count=64 core_mask=2 first=1325095 last=1340344
+LONG_TILE tile=18 count=64 core_mask=2 first=1440703 last=1456018
+LONG_TILE tile=19 count=64 core_mask=2 first=1479031 last=1494316
+LONG_TILE tile=20 count=64 core_mask=2 first=1592474 last=1607809
+LONG_TILE tile=21 count=64 core_mask=2 first=1630790 last=1646052
+LONG_TILE tile=22 count=64 core_mask=2 first=1731539 last=1746912
+LONG_TILE tile=23 count=64 core_mask=2 first=1769892 last=1785184
+LONG_TILE tile=24 count=64 core_mask=2 first=1882216 last=1897731
+LONG_TILE tile=25 count=64 core_mask=2 first=1920705 last=1935951
+LONG_TILE tile=26 count=64 core_mask=2 first=2023131 last=2038402
+LONG_TILE tile=27 count=64 core_mask=2 first=2061544 last=2076829
+LONG_TILE tile=28 count=64 core_mask=2 first=2175011 last=2190506
+LONG_TILE tile=29 count=64 core_mask=2 first=2213508 last=2228754
+LONG_TILE tile=30 count=64 core_mask=2 first=2329638 last=2344985
+LONG_TILE tile=31 count=64 core_mask=2 first=2367876 last=2383148
+PREFIX elements=8192 output_hash=11320451230734614460
+FLAGS ready=31,32 ack=31,32
+PLACEMENT requested=0,1
+STAGES core0=0 core1=1 tiles0=32 tiles1=32 wait0=918970 wait1=853490 tcu0=65536 tcu1=0
+RESULT mode=split M=512 N=128 K=256 seed=1 cycles=2324897 cycles1=2406490 output_hash=7032643737295466667 errors=0 slot_errors=0 flag_errors=0 positive=32118 negative=32769 zero=649
+PASSED!

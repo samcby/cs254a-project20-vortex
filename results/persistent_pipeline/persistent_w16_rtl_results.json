@@ -1,5 +1,5 @@
 {
-  "status": "failed",
+  "status": "complete",
   "phase": "rtl",
   "warps": 16,
   "source_commit": "7fe19369587c087f902c3e2bc2add612aa910a95",
@@ -233,7 +233,7 @@
   },
   "ordinary_prefetch": "cross-output-tile",
   "build": "/root/cs254a/project20/vortex/build32-warp-capacity-16",
-  "logs": "/mnt/d/UCLA_Master/CS 254A/project/logs/persistent_w16_rtl_20261028T185435Z",
+  "logs": "/mnt/d/UCLA_Master/CS 254A/cs254a-project20-vortex/archive/logs/persistent_pipeline/persistent_w16_rtl_20261127T095307Z",
   "steps": [
     {
       "name": "configure",
@@ -242,7 +242,7 @@
         "--xlen=32",
         "--tooldir=/root/cs254a/project20/tools-v3.0.1"
       ],
-      "log": "/mnt/d/UCLA_Master/CS 254A/project/logs/persistent_w16_rtl_20261028T185435Z/configure.log",
+      "log": "/mnt/d/UCLA_Master/CS 254A/cs254a-project20-vortex/archive/logs/persistent_pipeline/persistent_w16_rtl_20261127T095307Z/configure.log",
       "exit_code": 0
     },
     {
@@ -252,7 +252,7 @@
         "-j4",
         "software"
       ],
-      "log": "/mnt/d/UCLA_Master/CS 254A/project/logs/persistent_w16_rtl_20261028T185435Z/software.log",
+      "log": "/mnt/d/UCLA_Master/CS 254A/cs254a-project20-vortex/archive/logs/persistent_pipeline/persistent_w16_rtl_20261127T095307Z/software.log",
       "exit_code": 0
     },
     {
@@ -263,23 +263,213 @@
         "-C",
         "tests/regression/persistent_pipeline"
       ],
-      "log": "/mnt/d/UCLA_Master/CS 254A/project/logs/persistent_w16_rtl_20261028T185435Z/build_app.log",
+      "log": "/mnt/d/UCLA_Master/CS 254A/cs254a-project20-vortex/archive/logs/persistent_pipeline/persistent_w16_rtl_20261127T095307Z/build_app.log",
       "exit_code": 0
     },
     {
-      "name": "t1_k16_v2_q1_g1_s1",
+      "name": "build_simx",
       "command": [
-        "./ci/blackbox.sh",
-        "--driver=rtlsim",
-        "--app=persistent_pipeline",
-        "--args=-m64 -n32 -k16 -v2 -q1 -g1 -s1",
-        "--perf=7"
+        "make",
+        "-j4",
+        "-C",
+        "tests/regression/persistent_pipeline",
+        "runtime-simx"
       ],
-      "log": "/mnt/d/UCLA_Master/CS 254A/project/logs/persistent_w16_rtl_20261028T185435Z/t1_k16_v2_q1_g1_s1.log",
-      "exit_code": 124
+      "log": "/mnt/d/UCLA_Master/CS 254A/cs254a-project20-vortex/archive/logs/persistent_pipeline/persistent_w16_rtl_20261127T095307Z/build_simx.log",
+      "exit_code": 0
+    },
+    {
+      "name": "build_rtlsim",
+      "command": [
+        "make",
+        "-j4",
+        "-C",
+        "tests/regression/persistent_pipeline",
+        "runtime-rtlsim"
+      ],
+      "log": "/mnt/d/UCLA_Master/CS 254A/cs254a-project20-vortex/archive/logs/persistent_pipeline/persistent_w16_rtl_20261127T095307Z/build_rtlsim.log",
+      "exit_code": 0
+    },
+    {
+      "name": "t1_k16_v2_q1_g1_s1_simx",
+      "command": [
+        "/root/cs254a/project20/vortex/build32-warp-capacity-16/tests/regression/persistent_pipeline/persistent_pipeline",
+        "-m64",
+        "-n32",
+        "-k16",
+        "-v2",
+        "-q1",
+        "-g1",
+        "-s1"
+      ],
+      "log": "/mnt/d/UCLA_Master/CS 254A/cs254a-project20-vortex/archive/logs/persistent_pipeline/persistent_w16_rtl_20261127T095307Z/t1_k16_v2_q1_g1_s1_simx.log",
+      "exit_code": 0
+    },
+    {
+      "name": "t1_k16_v2_q1_g1_s1_rtlsim",
+      "command": [
+        "/root/cs254a/project20/vortex/build32-warp-capacity-16/tests/regression/persistent_pipeline/persistent_pipeline",
+        "-m64",
+        "-n32",
+        "-k16",
+        "-v2",
+        "-q1",
+        "-g1",
+        "-s1"
+      ],
+      "log": "/mnt/d/UCLA_Master/CS 254A/cs254a-project20-vortex/archive/logs/persistent_pipeline/persistent_w16_rtl_20261127T095307Z/t1_k16_v2_q1_g1_s1_rtlsim.log",
+      "exit_code": 0
+    },
+    {
+      "name": "t1_k16_v4_q1_g1_s1_simx",
+      "command": [
+        "/root/cs254a/project20/vortex/build32-warp-capacity-16/tests/regression/persistent_pipeline/persistent_pipeline",
+        "-m64",
+        "-n32",
+        "-k16",
+        "-v4",
+        "-q1",
+        "-g1",
+        "-s1"
+      ],
+      "log": "/mnt/d/UCLA_Master/CS 254A/cs254a-project20-vortex/archive/logs/persistent_pipeline/persistent_w16_rtl_20261127T095307Z/t1_k16_v4_q1_g1_s1_simx.log",
+      "exit_code": 0
+    },
+    {
+      "name": "t1_k16_v4_q1_g1_s1_rtlsim",
+      "command": [
+        "/root/cs254a/project20/vortex/build32-warp-capacity-16/tests/regression/persistent_pipeline/persistent_pipeline",
+        "-m64",
+        "-n32",
+        "-k16",
+        "-v4",
+        "-q1",
+        "-g1",
+        "-s1"
+      ],
+      "log": "/mnt/d/UCLA_Master/CS 254A/cs254a-project20-vortex/archive/logs/persistent_pipeline/persistent_w16_rtl_20261127T095307Z/t1_k16_v4_q1_g1_s1_rtlsim.log",
+      "exit_code": 0
+    },
+    {
+      "name": "t2_k16_v4_q1_g1_s1_simx",
+      "command": [
+        "/root/cs254a/project20/vortex/build32-warp-capacity-16/tests/regression/persistent_pipeline/persistent_pipeline",
+        "-m64",
+        "-n64",
+        "-k16",
+        "-v4",
+        "-q1",
+        "-g1",
+        "-s1"
+      ],
+      "log": "/mnt/d/UCLA_Master/CS 254A/cs254a-project20-vortex/archive/logs/persistent_pipeline/persistent_w16_rtl_20261127T095307Z/t2_k16_v4_q1_g1_s1_simx.log",
+      "exit_code": 0
+    },
+    {
+      "name": "t2_k16_v4_q1_g1_s1_rtlsim",
+      "command": [
+        "/root/cs254a/project20/vortex/build32-warp-capacity-16/tests/regression/persistent_pipeline/persistent_pipeline",
+        "-m64",
+        "-n64",
+        "-k16",
+        "-v4",
+        "-q1",
+        "-g1",
+        "-s1"
+      ],
+      "log": "/mnt/d/UCLA_Master/CS 254A/cs254a-project20-vortex/archive/logs/persistent_pipeline/persistent_w16_rtl_20261127T095307Z/t2_k16_v4_q1_g1_s1_rtlsim.log",
+      "exit_code": 0
     }
   ],
-  "cases": [],
+  "cases": [
+    {
+      "name": "t1_k16_v2_q1_g1_s1",
+      "tiles": 1,
+      "k": 16,
+      "mode": 2,
+      "c_depth": 1,
+      "ctas": 1,
+      "seed": 1,
+      "driver": "rtlsim",
+      "log": "/mnt/d/UCLA_Master/CS 254A/cs254a-project20-vortex/archive/logs/persistent_pipeline/persistent_w16_rtl_20261127T095307Z/t1_k16_v2_q1_g1_s1_rtlsim.log",
+      "passed": true,
+      "chain": {
+        "cycles": 3761,
+        "instructions": 828,
+        "reads": 264,
+        "writes": 168,
+        "launches": 1
+      },
+      "coverage": {
+        "positive": 961,
+        "negative": 990,
+        "zero": 97
+      },
+      "hardware_warps": 16,
+      "compute_warps": 4,
+      "cta_warps": 4,
+      "output_hash": "6522507862531244837",
+      "smem": 6144
+    },
+    {
+      "name": "t1_k16_v4_q1_g1_s1",
+      "tiles": 1,
+      "k": 16,
+      "mode": 4,
+      "c_depth": 1,
+      "ctas": 1,
+      "seed": 1,
+      "driver": "rtlsim",
+      "log": "/mnt/d/UCLA_Master/CS 254A/cs254a-project20-vortex/archive/logs/persistent_pipeline/persistent_w16_rtl_20261127T095307Z/t1_k16_v4_q1_g1_s1_rtlsim.log",
+      "passed": true,
+      "chain": {
+        "cycles": 13171,
+        "instructions": 1851,
+        "reads": 254,
+        "writes": 152,
+        "launches": 1
+      },
+      "coverage": {
+        "positive": 961,
+        "negative": 990,
+        "zero": 97
+      },
+      "hardware_warps": 16,
+      "compute_warps": 4,
+      "cta_warps": 6,
+      "output_hash": "6522507862531244837",
+      "smem": 14336
+    },
+    {
+      "name": "t2_k16_v4_q1_g1_s1",
+      "tiles": 2,
+      "k": 16,
+      "mode": 4,
+      "c_depth": 1,
+      "ctas": 1,
+      "seed": 1,
+      "driver": "rtlsim",
+      "log": "/mnt/d/UCLA_Master/CS 254A/cs254a-project20-vortex/archive/logs/persistent_pipeline/persistent_w16_rtl_20261127T095307Z/t2_k16_v4_q1_g1_s1_rtlsim.log",
+      "passed": true,
+      "chain": {
+        "cycles": 23585,
+        "instructions": 3299,
+        "reads": 463,
+        "writes": 280,
+        "launches": 1
+      },
+      "coverage": {
+        "positive": 1990,
+        "negative": 1975,
+        "zero": 131
+      },
+      "hardware_warps": 16,
+      "compute_warps": 4,
+      "cta_warps": 6,
+      "output_hash": "8590685684391723813",
+      "smem": 14336
+    }
+  ],
   "source_hashes": {
     "common.h": "f7e7d9df5a24e2accbee895ee0fff1ebc73d8ef9113266636c405a128e54c051",
     "kernel.cpp": "f90defd300a68ecb973cc267786b52682ac1e529005331e08cec6e834ea6855d",
@@ -287,5 +477,64 @@
     "Makefile": "4bdb0f073ffd9e8586d789a1bf364cb1a6eb2db7a456535d555cd670810e294d",
     "relu.cpp": "3a5828305fa751835db00b974113d22f16d0cfbdb6acef1b58ec21fc958f6c1e"
   },
-  "error": "t1_k16_v2_q1_g1_s1: exit=124\ncommand=./ci/blackbox.sh --driver=rtlsim --app=persistent_pipeline '--args=-m64 -n32 -k16 -v2 -q1 -g1 -s1' --perf=7\ncwd=/root/cs254a/project20/vortex/build32-warp-capacity-16\nCONFIGS=-DVX_CFG_NUM_THREADS=32 -DVX_CFG_NUM_WARPS=16 -DVX_CFG_ISSUE_WIDTH=4 -DVX_CFG_EXT_TCU_ENABLE -DVX_CFG_TCU_WGMMA_ENABLE -DVX_CFG_EXT_DXA_ENABLE -DWGMMA_NRC=16 -DVX_CFG_NUM_ALU_BLOCKS=1 -DVX_CFG_NUM_LSU_BLOCKS=1 -DVX_CFG_NUM_FPU_BLOCKS=1 -DITYPE=fp16 -DOTYPE=fp32 -DPERF_ENABLE -DVX_CFG_LMEM_LOG_SIZE=16 -DVX_CFG_LSU_PENDING_SIZE=16 -DVX_CFG_AMO_RS_SIZE=8\nCONFIGS=-DVX_CFG_NUM_THREADS=32 -DVX_CFG_NUM_WARPS=16 -DVX_CFG_ISSUE_WIDTH=4 -DVX_CFG_EXT_TCU_ENABLE -DVX_CFG_TCU_WGMMA_ENABLE -DVX_CFG_EXT_DXA_ENABLE -DWGMMA_NRC=16 -DVX_CFG_NUM_ALU_BLOCKS=1 -DVX_CFG_NUM_LSU_BLOCKS=1 -DVX_CFG_NUM_FPU_BLOCKS=1 -DITYPE=fp16 -DOTYPE=fp32 -DPERF_ENABLE -DVX_CFG_LMEM_LOG_SIZE=16 -DVX_CFG_LSU_PENDING_SIZE=16 -DVX_CFG_AMO_RS_SIZE=8 -DPERF_ENABLE\nRunning: CONFIGS=\"-DVX_CFG_NUM_THREADS=32 -DVX_CFG_NUM_WARPS=16 -DVX_CFG_ISSUE_WIDTH=4 -DVX_CFG_EXT_TCU_ENABLE -DVX_CFG_TCU_WGMMA_ENABLE -DVX_CFG_EXT_DXA_ENABLE -DWGMMA_NRC=16 -DVX_CFG_NUM_ALU_BLOCKS=1 -DVX_CFG_NUM_LSU_BLOCKS=1 -DVX_CFG_NUM_FPU_BLOCKS=1 -DITYPE=fp16 -DOTYPE=fp32 -DPERF_ENABLE -DVX_CFG_LMEM_LOG_SIZE=16 -DVX_CFG_LSU_PENDING_SIZE=16 -DVX_CFG_AMO_RS_SIZE=8 -DPERF_ENABLE\" make -C \"./ci/../tests/regression/persistent_pipeline\" runtime-rtlsim > /dev/null\nmake[3]: warning: jobserver unavailable: using -j1.  Add '+' to parent make rule.\n"
+  "kernel_sha256": "f661298f4e34260623edf0cad006ada8838f985729367a6642cf7ff00312c403",
+  "simx_reference": {
+    "t1_k16_v2_q1_g1_s1": {
+      "passed": true,
+      "chain": {
+        "cycles": 3512,
+        "instructions": 828,
+        "reads": 262,
+        "writes": 168,
+        "launches": 1
+      },
+      "coverage": {
+        "positive": 961,
+        "negative": 990,
+        "zero": 97
+      },
+      "hardware_warps": 16,
+      "compute_warps": 4,
+      "cta_warps": 4,
+      "output_hash": "6522507862531244837"
+    },
+    "t1_k16_v4_q1_g1_s1": {
+      "passed": true,
+      "chain": {
+        "cycles": 13060,
+        "instructions": 1851,
+        "reads": 252,
+        "writes": 152,
+        "launches": 1
+      },
+      "coverage": {
+        "positive": 961,
+        "negative": 990,
+        "zero": 97
+      },
+      "hardware_warps": 16,
+      "compute_warps": 4,
+      "cta_warps": 6,
+      "output_hash": "6522507862531244837"
+    },
+    "t2_k16_v4_q1_g1_s1": {
+      "passed": true,
+      "chain": {
+        "cycles": 23546,
+        "instructions": 3299,
+        "reads": 461,
+        "writes": 280,
+        "launches": 1
+      },
+      "coverage": {
+        "positive": 1990,
+        "negative": 1975,
+        "zero": 131
+      },
+      "hardware_warps": 16,
+      "compute_warps": 4,
+      "cta_warps": 6,
+      "output_hash": "8590685684391723813"
+    }
+  }
 }

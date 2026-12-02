@@ -1,0 +1,6 @@
+[VXDRV] Warning: CP has not retired a command in 10s.
+[VXDRV]   Q_SEQNUM=25 target=26 CP_CTRL=0x00000001 CP_STATUS=0x00000001 Q_ERROR=0x00000000
+[VXDRV]   RING_BASE=0x0000596193669200 HEAD_ADDR=0x00005961936792c0 CMPL_ADDR=0x00005961936793c0
+[VXDRV]   RING_SIZE_LOG2=16 Q_CONTROL=0x00000001 Q_TAIL=0x0000000000000680
+[VXDRV]   The ring was accepted but nothing is executing. Set VORTEX_CP_POLL_TIMEOUT_S=<sec> to abort instead of spinning.
+QUEUE depth=1 words=2048 seed=1 l1=1 p_core=0 c_core=1 p_done=32 c_done=32 timeouts=0 prime_errors=0 word_errors=65536 digest_errors=32 flag_errors=0 first_cycles=499579 steady24_cycles=11968438 p_poll=10867466 c_poll=4728562 first_bad_round=1 first_bad_word=0 first_bad_value=2863311530

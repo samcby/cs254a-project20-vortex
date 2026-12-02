@@ -1,0 +1,52 @@
+--- a/common.h
++++ b/common.h
+@@ -6,2 +6,3 @@
+   uint64_t A_addr, B_addr, Y_addr, queue_addr;
++  uint32_t elements_per_lane;
+ };
+--- a/main.cpp
++++ b/main.cpp
+@@ -64,1 +64,1 @@
+-  if (argc < 5) return 2;
++  if (argc < 6) return 2;
+@@ -69,1 +69,1 @@
+-  for (int i = 5; i < argc; ++i) {
++  for (int i = 6; i < argc; ++i) {
+@@ -81,2 +81,5 @@
+   arg.post_warps = std::strtoul(workers.c_str(), nullptr, 10);
++  const std::string elements = argv[5];
++  if (elements != "4" && elements != "8") return 2;
++  arg.elements_per_lane = std::strtoul(elements.c_str(), nullptr, 10);
+   arg.M = 128; arg.N = 128;
+@@ -152,2 +155,3 @@
+   std::cout << "HEAVY fmas_per_element=" << POST_ROUNDS << " post_warps=" << (split ? arg.post_warps : width) << '\n';
++  std::cout << "BATCH elements_per_lane=" << arg.elements_per_lane << '\n';
+   std::fill(output.begin(), output.end(), NAN);
+--- a/kernel.cpp
++++ b/kernel.cpp
+@@ -128,1 +128,2 @@
++template<unsigned Elements>
+ static void activation(kernel_arg_t* __UNIFORM__ arg) {
+@@ -147,8 +148,8 @@
+-    static_assert(kOutputElements % (4 * kPostWarps * VX_CFG_NUM_THREADS) == 0);
+-    for (unsigned base = lane; base < kOutputElements; base += 4 * stride) {
+-      float values[4];
++    static_assert(kOutputElements % (Elements * kPostWarps * VX_CFG_NUM_THREADS) == 0);
++    for (unsigned base = lane; base < kOutputElements; base += Elements * stride) {
++      float values[Elements];
+ #pragma unroll
+-      for (unsigned j = 0; j < 4; ++j) values[j] = queue.data[slot][base + j * stride];
+-      postprocess<4>(values);
++      for (unsigned j = 0; j < Elements; ++j) values[j] = queue.data[slot][base + j * stride];
++      postprocess<Elements>(values);
+ #pragma unroll
+-      for (unsigned j = 0; j < 4; ++j) {
++      for (unsigned j = 0; j < Elements; ++j) {
+@@ -174,4 +175,6 @@
+     if (get_sub_group_id() < kComputeWarps) run_gemm<true>(arg);
++  } else if (arg->elements_per_lane == 8) {
++    activation<8>(arg);
+   } else {
+-    activation(arg);
++    activation<4>(arg);
+   }

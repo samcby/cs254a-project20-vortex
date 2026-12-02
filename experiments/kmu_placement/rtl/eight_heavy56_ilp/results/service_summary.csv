@@ -1,0 +1,4 @@
+mapping,post_warps,elements_per_lane,device_cycles,scan_cycles,consumer_window_cycles,consumer_window_scan,consumer_window_non_scan,outside_window_scan,outside_window_non_scan,startup_non_scan,within_pair_gap_non_scan,next_pair_gap_non_scan,final_drain_non_scan,summed_before_first_fma,summed_tile_fma_span,summed_after_last_fma,warp_fma_commits,last_pair_output_end,final_drain_cycles
+w2e4,2,4,660314,217862,312604,0,312604,217862,129848,46668,5219,75518,2443,1189,309467,1948,28672,649543,10771
+w2e8,2,8,663522,217998,310162,0,310162,217998,135362,47570,8064,77200,2528,2227,304177,3758,28672,652654,10868
+w4e4,4,4,620184,325976,161499,0,161499,325976,132709,47846,6004,76378,2481,1326,158216,1957,28672,596852,23332

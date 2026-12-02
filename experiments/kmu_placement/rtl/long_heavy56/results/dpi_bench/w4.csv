@@ -1,0 +1,3 @@
+case,build,wall_seconds,user_seconds,sys_seconds,affinity
+w4,O1,377.1,728.77,0.97,0-7
+w4,O1-dpiO3,363.38,698.39,0.28,0-7

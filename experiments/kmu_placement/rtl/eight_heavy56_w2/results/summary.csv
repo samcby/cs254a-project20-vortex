@@ -1,0 +1,3 @@
+mapping,tiles,launch_edge,idle_edge,device_cycles,cycles_per_tile,tiles_per_1000_cycles,busy_core0,busy_core1,both_cores_busy,any_fence_cycles,any_l2_scan_cycles,cycles_without_l2_scan,fence_and_scan_cycles,l2_atomics,wait0,wait1,tcu0,tcu1,tiles0,tiles1,output_hash,post_warps,block_threads,fma_core0,fma_core1,warp_fma_commits_during_fence0,warp_fma_commits_during_fence1,simx_host_mcycle,scan_starts_per_bank
+w2,8,150,659466,659316,82414.5,0.012133787136972256,561593,659312,561592,221834,217504,441812,217504,3198,236788,230789,16384,0,8,8,10717481984264398632,2,256,0,917504,0,0,423026,104
+w4,8,150,628333,628183,78522.875,0.012735142466446879,551026,628179,551025,340353,334254,293929,334254,1996,186968,235412,16384,0,8,8,10717481984264398632,4,256,0,917504,0,0,271575,160

@@ -1,0 +1,3 @@
+backend,begin,end,cycles,producer_fence,consumer_fence,simultaneous_fences,either_fence,scanning_and_locked,locked_without_scan,scanning_without_lock,neither
+SimX,4740,10192,5452,2,6,0,8,0,8,0,5444
+RTL,29990,78090,48100,8275,37811,4089,41997,41548,449,0,6103

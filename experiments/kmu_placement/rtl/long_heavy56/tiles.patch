@@ -1,0 +1,22 @@
+--- a/main.cpp
++++ b/main.cpp
+@@ -82,1 +82,13 @@
+-  arg.M = 128; arg.N = 128;
++  unsigned long output_tiles = 8;
++  if (const char* value = std::getenv("P20_OUTPUT_TILES")) {
++    char* end;
++    output_tiles = std::strtoul(value, &end, 10);
++    if (end == value || *end || output_tiles < 8 || output_tiles > 128 ||
++        output_tiles % 4) {
++      std::cerr << "P20_OUTPUT_TILES must be a multiple of four from 8 through 128\n";
++      return 2;
++    }
++  }
++  arg.N = 128;
++  const unsigned tile_columns = arg.N / tile_cols;
++  arg.M = static_cast<uint32_t>(output_tiles / tile_columns) * tile_rows;
+@@ -150,1 +162,3 @@
+-  arg.A_addr = addr[0]; arg.B_addr = addr[1]; arg.queue_addr = addr[2] + offset; arg.Y_addr = addr[3];
++  arg.A_addr = addr[0]; arg.B_addr = addr[1]; arg.queue_addr = addr[2] + offset; arg.Y_addr = addr[3];
++  if (setenv("P20_OBS_Y", std::to_string(arg.Y_addr).c_str(), 1) ||
++      setenv("P20_OBS_TILES", std::to_string(tiles).c_str(), 1)) { cleanup(); return 1; }

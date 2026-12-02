@@ -1,0 +1,9 @@
+[VXDRV] Warning: CP has not retired a command in 10s.
+[VXDRV]   Q_SEQNUM=41 target=43 CP_CTRL=0x00000001 CP_STATUS=0x00000001 Q_ERROR=0x00000000
+[VXDRV]   RING_BASE=0x0000609a1a190580 HEAD_ADDR=0x0000609a1a1a0640 CMPL_ADDR=0x0000609a1a1a0740
+[VXDRV]   RING_SIZE_LOG2=16 Q_CONTROL=0x00000001 Q_TAIL=0x0000000000000ac0
+[VXDRV]   The ring was accepted but nothing is executing. Set VORTEX_CP_POLL_TIMEOUT_S=<sec> to abort instead of spinning.
+STAGE name=split8 cycles=2675398 tcu0=245760 tcu1=0 reads=33876 writes=16174 transfers=3840 worker_cycles=1391138
+BALANCE rounds=64 producer_wait=338027 consumer_wait=45642
+VERIFY mode=split8 K=256 seed=1 hash=16097135088191044684 core0=0 core1=1 tiles0=120 tiles1=120 errors=0 raw_errors=0 pack_errors=0 slot_errors=0 flag_errors=0
+PASSED!

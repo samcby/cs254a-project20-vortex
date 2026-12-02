@@ -1,0 +1,36 @@
+{
+  "case": "w2e8",
+  "launch_edge": 150,
+  "idle_edge": 663672,
+  "device_cycles": 663522,
+  "core_events": 109397,
+  "device_events": 114750,
+  "device_event_sha256": "4d9ca5a24aa1efbf4efd5c0f599a6be6b8c5739f806ebe7b42ec2b35696decd1",
+  "probe_lines": 732435,
+  "probe_sha256": "f91803ad19f87ccfdd389b9555a92ef2feb3db4d05b13fe9de8682f079430a32",
+  "inputs": {
+    "kernel": "3c18836bfde7578acfcf82fa5cefd8e7444700d134eb94df12f7b3a06d23207b",
+    "host": "3988ecd1d56d5b111cfa1ea401116c37a42c90a7a1047526f0bdf59758fa9365",
+    "config": "70695b983a00aeb65e0ae062b970a7dd5404fd8262c654c2ad9656bcfeba0b2f",
+    "observer": "c89f9586b9b9bc2e464524109358ebbdd5f0fbdaee39f01ceddd508154bd7845",
+    "baseline_observer": "8f010a49b899453c4f6b7387dd6a2e519676b8713a640069abd8680602d47171",
+    "host_runtime": "7c2db2feba708fd2d40d6cf00607a8e2df17379b836fd6b6bc8526ec49f921d1",
+    "driver": "c096a95d135355ea378ffe27be597276a34d89c3f463d990548523748165d80b"
+  },
+  "baseline_trace_sha256": "ae9a44f0dcc07004dc199d4878e2874d9c50d70e9042cfd50a733fa2a516529d",
+  "readback": [
+    "CONFIGS: num_threads=32, num_warps=8, num_cores=2, num_clusters=1, socket_size=1, local_mem_base=0xffff0000, num_barriers=8",
+    "ADDR y=0x35000 queue=0x30000",
+    "HEAVY fmas_per_element=56 post_warps=2",
+    "BATCH elements_per_lane=8",
+    "LAUNCH block_threads=256",
+    "RUN_BEGIN 150",
+    "RUN_END 663672 busy=0",
+    "PREFIX elements=8192 output_hash=11320451230734614460",
+    "FLAGS ready=7,8 ack=7,8",
+    "PLACEMENT requested=0,1",
+    "STAGES core0=0 core1=1 tiles0=8 tiles1=8 wait0=237736 wait1=230556 tcu0=16384 tcu1=0",
+    "RESULT mode=split M=128 N=128 K=256 seed=1 cycles=565236 cycles1=663518 output_hash=10717481984264398632 errors=0 slot_errors=0 flag_errors=0 positive=7994 negative=8131 zero=259",
+    "PASSED!"
+  ]
+}

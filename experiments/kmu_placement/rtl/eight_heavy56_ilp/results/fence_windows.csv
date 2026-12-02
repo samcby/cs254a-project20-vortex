@@ -1,0 +1,4 @@
+workload,mapping,fence0_starts,fence1_starts,fence0_cycles,fence1_cycles,both_fence_cycles,scan_only_fence0,scan_only_fence1,scan_both_fences,scan_neither_fence,bank0_starts_fence0_only,bank0_starts_fence1_only,bank0_starts_both_fences,bank0_starts_neither_fence
+heavy,w2e4,16,24,120952,101368,0,117851,100011,0,0,56,48,0,0
+heavy,w2e8,16,24,120999,101429,0,117930,100068,0,0,56,48,0,0
+heavy,w4e4,16,48,121047,210882,0,117932,208044,0,0,56,100,0,0

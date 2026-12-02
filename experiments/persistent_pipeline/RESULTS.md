@@ -82,13 +82,17 @@ depth2 多占 8 KiB 共享内存，但本组周期变化很小，不能把加深
 
 ## 7. RTL 小规模检查
 
-RTL 检查状态：`failed`。已记录的逐例结果如下：
+RTL 批次状态为 `complete`。每例使用一个 CTA、K=16、seed=1。设备周期取自各后端的 `CHAIN cycles`。CPU 参考在 ReLU 之前覆盖正值、负值和零值。数值检查逐元素比对 ReLU 之后的输出。
 
-尚无已完成 RTL 用例；详细状态和日志见对应 JSON。
+| 输出 tile 数 | K | 方法 | SimX 周期 | SimX 输出 hash | SimX 检查 | RTL 周期 | RTL 输出 hash | RTL 检查 | 两端输出 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | 16 | 普通融合 | 3512 | 6522507862531244837 | 通过 | 3761 | 6522507862531244837 | 通过 | 一致 |
+| 1 | 16 | 三阶段 | 13060 | 6522507862531244837 | 通过 | 13171 | 6522507862531244837 | 通过 | 一致 |
+| 2 | 16 | 三阶段 | 23546 | 8590685684391723813 | 通过 | 23585 | 8590685684391723813 | 通过 | 一致 |
 
-首次 rtlsim runtime 模型构建超过本批每例 600 秒的上限，进程组已结束；超时前仍在 Verilator 生成的 C++ 模型编译阶段，没有进入 kernel 数值检查。这是构建时间限制，不能解释为三阶段内核死锁，也不能报告为 RTL PASS。日志还出现 jobserver 不可用并退回 -j1 的警告，实际并行未达到请求的 THREADS=4。脚本现已把首次模型构建独立成 build_rtlsim 步骤，默认允许 1800 秒，可用 --rtl-build-timeout 调整；每个数值 smoke 仍限 600 秒。分离构建后的 RTL 流程本批尚未重跑。
+已验证 3/3 组同输入 SimX/RTL 输出哈希，且两端报告的 CPU 参考样本分布一致。 该批共用的 kernel 镜像 SHA-256 为 `f661298f4e34260623edf0cad006ada8838f985729367a6642cf7ff00312c403`。
 
-这些小用例用于检查数值与进展，不能替代完整 model-parity 或 XRT 集成验证。若 RTL 尚在构建或失败，本报告不会将 SimX PASS 当作 RTL PASS。
+单 tile 用例检查首次装填和收尾，双 tile 三阶段用例还会复用同一个输出槽。设备周期描述这一小规模输入下的两种模型，覆盖范围限于单核、单 CTA。
 
 ## 8. 下一步
 
@@ -108,4 +112,4 @@ python3 'experiments/persistent_pipeline/run_persistent.py' --phase rtl --warps 
 python3 'experiments/persistent_pipeline/analyze_persistent.py'
 ```
 
-源码镜像位于本目录 `persistent_pipeline/`。逐例数据为 `measurements.csv`，完整汇总与日志路径在 `analysis.json`，原始 debug trace 压缩保留。RTL 命令为后续重试入口，本批没有完成 RTL 数值检查；构建请求 `THREADS=4`，但本次日志报告 jobserver 失效并退回串行构建。
+源码镜像位于本目录 `persistent_pipeline/`，历史 SimX 数据在 `measurements.csv`。单核 RTL 批次的步骤、退出码和原始日志路径见 `results/persistent_pipeline/persistent_w16_rtl_results.json`（相对于仓库根目录）。在保留 `archive/logs/` 的 checkout 中，可单独运行最后一条分析命令从归档数据重新生成这些表格。

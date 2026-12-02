@@ -1,0 +1,5 @@
+PROBE requested=default cta0=0 cta1=1 pass=1
+PROBE requested=0,1 cta0=0 cta1=1 pass=1
+PROBE requested=1,0 cta0=1 cta1=0 pass=1
+PROBE requested=default cta0=0 cta1=1 pass=1
+PASSED!

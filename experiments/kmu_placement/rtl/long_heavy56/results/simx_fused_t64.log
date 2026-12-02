@@ -1,0 +1,18 @@
+INPUT kernel_sha256=f93d223a99d591893759d553f19aa8fbd03958d4b2869bc79784559fb36c522b
+INPUT host_sha256=88db7c21c32e70bbd23ecb25801bdf4fdccf02c98027c687e3a8764ea1d1a9f2
+INPUT simx_sha256=ad869c251435075498d4f561d82b3096880bac3218c40d409b8c9ea0487d0bbe
+INPUT simx_config_sha256=2c2f87a1906ec6ce60af19a4dea6c823ebee2084bfdad00c142b959bd88740e4
+ADDR y=0xa5000 queue=0xa0000
+HEAVY fmas_per_element=56 post_warps=4
+LAUNCH block_threads=128
+[VXDRV] Warning: CP has not retired a command in 10s.
+[VXDRV]   Q_SEQNUM=60 target=61 CP_CTRL=0x00000001 CP_STATUS=0x00000001 Q_ERROR=0x00000000
+[VXDRV]   RING_BASE=0x00005ce22d40e5c0 HEAD_ADDR=0x00005ce22d41e640 CMPL_ADDR=0x00005ce22d41e700
+[VXDRV]   RING_SIZE_LOG2=16 Q_CONTROL=0x00000001 Q_TAIL=0x0000000000000f40
+[VXDRV]   The ring was accepted but nothing is executing. Set VORTEX_CP_POLL_TIMEOUT_S=<sec> to abort instead of spinning.
+PREFIX elements=8192 output_hash=11320451230734614460
+FLAGS ready=0,0 ack=0,0
+PLACEMENT requested=default
+STAGES core0=0 core1=1 tiles0=32 tiles1=32 wait0=0 wait1=0 tcu0=65536 tcu1=65536
+RESULT mode=fused M=1024 N=128 K=256 seed=1 cycles=1269929 cycles1=1269929 output_hash=11461214646479574334 errors=0 slot_errors=0 flag_errors=0 positive=64689 negative=65203 zero=1180
+PASSED!

@@ -1,8 +1,12 @@
 # Vortex Dataflow Pipelines · CS 254A Project 20
 
-This repository contains our single-core timing SimX experiments on load–GEMM–ReLU pipelines in Vortex v3.0. The kernels use DXA, asynchronous barriers, and WGMMA. They compare ordinary fusion with two-stage and three-stage pipelines, then investigate how shared-memory traffic, cross-tile overlap, and CTA residency affect the outcome.
+This repository contains our SimX and RTL experiments on load–GEMM–ReLU pipelines in Vortex v3.0. We compare separate kernels, ordinary fusion, warp specialization within a core, and a producer–consumer queue between two cores. The archive includes kernel and host sources, Vortex patches, build and measurement scripts, and the logs behind the reported results.
 
 ## Results at a glance
+
+The [long-stream study](experiments/kmu_placement/rtl/long_heavy56/README.md) covers 26 independent two-core RTL launches and their 26 timing SimX counterparts. We fixed K = 256 and applied ReLU plus 56 FP32 FMAs per output element. With the original per-tile queue program at 128 tiles, SimX favored cross-core execution by 0.95%. On RTL, ordinary fusion took 2,574,889 cycles and the same cross-core program took 18,524,524 cycles. L2 scan windows accounted for 99.88% of the cycle difference. With paired queue handoffs at the same length, the fastest tested cross-core setting used four postprocessing warps and still took 3.71 times the cycles of its matched fused baseline. [Original-image replay](experiments/kmu_placement/rtl/long_heavy56/legacy/README.md) · [Cycle and traffic comparisons across four mappings](experiments/unified_evaluation/RESULTS.md)
+
+### Single-core SimX comparisons
 
 | Experiment, M = 256 and N = 128 | Comparison | SimX cycles |
 | --- | --- | ---: |
@@ -38,12 +42,24 @@ The configuration selector was also checked on held-out shapes. The v2-TK policy
 | Frozen configuration rule and held-out shapes | [policy_generalization](experiments/policy_generalization/RESULTS.md) |
 | Expanded training data and feature comparison | [policy_v2](experiments/policy_v2/RESULTS.md) |
 | Cost attribution, including occupancy and synchronization controls | [cost_attribution](experiments/cost_attribution/RESULTS.md) |
+| Two-core queue visibility, warp-level handoff, and GEMM–ReLU | [Queue](experiments/cross_core_queue/RESULTS.md) · [Warp handoff](experiments/cross_core_queue/WARP_RESULTS.md) · [Spatial GEMM](experiments/spatial_gemm/RESULTS.md) |
+| Programmable CTA placement and RTL verification | [KMU placement](experiments/kmu_placement/RESULTS.md) · [Unit and system results](experiments/kmu_placement/rtl/RESULTS.md) |
+| Matched SimX baselines, overlap, buffers, and stage balance | [Unified evaluation](experiments/unified_evaluation/RESULTS.md) · [Stage balance](experiments/unified_evaluation/stage_balance/RESULTS.md) |
+| Two-core RTL through 128 tiles and replay of the SimX crossover | [Long-stream results and reproduction](experiments/kmu_placement/rtl/long_heavy56/README.md) |
 
-The archive includes failed development and RTL build attempts with their original statuses. The trace runner generates the C++ observer overlay from the pinned Vortex source. The performance results are from single-core timing SimX. Cross-core queues, KMU placement, RTL execution and PPA remain follow-up work. [Observer source](experiments/cost_attribution/simx-observer/) · [Overlay generator](experiments/cost_attribution/prepare_cost.py)
+The single-core trace runner generates its C++ observer from the pinned Vortex source. In the two-core RTL results, instruction issue, operand handling, DXA, synchronization and the memory system run in Verilated RTL. The scalar floating-point arithmetic and tensor dot products use Vortex DPI models. [Observer source](experiments/cost_attribution/simx-observer/) · [RTL model configuration](experiments/kmu_placement/rtl/SYSTEM.md)
 
 ## Reproduce
 
 ### Recompute the reports from the saved data
+
+To verify the long-stream measurements after cloning this repository, run the following from the repository root with Python 3.10 or later. Both commands use the standard library and the archived logs. They check CPU-reference outputs and tile events, then regenerate the comparison CSVs. [Raw data, methodology and full WSL simulation commands](experiments/kmu_placement/rtl/long_heavy56/README.md)
+
+```bash
+p=experiments/kmu_placement/rtl/long_heavy56
+python3 "$p/analyze.py" "$p/results" --rtl-dir "$p/results/rtl"
+python3 "$p/legacy/analyze.py" --out "$p/legacy/results" --rtl-dir "$p/legacy/results/rtl"
+```
 
 Use Python 3.10 or later. The archive pass needs the compressed logs and Python standard library. It recomputes the nine analyses in a separate directory and checks the cost-study rows and trace summaries against the committed results.
 
@@ -55,7 +71,7 @@ python3 reproduce.py archive
 
 ### Build Vortex and rerun the cost study
 
-Run the following in Ubuntu 22.04 x86-64 or its WSL2 distribution. The compiler and simulator paths should be on the Linux filesystem without spaces. The complete archive is about 630 MiB and full reruns need several additional GB for tools, builds, and traces.
+Run the following in Ubuntu 22.04 x86-64 or its WSL2 distribution. The compiler and simulator paths should be on the Linux filesystem without spaces. Full reruns need several additional GB for tools, builds, and traces.
 
 ```bash
 sudo apt-get update
@@ -93,7 +109,8 @@ For the original experiment-by-experiment commands, work in a separate copy of t
 
 ## Project documents and references
 
-- [Original proposal source with student IDs removed](docs/proposal/main.tex) · [Lab notebook and original WSL setup notes](docs/WSL_GUIDE.md)
+- [Original proposal PDF](docs/proposal/Project20_Proposal.pdf) · [LaTeX](docs/proposal/main.tex)
+- [November checkpoint PDF](docs/checkpoint/Project20_Checkpoint.pdf) · [LaTeX](docs/checkpoint/Project20_Checkpoint.tex) · [Lab notebook and original WSL setup notes](docs/WSL_GUIDE.md)
 - [WASP, HPCA 2024](https://doi.org/10.1109/HPCA57654.2024.00086) · [Kitsune, ACM TACO 2025](https://doi.org/10.1145/3777466)
 - [Vortex v3.0](https://github.com/vortexgpgpu/vortex/releases/tag/v3.0) · [Vortex Apache 2.0 license](licenses/Vortex-Apache-2.0.txt)
 

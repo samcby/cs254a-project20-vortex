@@ -1,0 +1,9 @@
+driver,source_log,launch_in_process,requested,probe_cta0,probe_cta1,gemm_core,relu_core,checked_values,core0_mcycle,core1_mcycle,output_hash,tcu0,tcu1
+simx,simx_gemm.log,1,default,0,1,0,1,8192,35381,35381,8943531074603557669,512,0
+simx,simx_gemm.log,2,"0,1",0,1,0,1,8192,35278,35278,8943531074603557669,512,0
+simx,simx_gemm.log,3,"1,0",1,0,1,0,8192,35362,35362,8943531074603557669,0,512
+simx,simx_gemm.log,4,default,0,1,0,1,8192,35295,35295,8943531074603557669,512,0
+rtlsim_dpi,rtlsim_dpi_gemm.log,1,default,0,1,0,1,8192,176554,203386,8943531074603557669,512,0
+rtlsim_dpi,rtlsim_dpi_forward.log,1,"0,1",0,1,0,1,8192,176552,203384,8943531074603557669,512,0
+rtlsim_dpi,rtlsim_dpi_reverse-default.log,1,"1,0",1,0,1,0,8192,207793,180961,8943531074603557669,0,512
+rtlsim_dpi,rtlsim_dpi_reverse-default.log,2,default,1,0,1,0,8192,207631,180786,8943531074603557669,0,512

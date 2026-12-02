@@ -139,14 +139,66 @@ def main():
             raise RuntimeError(name + ': exit=' + str(code) + '\n' + content[-2400:])
         return content, path
 
+    def rtl_smoke(name, tiles, k, mode, cdepth, ctas, seed):
+        app_dir = build / 'tests/regression/persistent_pipeline'
+        argv = [str(app_dir / 'persistent_pipeline'), '-m64', f'-n{32 * tiles}', f'-k{k}',
+                f'-v{mode}', f'-q{cdepth}', f'-g{ctas}', f'-s{seed}']
+        # Both backends execute the already built image. blackbox --perf would
+        # append PERF_ENABLE again, invalidating the runtime configuration stamp.
+        pair = {}
+        for backend in ('simx', 'rtlsim'):
+            log = logs / f'{name}_{backend}.log'
+            runtime_env = dict(env, VORTEX_DRIVER=backend, VORTEX_PROFILING='7',
+                               LD_LIBRARY_PATH=str(build / 'sw/runtime') + ':' + env.get('LD_LIBRARY_PATH', ''))
+            with log.open('w') as stream:
+                print(f'{backend}: {shlex.join(argv)}', flush=True)
+                try:
+                    code = subprocess.run(argv, cwd=app_dir, env=runtime_env, stdout=stream,
+                                          stderr=subprocess.STDOUT, timeout=600).returncode
+                except subprocess.TimeoutExpired:
+                    code = 124
+                    print('Host exceeded the 600-second kernel timeout.', file=stream)
+            text = log.read_text(errors='replace')
+            item = parse_case(text)
+            result['steps'].append(dict(name=f'{name}_{backend}', command=argv, log=str(log), exit_code=code))
+            save()
+            if code or not item['passed']:
+                raise RuntimeError(f'{backend}: {name}: exit={code}\n{text[-2000:]}')
+            if (item['hardware_warps'] != args.warps or item['cta_warps'] != mode + 2
+                    or item['compute_warps'] != 4 or min(item['coverage'].values()) <= 0
+                    or sum(item['coverage'].values()) != tiles * 64 * 32):
+                raise RuntimeError(f'{backend}: unexpected warp configuration or output coverage')
+            pair[backend] = item
+            if backend == 'simx':
+                result.setdefault('simx_reference', {})[name] = item
+                save()
+        if any(pair['rtlsim'][key] != pair['simx'][key] for key in ('output_hash', 'coverage')):
+            raise RuntimeError(f'{name}: RTL and SimX output mismatch')
+        return text, log
+
     try:
         result['source_hashes'] = prepare(logs)
         run('configure', ['../configure', '--xlen=32', f'--tooldir={TOOLS}'])
         run('software', ['make', '-j4', 'software'], timeout=600)
         run('build_app', ['make', '-j4', '-C', 'tests/regression/persistent_pipeline'])
         if args.phase == 'rtl':
+            # Verilator otherwise receives stale jobserver metadata across a
+            # non-recursive make recipe and falls back to one C++ compiler.
+            mf = build / 'sim/rtlsim/Makefile'
+            recipe = '\t$(VERILATOR_PATH)/bin/verilator --build '
+            modified = '\tenv -u MAKEFLAGS -u MFLAGS $(VERILATOR_PATH)/bin/verilator --build '
+            content = mf.read_text()
+            if recipe in content:
+                mf.write_text(content.replace(recipe, modified))
+            elif modified not in content:
+                raise RuntimeError('Unexpected Verilator recipe in generated build Makefile')
+            kernel = build / 'tests/regression/persistent_pipeline/kernel.vxbin'
+            result['kernel_sha256'] = hashlib.sha256(kernel.read_bytes()).hexdigest()
+            run('build_simx', ['make', '-j4', '-C', 'tests/regression/persistent_pipeline', 'runtime-simx'],
+                timeout=args.rtl_build_timeout)
             run('build_rtlsim', ['make', '-j4', '-C', 'tests/regression/persistent_pipeline', 'runtime-rtlsim'],
                 timeout=args.rtl_build_timeout)
+            shutil.copyfile(build / 'sw/runtime/rtlsim_config.stamp', logs / 'rtlsim_config.stamp')
         if args.phase == 'matrix':
             selections = [(t, k, mode, 1, 1, 1) for t in (1, 2, 5) for k in (16, 64) for mode in (2, 3, 4)]
         elif args.phase == 'depth':
@@ -170,7 +222,16 @@ def main():
             if args.phase == 'trace':
                 raw = build / f'persistent_v{mode}.trace.log'
                 command += ['--debug=3', '--log=' + str(raw)]
-            text, path = run(name, command, timeout=600 if driver == 'rtlsim' else 300)
+            if driver == 'rtlsim':
+                try:
+                    text, path = rtl_smoke(name, tiles, k, mode, cdepth, ctas, seed)
+                except RuntimeError as exc:
+                    result.setdefault('case_errors', {})[name] = str(exc)
+                    print(str(exc), file=sys.stderr, flush=True)
+                    save()
+                    continue
+            else:
+                text, path = run(name, command)
             if raw:
                 with raw.open('rb') as src, gzip.open(logs / (name + '.trace.log.gz'), 'wb') as dst:
                     shutil.copyfileobj(src, dst)
@@ -187,6 +248,8 @@ def main():
             print(json.dumps({x: case.get(x) for x in ('name', 'passed', 'chain', 'smem')}), flush=True)
             if not case['passed'] or case['cta_warps'] != mode + 2 or case['hardware_warps'] != args.warps:
                 raise RuntimeError('Correctness or configuration failure: ' + name)
+        if result.get('case_errors'):
+            raise RuntimeError('RTL comparison failed for ' + ', '.join(result['case_errors']))
         result['status'] = 'complete'
         save()
     except Exception as exc:

@@ -1,0 +1,15 @@
+app,tag,width,depth,words,seed,first_cycles,steady24_cycles,cycles_per_tile,p_poll,c_poll,log
+warp_tile_queue,tail,32,2,37,1,3673,50313,2096.375,12672,8941,warp_tile_queue_d2_w37_s1_l32_tail.log
+warp_tile_queue,main,32,2,2048,1,18997,252658,10527.417,56704,15858,warp_tile_queue_d2_w2048_s1_l32_main.log
+cross_core_queue,original,1,2,2048,1,403370,5773534,240563.917,2342544,169726,cross_core_queue_d2_w2048_s1_l1_original.log
+warp_tile_queue,main,1,2,2048,1,506786,6724726,280196.917,1608461,233949,warp_tile_queue_d2_w2048_s1_l1_main.log
+warp_tile_queue,main,32,2,2048,2026,18997,252658,10527.417,56704,15858,warp_tile_queue_d2_w2048_s2026_l32_main.log
+cross_core_queue,original,1,2,2048,2026,403370,5773534,240563.917,2342544,169726,cross_core_queue_d2_w2048_s2026_l1_original.log
+warp_tile_queue,main,1,2,2048,2026,506786,6724726,280196.917,1608461,233949,warp_tile_queue_d2_w2048_s2026_l1_main.log
+warp_tile_queue,scale,8,2,2048,1,66082,878733,36613.875,210692,36820,warp_tile_queue_d2_w2048_s1_l8_scale.log
+warp_tile_queue,scale,16,2,2048,1,34737,460950,19206.25,110980,22883,warp_tile_queue_d2_w2048_s1_l16_scale.log
+warp_tile_queue,depth,32,1,2048,1,19166,423411,17642.125,280492,236470,warp_tile_queue_d1_w2048_s1_l32_depth.log
+warp_tile_queue,depth,32,4,2048,1,19159,252683,10528.458,36123,16027,warp_tile_queue_d4_w2048_s1_l32_depth.log
+warp_tile_queue,empty,1,2,0,1,2812,37365,1556.875,9553,8612,warp_tile_queue_d2_w0_s1_l1_empty.log
+warp_tile_queue,empty,32,2,0,1,2970,40840,1701.667,9717,8617,warp_tile_queue_d2_w0_s1_l32_empty.log
+warp_tile_queue,repeat,32,2,2048,1,18997,252658,10527.417,56704,15858,warp_tile_queue_d2_w2048_s1_l32_repeat.log

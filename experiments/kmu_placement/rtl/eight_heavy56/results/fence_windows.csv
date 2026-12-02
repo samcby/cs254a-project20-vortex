@@ -1,0 +1,5 @@
+workload,mapping,fence0_starts,fence1_starts,fence0_cycles,fence1_cycles,both_fence_cycles,scan_only_fence0,scan_only_fence1,scan_both_fences,scan_neither_fence
+light,fused,0,0,0,0,0,0,0,0,0
+heavy,fused,0,0,0,0,0,0,0,0,0
+light,pp,16,12,128413,50821,0,125260,50136,0,0
+heavy,pp,16,96,116338,583914,0,113286,576738,0,0

@@ -1,0 +1,5 @@
+tile,sequence,slot,ready_issue,ready_l2,ready_poll_l2,ready_read_core,first_relu,last_relu,ack_issue,ack_l2,ack_read_core,consumer_window,relu_elements,consumer_fence,producer_fence,l2_scan,any_tensor_valid,next_tensor_accepts,next_tensor_valid,next_valid_during_consumer_fence,next_valid_during_l2_scan
+0,1,0,38824,38837,38857,38868,48291,80547,84972,84985,85011,46104,2048,8447,30270,37580,401,128,199,199,199
+1,2,1,74526,74568,85335,85346,98812,130689,135104,135117,135143,49758,2048,8605,34356,41682,199,0,0,0,0
+2,3,0,124633,124674,135414,135425,144538,180897,185325,185366,,49900,2048,8638,34435,41766,0,0,0,0,0
+3,4,1,174823,174973,185635,185646,190300,197213,201635,201676,,15989,2048,8430,0,8314,0,0,0,0,0

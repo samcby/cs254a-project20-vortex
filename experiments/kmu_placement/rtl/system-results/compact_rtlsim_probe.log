@@ -1,0 +1,6 @@
+CONFIGS: num_threads=4, num_warps=4, num_cores=2, num_clusters=1, socket_size=1, local_mem_base=0xffff0000, num_barriers=8
+PROBE requested=default cta0=0 cta1=1 pass=1
+PROBE requested=0,1 cta0=0 cta1=1 pass=1
+PROBE requested=1,0 cta0=1 cta1=0 pass=1
+PROBE requested=default cta0=1 cta1=0 pass=1
+PASSED!

@@ -1,0 +1,9 @@
+policy,tile,slot,store_instructions,old_ack_read,first_store,last_store,ready_publish,ack_to_first_store
+single,0,0,64,,4039,30045,38687,
+single,1,1,64,,43517,65566,74418,
+single,2,0,64,84850,85370,115786,124524,520
+single,3,1,64,134982,135501,165971,174823,519
+pair,0,0,64,,4234,4797,40893,
+pair,1,1,64,,5977,32202,41006,
+pair,2,0,64,57383,57856,62840,103313,473
+pair,3,1,64,74290,74762,94622,103463,472

@@ -1,0 +1,5 @@
+command=timeout 60 ./queue_probe swap_x0
+LAUNCHED mode=swap_x0 one_CTA one_lane
+LAUNCH retired
+RESULT mode=swap_x0 core=0 first=3735928559 second=3735928559 third=3735928559 device_read=37 host_read=37 pass=1
+exit_code=0

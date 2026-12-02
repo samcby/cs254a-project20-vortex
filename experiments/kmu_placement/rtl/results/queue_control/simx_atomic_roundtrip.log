@@ -1,0 +1,5 @@
+command=timeout 60 ./queue_probe roundtrip
+LAUNCHED mode=roundtrip one_CTA one_lane
+LAUNCH retired
+RESULT mode=roundtrip core=0 first=11 second=11 third=23 device_read=37 host_read=37 pass=1
+exit_code=0
